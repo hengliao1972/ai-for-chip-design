@@ -1,1852 +1,1823 @@
-# 什么是 COT：Fabless 公司的类型、COT 与 ASIC 两种模式的全流程角色地图
+# What Is COT? Fabless Companies and Responsibilities Across the COT and ASIC Design Flows
 
-> **一句话**：COT 是客户自己掌握芯片的技术定义、设计数据和供应链主权，直接向晶圆厂下单；ASIC 模式是把定制芯片的设计与交付整体委托给外部 ASIC 公司。两者的区别不在“谁写 RTL”，而在“谁对 GDS、掩模、良率和交付负最终责任”。
+> **One-sentence summary**: COT means the customer retains full control over the chip's technical definition, design data, and supply chain sovereignty, and directly places an order with a foundry. In the ASIC model, the entire design and delivery of a custom chip are entrusted to an external ASIC company. The difference between the two lies not in "who writes RTL," but in "who bears the ultimate responsibility for GDS, masks, yield, and delivery."
 
-> **版本**：v1.1（增加第 11 章 EDA 任务级展开）  
-> **日期**：2026-10-21  
-> **适用读者**：芯片/系统公司的管理层、产品/架构/研发/供应链/商务人员，以及投资、咨询、政策研究者  
-> **关键词**：Fabless、COT、ASIC、Turnkey、设计服务、芯片全流程、产业分工、组织职能
+> **Version**: v1.1 (Added Chapter 11: EDA Task-Level Breakdown)  
+> **Date**: 2026-10-21  
+> **Target Audience**: Management, product/architecture/research and development/supply chain/business personnel at chip/system companies, as well as investors, consultants, and policy researchers  
+> **Keywords**: Fabless, COT, ASIC, Turnkey, design services, full chip process, industry division of labor, organizational functions
 
----
+## Table of Contents
 
-## 目录
+0. Reading Guide and Key Takeaways
+1. Concepts and Boundaries: Fabless, COT, ASIC
+2. Different Types of Fabless Companies
+3. Full Process Overview: From Architecture Definition to Delivery
+4. Stage-by-Stage Breakdown: Who Does What When
+5. Industry Role Map: What Each Company is Responsible For
+6. Internal Departmental Structure: Division of Responsibilities from Marketing to RMA
+7. Business and Contracts: How Control Translates into Clauses
+8. How to Choose: COT, ASIC, or Hybrid
+9. Risks and Controls
+10. Typical Scenarios
+11. Frontend and Backend EDA Full Process: Task-Level Breakdown
+12. Glossary
+Appendix A: Full Process Deliverables List
+Appendix B: Mode Selection Scoring Template
+Appendix C: References
 
-0. 阅读指南与核心结论
-1. 概念与边界：Fabless、COT、ASIC
-2. Fabless 公司的不同类型
-3. 全流程总览：从架构定义到交付
-4. 逐阶段拆解：谁在什么时间做什么
-5. 产业角色地图：不同公司各自负责什么
-6. 公司内部职能部门：从市场到 RMA 的分工
-7. 商务与合同：控制权如何变成条款
-8. 如何选择：COT、ASIC 还是混合
-9. 风险与控制
-10. 典型场景
-11. 前端与后端 EDA 全流程：任务级展开
-12. 术语表
-附录 A：全流程交付物清单
-附录 B：模式选择评分表模板
-附录 C：参考资料
+## 0. Reading Guide and Key Conclusions
 
----
+### 0.1 One-Sentence Definition
 
-## 0. 阅读指南与核心结论
+- **COT (Customer Owned Technology, Customer Owned Technology)**: The customer owns the technical definition, design database, and supply chain decision-making rights for the chip. The customer (or an organization engaged with a design service provider) completes the design from architecture to GDS, directly signs a tape-out/wafer contract with a foundry, and typically directly manages packaging and test, IP, EDA, and other suppliers. The customer is the overall integrator and bears the ultimate responsibility for design functionality, yield, cost, and delivery.
+- **ASIC Mode (as defined in this document)**: The customer entrusts the specific requirements for a custom chip (sometimes only system-level specifications, sometimes down to architecture or netlist) to an external ASIC company/design service company. The latter assumes the primary responsibility for architecture, design, verification, back-end, tape-out, packaging and test, and mass production delivery. The customer pays for NRE plus per-unit price (sometimes plus royalty) and receives a usable chip/module, typically without direct ownership of GDS or wafer contracts.
+- **Fabless**: A company that does not own a foundry but engages in chip definition, design, and sales. COT and ASIC are two **delivery models** of Fabless, not two types of chips.
 
-### 0.1 一句话定义
+### 0.2 Ten Key Conclusions
 
-- **COT（Customer Owned Technology，客户自有技术）**：客户拥有芯片的技术定义权、设计数据库和供应链决策权，自己（或组织设计服务商）完成从架构到 GDS 的设计，直接向晶圆厂签订流片/晶圆合同，并通常直接管理封装测试、IP、EDA 等供应商。客户是总集成商，对设计功能、良率、成本和交付负最终责任。
-- **ASIC 模式（本文口径）**：客户把定制芯片的需求（有时只给系统指标，有时给到架构甚至网表）委托给外部 ASIC 公司/设计服务公司，由后者承担架构、设计、验证、后端、流片、封测和量产交付的主要执行责任。客户按 NRE + 单颗价格（有时加 royalty）付费，拿到的是可用的芯片/模组，通常不直接拥有 GDS 或晶圆合同。
-- **Fabless**：不拥有晶圆制造厂、但从事芯片定义、设计和销售的公司。COT 与 ASIC 是 Fabless 的两种**交付模式**，不是两种芯片类型。
+1. **The boundary between COT/ASIC is the responsibility boundary, not a measure of technical superiority.** COT does not equate to advanced technology, and ASIC does not equate to being outdated; a 3nm AI chip can either follow COT or ASIC turnkey.
+2. **COT customers are the overall integrators, and ASIC companies are the general contractors.** The former bears the final responsibility for the design, budget, schedule, and acceptance; the latter delivers a "usable chip" according to the contract.
+3. **Fabless is a "manufacturing model," and COT/ASIC is a "delivery model," and they are not on the same dimension.** Fabless answers the question of "whether to build a factory themselves," while COT/ASIC answers the question of "who does the design and who is responsible for GDS and delivery." A product-oriented Fabless company can choose either COT or ASIC turnkey; an ASIC company is typically also a Fabless company.
+4. **The core assets of COT are architecture, GDS, and supply chain relationships; the core assets of an ASIC company are IP, process, project portfolio, and customer trust.**
+5. **Control and risk must be transferred together.** To gain control over COT, one must bear the corresponding fixed costs, team building, and risk of failure; transferring the risk to an ASIC company usually results in it being priced into NRE or unit price.
+6. **In comparison, COT places more cost on fixed investment with lower marginal cost; ASIC places more cost on NRE and per-chip price.** Volume is the dividing line, but not the only factor; team capability, differentiation, and supply chain security are equally important.
+7. **Hybrid models are the norm.** Pure COT and pure turnkey are at the two ends of the spectrum, with a large number of combinations in between, such as "the customer does the architecture/frontend, and the partner does the backend/manufacturing."
+8. **Organizational capability determines the boundary.** Without backend, Foundry engineering, packaging and testing, and supply chain capabilities, COT can easily become "signing the contract oneself, but being unable to control the supplier."
+9. **The two core elements of the contract are ownership of GDS/mask and ownership of IP prospect.** These two determine exit cost, second-source capability, and long-term bargaining power.
+10. **Stage gates are more important than final acceptance.** The success or failure of a chip project is often decided at key milestones such as specification freeze, architecture review, RTL freeze, and tapeout review, rather than being discovered only during final testing.
 
-### 0.2 十个核心结论
+### 0.3 Reading Path
 
-1. **COT/ASIC 的分界线是责任边界，不是技术高低。** COT 不等于先进，ASIC 不等于落后；一颗 3nm AI 芯片既可能走 COT，也可能走 ASIC turnkey。
-2. **COT 客户是总集成商，ASIC 公司是总承包商。** 前者对图纸、预算、工期和验收负最终责任；后者按合同交付“可用的芯片”。
-3. **Fabless 是“制造模式”，COT/ASIC 是“交付模式”，二者不在一个维度。** Fabless 回答的是“要不要自己建厂”，COT/ASIC 回答的是“谁来做设计、谁对 GDS 和交付负责”。一家产品型 Fabless 可以走 COT，也可以走 ASIC turnkey；一家 ASIC 公司本身通常也是 Fabless。
-4. **COT 的核心资产是架构、GDS 和供应链关系；ASIC 公司的核心资产是 IP、流程、项目组合和客户信任。**
-5. **控制权与风险必须一起转移。** 想要 COT 的控制权，就要承担相应的固定成本、团队建设和失败风险；把风险转移给 ASIC 公司，通常会在 NRE 或单价里被定价。
-6. **相对而言，COT 把更多成本放在固定投入，边际成本较低；ASIC 把更多成本放在 NRE 和单颗价格。** 产量是分水岭，但不是唯一因素；团队能力、差异化、供应链安全同样关键。
-7. **混合模式是常态。** 纯 COT 和纯 turnkey 是光谱两端，中间有大量“客户做架构/前端，伙伴做后端/量产”的组合。
-8. **组织能力决定边界。** 没有后端、Foundry 工程、封测和供应链能力，COT 很容易变成“自己签合同，但管不住供应商”。
-9. **合同的两个核心是 GDS/mask 所有权和 IP 前景所有权。** 这两条决定了退出成本、第二来源能力和长期议价能力。
-10. **阶段闸门比最终验收更重要。** 芯片项目的成败往往在规格冻结、架构评审、RTL 冻结、tapeout review 就已经决定，而不是在最后测试时才发现。
+- **Just Establishing Concepts**: Chapters 1, 2 + Chapter 12 Glossary.
+- **Need to Do Technology Selection**: Chapters 1, 3, 7, 8.
+- **Need to Build Organization/Team**: Chapters 4, 6, 9.
+- **Need to Review EDA Task-Level Flow**: Chapter 11.
+- **Need to Review Industry Division and Business Terms**: Chapters 5, 7.
+- **Need to Do Investment/Consulting/Policy Research**: Chapters 2, 5, 8, 10.
 
-### 0.3 阅读路径
+## 1. Concepts and Boundaries: Fabless, COT, ASIC
 
-- **只想建立概念**：第 1、2 章 + 第 12 章术语表。
-- **要做模式选择**：第 1、3、7、8 章。
-- **要搭建组织/团队**：第 4、6、9 章。
-- **要看 EDA 任务级流程**：第 11 章。
-- **要看产业分工和商务条款**：第 5、7 章。
-- **要做投资/咨询/政策研究**：第 2、5、8、10 章。
+### 1.1 Position of Fabless in the Supply Chain
 
----
+The chip supply chain can be roughly divided into four segments: "Design—Manufacturing—Packaging and Test—System." Fabless is located in the design segment, responsible for chip definition, architecture, RTL, verification, backend, and productization; it does not own a foundry and outsources manufacturing to a Foundry, and packaging and test to an OSAT. The counterpart of Fabless is IDM (Integrated Device Manufacturer, design + manufacturing + packaging and test integration), and between the two is Fab-lite (retaining some manufacturing/packaging and test capabilities, with advanced nodes outsourced).
 
-## 1. 概念与边界：Fabless、COT、ASIC
-
-### 1.1 Fabless 在产业链中的位置
-
-芯片产业链可以粗略分为“设计—制造—封测—系统”四段。Fabless 处在设计段，负责芯片的定义、架构、RTL、验证、后端和产品化；它不拥有晶圆厂，把制造外包给 Foundry，把封装测试外包给 OSAT。与 Fabless 相对的是 IDM（设计+制造+封测一体化），介于两者之间的是 Fab-lite（保留部分制造/封测能力，先进节点外包）。
-
-| 模式 | 芯片设计 | 晶圆制造 | 封装测试 | 典型代表（示例） |
+| Mode | Chip Design | Wafer Manufacturing | Packaging and Test | Typical Representatives (Examples) |
 |---|---|---|---|---|
-| IDM | 自有 | 自有 | 自有/部分外包 | Intel、TI、Infineon、Samsung（部分） |
-| Fab-lite | 自有 | 部分自有 + 部分外包 | 自有/外包 | ST、NXP、Infineon（部分产品线/转型形态） |
-| Fabless | 自有 | 外包 | 外包 | Qualcomm、NVIDIA、MediaTek、海思 |
-| Foundry | 不做客户设计 | 自有 | 不做 | TSMC、UMC、SMIC、GlobalFoundries |
-| OSAT | 不做 | 不做 | 自有 | ASE、Amkor、JCET、TFME |
-| Chipless/IP | 自有 IP | 不做 | 不做 | Arm、Imagination、Rambus |
+| IDM | Own | Own | Own/Partially Outsourced | Intel, TI, Infineon, Samsung (partial) |
+| Fab-lite | Own | Partially Own + Partially Outsourced | Own/Outsourced | ST, NXP, Infineon (some product lines/transformation) |
+| Fabless | Own | Outsourced | Outsourced | Qualcomm, NVIDIA, MediaTek, HiSilicon |
+| Foundry | No customer design | Own | No | TSMC, UMC, SMIC, GlobalFoundries |
+| OSAT | No | No | Own | ASE, Amkor, JCET, TFME |
+| Chipless/IP | Own IP | No | No | Arm, Imagination, Rambus |
 
-> **注**：现实中的边界在模糊。IDM 可能把先进节点外包；Foundry 会提供 PDK、IP 生态和设计服务伙伴，但不为客户的设计功能负责；OSAT 也可能提供封装设计服务。表中的分类是“主模式”，不是绝对身份。
+> **Note**: In reality, the boundaries are blurred. An IDM may outsource advanced nodes; a Foundry provides PDK, IP ecosystem, and design service partners, but does not take responsibility for the customer's design functionality; an OSAT may also provide packaging design services. The classification in the table is the "main mode," not an absolute identity.
 
-Fabless 的核心不是“没有工厂”这么简单，而是**把资本密集的制造环节外部化，把设计、产品定义和客户关系留在体内**。这也解释了为什么 Fabless 的商业模式高度依赖产品定义、IP 复用、设计效率和供应链管理。
+The core of Fabless is not simply "no factory," but rather **externalizing the capital-intensive manufacturing process and keeping design, product definition, and customer relationships within the company.** This also explains why the business model of Fabless highly depends on product definition, IP reuse, design efficiency, and supply chain management.
 
-### 1.2 COT：客户自有技术
+### 1.2 COT: Customer Owned Technology
 
-> **COT 的本质不是“所有事情自己做”，而是“所有关键决定由自己做，并对结果负最终责任”。**
+> **The essence of COT is not "doing everything yourself," but rather "making all key decisions yourself and taking ultimate responsibility for the outcome."**
 
-COT 在不同文献中有两种展开：**Customer Owned Technology**（客户自有技术，本文采用）和 **Customer Owned Tooling**（客户自有工具链，早期文献常用）。两者描述的责任边界一致：客户拥有设计数据库和工艺选择权，直接向晶圆厂下单。早期经典定义是“客户设计到 GDSII，直接送 Foundry 制造，再自行外包封装测试”，并指出 COT 与 ASIC 是 Fabless 外包模式的两个极端（EE Times，2002；[Design & Reuse 转载](https://www.design-reuse.com/article/57453-asic-to-cot-knowing-your-outsourcing-options/)）。
+COT is expanded in different literature as: **Customer Owned Technology** (Customer Owned Technology, which this article adopts) and **Customer Owned Tooling** (Customer Owned Tooling, commonly used in early literature). Both describe the same boundary of responsibility: the customer owns the design database and has the authority to select the process, and directly places an order with the foundry. The classic early definition is "the customer designs up to GDSII, directly sends it to the foundry for manufacturing, and then outsources packaging and testing themselves," and it points out that COT and ASIC are the two extremes of the Fabless outsourcing model (EE Times, 2002; [Design & Reuse reprint](https://www.design-reuse.com/article/57453-asic-to-cot-knowing-your-outsourcing-options/)).
 
-COT 的“自有”体现在三个层面：
+The "ownership" in COT is reflected in three levels:
 
-| 所有权 | 含义 | 典型证据 |
+| Ownership | Meaning | Typical Evidence |
 |---|---|---|
-| 技术定义权 | 产品规格、架构、IP 选择、工艺选择由客户拍板 | 客户主持架构评审、签核 spec |
-| 设计数据所有权 | RTL、网表、GDS、mask 数据由客户拥有或控制 | 客户持有 GDS、决定 tapeout |
-| 供应链控制权 | Foundry、OSAT、产能、库存由客户直接管理 | 客户直接签 wafer/封测合同 |
+| Technology Definition Authority | Product specifications, architecture, IP selection, and process selection are decided by the customer | The customer leads the architecture review and sign-off on the spec |
+| Design Data Ownership | RTL, netlist, GDS, and mask data are owned or controlled by the customer | The customer holds the GDS and decides the tape-out |
+| Supply Chain Control Authority | Foundry, OSAT, capacity, and inventory are directly managed by the customer | The customer directly signs the wafer/packaging and testing contract |
 
-#### Foundry 在 COT 中做什么、不做什么
+#### What the Foundry Does and Does Not Do in COT
 
-**做**：
+**Does**:
 
-- 提供 PDK、设计规则、tech file、SPICE 模型、corner 模型。
-- 提供或通过生态伙伴提供标准单元库、IO 库、Memory Compiler、模拟 IP。
-- 提供 DRC/LVS/ANT/DFM 检查 decks。
-- 提供 IP 生态和设计服务伙伴名录。
-- 提供或协调掩模制造，提供晶圆制造、WAT/PCM 测试、良率学习。
-- 做 tapeout review，检查可制造性（不是功能正确性）。
+- Provides PDK, design rules, tech file, SPICE model, corner model.
+- Provides or through ecosystem partners provides standard cell library, IO library, Memory Compiler, analog IP.
+- Provides DRC/LVS/ANT/DFM check decks.
+- Maintains a directory of IP partners and design service providers.
+- Provides or coordinates mask manufacturing, provides wafer manufacturing, WAT/PCM testing, and yield learning.
+- Conducts tape-out review, checks manufacturability (not functional correctness).
 
-**不做**：
+**Does Not Do**:
 
-- 不为客户的设计功能、性能、PPA 负责。
-- 不拥有客户的 GDS/IP。
-- 不承担客户的库存、销售和产品责任。
-- 不替客户做系统定义、软件定义和产品路线图。
-- 不保证“产品良率”，只按晶圆验收标准对制造质量负责。
+- Not responsible for the design functionality, performance, or PPA of the customer's design.
+- Does not own the customer's GDS/IP.
+- Not responsible for the customer's inventory, sales, and product responsibility.
+- Does not perform system definition, software definition, or product roadmap for the customer.
+- Does not guarantee "product yield"; only responsible for manufacturing quality according to wafer acceptance standards.
 
-#### COT 可以外包什么
+#### What Can Be Outsourced in COT
 
-COT 客户可以把前端设计、验证、后端、DFT、封装设计、测试开发、物流、FAE 大量外包。但以下事情不能“外包掉责任”：
+COT customers can extensively outsource front-end design, verification, back-end, DFT, packaging design, test development, logistics, and FAE. However, the following responsibilities **cannot be outsourced**:
 
-- 架构和规格的最终拍板。
-- GDS/mask 的最终签核。
-- Foundry/OSAT 的选择和合同。
-- 产品良率、成本、交付的最终责任。
-- 客户接口和产品责任。
+- Final decision on architecture and specifications.
+- Final signoff of GDS/mask.
+- Selection and contract of Foundry/OSAT.
+- Final responsibility for product yield, cost, and delivery.
+- Customer interface and product responsibility.
 
-用建筑行业类比：COT 客户同时是“业主”和“总集成商”，可以请设计院、请监理、把施工发包给总包或分包，但仍然要对图纸、预算、工期和验收负责。COT 客户可以不懂某一道后端工序，但必须拥有 GDS、选对供应商、签对合同、承担流片失败的结果。
+An analogy from the construction industry: COT customers are both the owner and the lead integrator, who can hire design institutes, hire supervisors, and subcontract construction to general or subcontractors. However, they still bear responsibility for the drawings, budget, schedule, and acceptance. COT customers may not be familiar with a specific back-end process, but they must own the GDS, select the right supplier, sign the correct contract, and bear the consequences of tape-out failure.
 
-#### COT 的成本结构
+#### Cost Structure of COT
 
-- **固定成本**：团队、EDA license、IP 授权、mask、测试/封装开发、原型流片。
-- **可变成本**：晶圆、封装、测试、良率损失、物流、库存。
-- **规模效应**：产量越高，固定成本摊得越薄，COT 的边际成本优势越明显。
-- **主要风险**：架构错误、respin、良率爬坡、产能分配、库存。
+- **Fixed Costs**: Team, EDA license, IP licensing, mask, test/packaging development, prototype tape-out.
+- **Variable Costs**: Wafer, packaging, testing, yield loss, logistics, inventory.
+- **Economies of Scale**: The higher the production volume, the thinner the fixed cost per unit, and the more pronounced the marginal cost advantage of COT.
+- **Main Risks**: Architecture errors, respin, yield ramp-up, capacity allocation, inventory.
 
-### 1.3 ASIC 模式：非 COT 的委托设计与交付
+### 1.3 ASIC Model: Non-COT Commissioned Design and Delivery
 
-> **ASIC 模式的本质是“把芯片设计交付的整体责任外包给一个总承包商”。客户买的是“可用的芯片 + 可控的 NRE/单价”，而不是“自己的设计数据库”。**
+> **The essence of the ASIC model is "outsourcing the overall responsibility of chip design delivery to a general contractor." The customer buys "a usable chip + controllable NRE/unit price," rather than "their own design database."**
 
-“ASIC”本来是产品类别（Application-Specific Integrated Circuit，专用集成电路）。本文按这一口径，把它作为**商业模式标签**，特指“非 COT 的、由外部 ASIC 公司承担定制芯片交付”的模式。它是一个光谱，包含 full turnkey、design-only、backend-only 等变体。
+"ASIC" originally refers to a product category (Application-Specific Integrated Circuit, Application-Specific Integrated Circuit). In this article, it is used as a **business model label**, specifically referring to the mode where a **custom chip delivery is handled by an external ASIC company**, i.e., **non-COT**. It is a spectrum that includes variants such as full turnkey, design-only, and back-end-only.
 
-| 变体 | 客户提供 | ASIC 公司负责 | GDS 归属 | 典型场景 |
+| Variant | Customer Provided | ASIC Company Responsibility | GDS Ownership | Typical Scenario |
 |---|---|---|---|---|
-| Full turnkey | 需求/规格 | 架构+设计+后端+流片+封测+量产 | ASIC 公司 | 无设计团队、低量、快上市 |
-| Design-only | 需求/规格 | 设计到 GDS | 客户 | 客户有制造/封测能力 |
-| Backend-only | 网表/RTL | DFT+后端+tapeout | 客户或共同 | 客户有前端能力 |
-| Front-end-only | 需求/规格 | 架构+RTL+验证 | 客户 | 客户有后端能力 |
-| 混合（相邻模式）：COT + design service | 架构/前端 | 后端/DFT/验证/物理实现 | 客户 | 想保留主权但团队不足 |
+| Full turnkey | Requirements/Specifications | Architecture + Design + Backend + Tape-out + Packaging & Test + Mass Production | ASIC Company | No design team, low volume, fast time-to-market |
+| Design-only | Requirements/Specifications | Design to GDS | Customer | Customer has manufacturing/testing capabilities |
+| Backend-only | Netlist/RTL | DFT + Backend + Tape-out | Customer or joint | Customer has frontend capabilities |
+| Front-end-only | Requirements/Specifications | Architecture + RTL + Verification | Customer | Customer has backend capabilities |
+| Hybrid (adjacent model): COT + design service | Architecture/Frontend | Backend/DFT/Verification/Physical Implementation | Customer | Want to retain control but lack team resources |
 
-> 表中的 GDS 归属是常见安排，实际以合同为准。Full turnkey 也可能约定客户拥有 GDS；design-only 也可能约定 ASIC 公司保留背景 IP。
+> The GDS ownership in the table is a common arrangement; actual ownership is determined by contract. Full turnkey may also specify that the customer owns the GDS; design-only may also specify that the ASIC company retains background IP.
 
-#### ASIC 公司通常具备什么
+#### What ASIC Companies Typically Have
 
-- **架构与平台能力**：参考架构、IP 组合、性能模型、PPA 评估。
-- **设计实现能力**：前端、验证、后端、DFT、封装/测试工程。
-- **供应链关系**：Foundry、OSAT、基板、测试厂的产能和价格。
-- **项目与质量管理**：多项目并行、milestone、质量体系、客户审计。
-- **信息安全**：客户 IP 隔离、访问控制、NDA、数据不落地。
+- **Architecture and Platform Capabilities**: Reference architecture, IP portfolio, performance models, PPA evaluation.
+- **Design Implementation Capabilities**: Front-end, verification, backend, DFT, packaging/test engineering.
+- **Supply Chain Relationships**: Foundry, OSAT, substrate, test facility capacity and pricing.
+- **Project and Quality Management**: Multi-project parallelism, milestones, quality systems, customer audits.
+- **Information Security**: Customer IP isolation, access control, NDA, data not landing.
 
-#### 客户在 ASIC 模式中的角色
+#### The Customer's Role in the ASIC Model
 
-- 定义需求、确认规格、批准架构和里程碑。
-- 提供专有 IP、软件、系统知识、测试场景。
-- 支付 NRE，按合同验收。
-- 通常不直接接触 GDS、Foundry、OSAT；对 WIP 和供应链的可见度较低。
-- 可能拥有 audit 权、质量协议、escrow、第二来源权。
+- Define requirements, confirm specifications, approve architecture and milestones.
+- Provide proprietary IP, software, system knowledge, test scenarios.
+- Pay NRE, and accept according to the contract.
+- Typically do not directly interact with GDS, Foundry, OSAT; have limited visibility into WIP and supply chain.
+- May have audit rights, quality agreements, escrow, and second-source rights.
 
-#### ASIC 的商务结构
+#### ASIC Business Structure
 
-- **NRE**：覆盖架构、设计、验证、后端、IP、mask、原型、测试/封装开发。通常按里程碑付款。
-- **单颗价格**：覆盖晶圆、封装、测试、良率损失、物流、质保和 ASIC 公司毛利。
-- **Royalty**：部分 IP 密集或长生命周期项目采用。
-- **最低量/滚动预测**：ASIC 公司要锁定产能和投资回收。
-- **价格年降**：量产阶段常见的商务条款。
+- **NRE** covers architecture, design, verification, back-end implementation, IP, masks, prototypes, and test and package development. Customers usually pay against milestones.
+- **Unit price** covers wafers, packaging, test, yield loss, logistics, warranty, and the ASIC provider’s gross margin.
+- **Royalties** are used on some IP-intensive or long-lived projects.
+- **Minimum volumes and rolling forecasts** help the ASIC provider reserve capacity and recover its investment.
+- **Annual price reductions** are common in volume-production agreements.
 
-### 1.4 一条谱系，而不是二元对立
+### 1.4 Delivery models form a spectrum
 
-纯 COT 和纯 turnkey 是光谱两端。真实项目大多在中间。判断一个项目属于哪种模式，**不要看“谁写 RTL”，而要看“谁对 GDS 和供应链负最终责任”**。
+Pure COT and full turnkey are the endpoints. Most projects fall somewhere between them. To classify a project, ask who has final responsibility for GDS and the supply chain. RTL authorship alone does not answer that question.
 
-| 模式 | 客户负责 | 伙伴负责 | GDS/掩模 | Foundry 合同 | 适用场景 |
+| Model | Customer responsibilities | Partner responsibilities | GDS/masks | Foundry contract | Typical application |
 |---|---|---|---|---|---|
-| 纯 COT | 架构、前端、后端、DFT、tapeout、封测、供应链 | 仅提供 IP/EDA/可选的溢出产能 | 客户 | 客户 | 大出货、强差异化、有完整团队 |
-| COT + 设计服务 | 架构、前端、产品、供应链 | 后端、DFT、验证、物理实现、部分前端 | 客户 | 客户 | 团队有缺口但想保留主权 |
-| 混合（前端客户/后端+量产伙伴） | 架构、前端 | 后端、tapeout、封测、量产 | 客户或共同 | 客户或伙伴 | 中等产量、时间紧 |
-| 纯 turnkey | 需求、规格、验收 | 全流程 | ASIC 公司 | ASIC 公司 | 无团队、低量、快上市 |
-| Design-only | 需求、制造 | 设计到 GDS | 客户 | 客户 | 客户有制造能力 |
-| Backend-only | 前端、网表 | DFT、后端、tapeout | 客户或共同 | 客户 | 客户有前端、缺后端 |
+| Pure COT | Architecture, front end, back end, DFT, tape-out, packaging and test, supply chain | IP, EDA, optional overflow capacity | Customer | Customer | High volume, differentiated product, full team |
+| COT with design services | Architecture, front end, product, supply chain | Back end, DFT, verification, physical implementation, some front-end work | Customer | Customer | Team wants control but needs extra capabilities |
+| Hybrid | Architecture and front end | Back end, tape-out, packaging and test, volume production | Customer or shared | Customer or partner | Medium volume, tight schedule |
+| Full turnkey | Requirements, specification, acceptance | Entire flow | ASIC provider | ASIC provider | Limited team, low volume, short time to market |
+| Design only | Requirements and manufacturing | Design through GDS | Customer | Customer | Customer has manufacturing capabilities |
+| Back end only | Front end and netlist | DFT, back end, tape-out | Customer or shared | Customer | Customer has front-end expertise and needs back-end support |
 
-> 表中的 GDS/掩模和 Foundry 合同归属是典型安排；真实合同可以把两者拆开（例如客户拥有 GDS，但由 ASIC 公司签 Foundry 合同）。
+> These are typical arrangements. A contract can assign GDS ownership to the customer and the foundry contract to the ASIC provider.
 
-> **关键**：合同里写“谁负责”不等于“谁执行”。COT 客户可以把执行外包，但保留 decision rights 和最终责任；ASIC 客户可以把执行外包，但通常也把 decision rights 的一部分让渡给了 ASIC 公司。**责任、控制权、风险三者要匹配。**
+**Key Point**: Writing "who is responsible" in the contract does not equal "who executes". COT customers can outsource execution but retain decision rights and ultimate responsibility; ASIC customers can also outsource execution, but typically transfer some decision rights to the ASIC company. **Responsibility, control, and risk must align.**
 
-### 1.5 六个常见误解
+### 1.5 Six Common Misconceptions
 
-1. **“COT 就是自己建晶圆厂。”** 错。自己建厂是 IDM；COT 仍然把晶圆制造外包给 Foundry。
-2. **“COT 就是所有环节自己做。”** 错。COT 可以大量外包，关键是客户拥有技术定义、GDS 和供应链决策权。
-3. **“ASIC 就是低端、落后。”** 错。不少先进 AI 芯片、网络芯片、汽车芯片由 ASIC 公司交付；ASIC 是一种交付模式，不是工艺等级。
-4. **“拿到 GDS 就等于拥有 IP。”** 错。GDS 是版图数据，IP 是授权关系；IP 的版权、专利、再授权权通常在 IP 供应商手里。
-5. **“COT 一定比 ASIC 便宜。”** 错。COT 前期固定投入高，产量不足、团队不齐、良率爬坡慢时，可能比 ASIC 更贵。
-6. **“Fabless 就是 COT。”** 错。Fabless 是“不做制造”，COT 是“客户拥有设计/供应链主权”；Fabless 公司也可以走 ASIC turnkey。
+1. **"COT means building your own wafer fab."** Wrong. Building your own fab is an IDM; COT still outsources wafer manufacturing to a Foundry.
+2. **"COT means doing everything yourself."** Wrong. COT can heavily outsource, but the key is that the customer owns the technology definition, GDS, and supply chain decision rights.
+3. **"ASIC means low-end and outdated."** Wrong. Many advanced AI chips, networking chips, and automotive chips are delivered by ASIC companies; ASIC is a delivery model, not a process node level.
+4. **"Having GDS means owning IP."** Wrong. GDS is layout data, while IP refers to licensing rights; the copyright, patents, and re-licensing rights of IP are typically held by the IP provider.
+5. **"COT is always cheaper than ASIC."** Wrong. COT has high upfront fixed costs, and when production volume is low, team is incomplete, and yield ramp is slow, it may be more expensive than ASIC.
+6. **"Fabless is the same as COT."** Wrong. Fabless means "not doing manufacturing," while COT means "customer owns design and supply chain sovereignty"; Fabless companies can also choose ASIC turnkey.
 
----
+## 2. Types of Fabless Companies
 
-## 2. Fabless 公司的不同类型
+### 2.1 Clarifying Six Terms
 
-### 2.1 先辨析六个词
+"Fabless company" is not a homogeneous group. To determine the type of a company, at least three questions should be asked: **Who defines the product? Who owns the design database? Who is responsible for manufacturing and delivery?**
 
-“Fabless 公司”不是一个同质的群体。判断一家公司是什么类型，至少要问三个问题：**谁定义产品？谁拥有设计数据库？谁承担制造和交付？**
-
-| 术语 | 强调点 | 容易混淆的点 |
+| Term | Emphasis | Points Often Confused |
 |---|---|---|
-| Fabless | 不拥有晶圆厂 | 不等于不做封测、不等于没有设计服务 |
-| Design house | 设计服务/设计公司 | 可以是 Fabless，也可以是 Fab-lite；可以做产品，也可以做服务 |
-| ASIC house | 定制芯片交付 | 不等于只做 ASIC 产品；很多也做 IP 和平台 |
-| COT | 客户拥有技术/数据/供应链主权 | 不是一种公司类型，而是一种交付模式 |
-| Chipless | 卖 IP，不卖芯片 | 不是传统 Fabless，但属于设计生态 |
-| IDM | 设计+制造+封测一体化 | 与 Fabless 相对，但可能部分外包 |
+| Fabless | Does not own a foundry | Not equal to not doing packaging and testing, not equal to having no design services |
+| Design house | Design services/design company | Can be a Fabless or a Fab-lite; can do products or services |
+| ASIC house | Custom chip delivery | Not equal to only doing ASIC products; many also do IP and platforms |
+| COT | Customer owns technology/data/supply chain sovereignty | Not a type of company, but a delivery model |
+| Chipless | Sells IP, not chips | Not traditional Fabless, but belongs to the design ecosystem |
+| IDM | Integrated design, manufacturing, and packaging/test | Opposite of Fabless, but may partially outsource |
 
-> 严格说，**COT 不是一种公司类型**，而是一种交付模式。产业里常把“走 COT 模式的产品公司”简称为“COT 客户”，但不要把它和“产品型 Fabless”“ASIC 公司”放在同一分类层级。
+> Strictly speaking, **COT is not a type of company**, but a delivery model. In the industry, it is common to refer to "companies that follow the COT model" as "COT customers," but do not place it on the same classification level as "product-oriented Fabless" or "ASIC company."
 
-### 2.2 六类 Fabless
+### 2.2 Six Types of Fabless
 
-| 类型 | 定义 | 收入来源 | 设计主权 | 典型模式 | 代表（示例） |
+| Type | Definition | Revenue Source | Design Sovereignty | Typical Model | Representative (Examples) |
 |---|---|---|---|---|---|
-| 产品型 Fabless | 自己定义产品、拥有品牌和渠道，芯片卖给多个客户或特定大客户 | 芯片销售 | 自己（COT）或伙伴（turnkey） | COT 为主，混合 | Qualcomm、MediaTek、NVIDIA、AMD、海思、兆易创新、韦尔股份 |
-| 服务型 Fabless / ASIC House | 按客户需求做定制设计，不拥有终端产品品牌 | NRE + 量产单颗毛利 + 可能的 royalty | ASIC 公司或客户（合同） | 替客户对接 Foundry/OSAT | Alchip、GUC、Faraday、VeriSilicon、Socionext、Broadcom Custom Silicon、Marvell Custom |
-| 系统自研型 Fabless | 系统公司/CSP/汽车 OEM 内部的芯片团队，芯片主要自用 | 系统/服务收入，芯片不单独卖 | 系统公司自己 | COT + 设计服务 | Apple、Google、Amazon、Microsoft、Meta、Tesla |
-| IP 型 Fabless / Chipless | 不卖芯片，卖 IP 授权和 royalty | License + Royalty | IP 路线图 | 无晶圆制造 | Arm、Imagination、Alphawave、Rambus、VeriSilicon IP |
-| Fab-lite（对照类型） | 保留部分晶圆/封测能力，先进节点外包 | 芯片销售 | 自己 | 部分自有 + 部分代工 | ST、NXP、Infineon（部分产品线/转型形态） |
-| 初创型 Fabless | 团队小、现金流有限、上市时间紧的芯片创业公司 | 融资 + 芯片销售/NRE | 自己或服务商 | COT-lite / turnkey | 各领域初创公司 |
+| Product Fabless | Define their own products, own brand and channels, sell chips to multiple customers or specific large customers | Chip sales | Own (COT) or partner (turnkey) | COT as main, hybrid | Qualcomm, MediaTek, NVIDIA, AMD, HiSilicon, Great Wall, Weir |
+| Service Fabless / ASIC House | Custom design according to customer needs, without owning end product brand | NRE + per-unit gross margin of mass production + possible royalty | ASIC company or customer (contract) | Act on behalf of customer to interface with Foundry/OSAT | Alchip, GUC, Faraday, VeriSilicon, Socionext, Broadcom Custom Silicon, Marvell Custom |
+| System In-House Fabless | Chip team within system company/CSP/automotive OEM, chips mainly for internal use | System/service revenue, chips not sold separately | System company itself | COT + design service | Apple, Google, Amazon, Microsoft, Meta, Tesla |
+| IP Fabless / Chipless | Do not sell chips, sell IP licensing and royalty | License + Royalty | IP roadmap | No wafer manufacturing | Arm, Imagination, Alphawave, Rambus, VeriSilicon IP |
+| Fab-lite (Contrast Type) | Retain some wafer/fabrication and packaging/test capabilities, advanced nodes outsourced | Chip sales | Own | Partially own + partially outsourced | ST, NXP, Infineon (some product lines/transformation form) |
+| Startup Fabless | Small team, limited cash flow, tight time to market for chip startups | Financing + chip sales/NRE | Own or service provider | COT-lite / turnkey | Startups in various fields |
 
-#### 2.2.1 产品型 Fabless
+#### 2.2.1 Product Fabless
 
-自己定义产品、拥有品牌和销售渠道，芯片卖给多个客户（merchant）或特定大客户。收入来自芯片销售，核心能力是产品定义、架构、软件生态和渠道。典型模式是 COT（大公司）或混合（中小公司）。这类公司最接近大众认知中的“芯片公司”。
+These companies define their own products and own their brands and sales channels. They sell chips to multiple merchant-market customers or to a particular large customer. Chip sales generate revenue. Their strengths lie in product definition, architecture, the software ecosystem, and distribution. Large firms typically use COT, while small and midsize firms often use a hybrid model. This category comes closest to what people generally mean by a “chip company.”
 
-**关键特征**：
+**Key Features**:
 
-- 产品路线图驱动，而不是单客户项目驱动。
-- 需要持续的品牌、渠道、FAE、软件生态投入。
-- 大公司通常自建后端/Foundry 工程团队，直接管理封测和供应链，走 COT。
-- 中小公司可能把后端/量产外包，走混合或 turnkey。
+- Product roadmap-driven, rather than single customer project-driven.
+- Requires continuous investment in brand, channel, FAE, and software ecosystem.
+- Large companies typically build their own backend/Foundry engineering teams, directly managing packaging and test and supply chain, following COT.
+- Medium and small companies may outsource backend/production, following hybrid or turnkey models.
 
-#### 2.2.2 服务型 Fabless / ASIC House
+#### 2.2.2 Service-oriented Fabless / ASIC House
 
-不拥有面向终端的产品品牌，按客户需求做定制设计，收入来自 NRE、量产单颗毛利，有时加 royalty。核心能力是架构咨询、IP 复用、设计实现、项目管理、Foundry/OSAT 关系和量产运营。
+Does not own a terminal product brand, and performs custom design according to customer needs. Revenue comes from NRE, per-unit gross margin from mass production, and sometimes royalty. Core capabilities include architecture consulting, IP reuse, design implementation, project management, Foundry/OSAT relationships, and production operations.
 
-**关键特征**：
+**Key Features**:
 
-- 多项目并行，项目管理和客户界面极其重要。
-- 需要平台化 IP 和可复用流程，否则每个项目都从零开始。
-- 客户 IP 隔离和信息安全是生命线。
-- 收入受客户项目进度、tapeout 成功率和量产爬坡影响。
-- 与 Foundry/OSAT 的规模和关系是竞争力的一部分。
+- Multiple projects in parallel, with project management and customer interface being extremely important.
+- Requires platformized IP and reusable processes, otherwise each project starts from scratch.
+- Customer IP isolation and information security are the lifeline.
+- Revenue is affected by customer project progress, tape-out success rate, and production ramp-up.
+- The scale and relationship with Foundry/OSAT are part of competitiveness.
 
-#### 2.2.3 系统自研型 Fabless
+#### 2.2.3 System Self-Research Fabless
 
-系统公司/CSP/汽车 OEM 内部的芯片团队，芯片不对外卖（或主要自用），目的是差异化、TCO、供应安全。核心能力是系统架构、软件、workload 理解和软硬协同。通常走 COT 或 COT+设计服务。
+Chip teams within system companies/CSPs/automotive OEMs, chips are not sold externally (or mainly used internally), aiming for differentiation, TCO, and supply security. Core capabilities include system architecture, software, workload understanding, and soft-hard synergy. Typically follows COT or COT + design service.
 
-**关键特征**：
+**Key Features**:
 
-- 芯片是系统竞争力的一部分，不单独核算“芯片毛利”。
-- 软件/系统团队强，芯片团队的组织形态因公司而异。
-- 对供应链安全、长期供货、定制化要求高。
-- 可能没有 merchant 销售/渠道部门。
-- 常用“COT + 设计服务”快速补后端/DFT/封测能力。
+- Chips are part of the system's competitiveness, and "chip gross margin" is not calculated separately.
+- Strong software/system teams, and the organizational structure of the chip team varies by company.
+- High requirements for supply chain security, long-term supply, and customization.
+- May not have merchant sales/channel departments.
+- Commonly use "COT + design service" to quickly supplement backend/DFT/packaging and test capabilities.
 
-#### 2.2.4 IP 型 Fabless / Chipless
+#### 2.2.4 IP-type Fabless / Chipless
 
-不卖芯片，卖 IP 授权和 royalty。核心能力是 IP 产品化、验证、文档、支持和生态。IP 公司是 COT 和 ASIC 两种模式的上游。
+Does not sell chips, sells IP licensing and royalty. Core capabilities include IP productization, verification, documentation, support, and ecosystem. IP companies are upstream of COT and ASIC models.
 
-**关键特征**：
+**Key Features**:
 
-- 收入是 license + royalty，毛利率高，但研发投入前置。
-- 产品是“可集成的 IP”，不是“可交付的芯片”。
-- 需要强大的文档、QA、兼容性测试和客户支持。
-- 与 EDA、Foundry、ASIC 公司形成生态联盟。
-- 先进接口 IP（PCIe、CXL、HBM、SerDes、UCIe）越来越关键。
+- Revenue is license + royalty, with high gross margin, but R&D investment is upfront.
+- The product is "integrable IP", not "deliverable chip".
+- Requires strong documentation, QA, compatibility testing, and customer support.
+- Forms an ecosystem alliance with EDA, Foundry, and ASIC provider.
+- Advanced interface IP (PCIe, CXL, HBM, SerDes, UCIe) is becoming increasingly critical.
 
-#### 2.2.5 Fab-lite（对照类型）
+#### 2.2.5 Fab-lite (Contrast Type)
 
-保留部分晶圆/封测能力，先进节点外包；介于 IDM 和 Fabless 之间。它不是纯 Fabless，但在讨论“Fabless 类型”时经常被拿来对照，因为很多传统 IDM 正在向 Fab-lite 转型。
+Retains some wafer/fabrication and packaging & test capabilities, outsourcing advanced nodes; it is between IDM and Fabless. It is not pure Fabless, but is often used as a contrast when discussing "Fabless types", as many traditional IDMs are transitioning toward Fab-lite.
 
-**关键特征**：
+**Key Features**:
 
-- 自有产能用于特色工艺/成熟节点，先进节点外包。
-- 资本开支低于 IDM，高于 Fabless。
-- 供应链更有控制力，但灵活性低于纯 Fabless。
-- 组织上同时有“内部工厂”和“外部代工”两套管理逻辑。
+- In-house capacity is used for specialty processes/mature nodes, while advanced nodes are outsourced.
+- Capital expenditure is lower than IDM, higher than Fabless.
+- Greater supply chain control, but less flexibility than pure Fabless.
+- Organizationally, it has both "internal factory" and "external foundry" management logic.
 
-#### 2.2.6 初创型 Fabless
+#### 2.2.6 Startup Fabless
 
-团队小、现金流有限、上市时间紧，通常用 MPW/Shuttle 验证，用设计服务补后端/DFT/封测，用 COT-lite 或 turnkey。核心风险是定义错误、IP 不成熟、量产资金不足。
+Small team, limited cash flow, tight time-to-market, typically uses MPW/Shuttle for validation, uses design services for backend/DFT/packaging & test, and uses COT-lite or turnkey. Core risks include incorrect definition, immature IP, and insufficient funds for mass production.
 
-**关键特征**：
+**Key Features**:
 
-- 首颗芯片通常不是“成本最优”，而是“尽快点亮、验证市场”。
-- 团队以架构、前端、软件为主，后端/DFT/封测靠外部。
-- 常用“COT + 设计服务”保留架构主权，同时借外部执行力。
-- 需要预留 respin 和量产爬坡资金。
+- The first chip is usually not "cost-optimal", but rather "to quickly power on and validate the market".
+- The team is mainly composed of architecture, front-end, and software, while backend/DFT/packaging & test rely on external resources.
+- Commonly uses "COT + design services" to retain architectural sovereignty, while leveraging external execution power.
+- Needs to reserve funds for respin and mass production ramp-up.
 
-### 2.3 类型之间的关系
+### 2.3 Relationships Between Types
 
-- **不是互斥的**：Broadcom、Marvell 既有产品业务，也有 custom silicon 业务；Qualcomm 是产品型 Fabless；Apple 是系统自研；Arm 是 IP 型。很多公司同时具备多种属性。
-- **会演化**：产品公司可能把设计服务独立成 BU；系统公司可能把芯片团队独立成公司；ASIC 公司可能积累 IP 平台，推出参考芯片；IP 公司可能向 chiplet 延伸。
-- **“COT 公司”不是一种类型**：它只是“走 COT 模式的公司”的简称。一家产品型 Fabless 可以是 COT 客户，一家系统公司也可以是 COT 客户，一家 ASIC 公司也可以在某个项目里以 COT 方式服务客户。
+- **Not mutually exclusive**: Broadcom, Marvell have both product business and custom silicon business; Qualcomm is a product-type Fabless; Apple is system self-research; Arm is IP-type. Many companies have multiple attributes simultaneously.
+- **It evolves**: Product companies may spin off design services into a BU; system companies may spin off chip teams into separate companies; ASIC companies may accumulate IP platforms and launch reference chips; IP companies may extend into chiplet.
+- **"COT company" is not a type**: It is just a short for "company that follows COT model". A product-type Fabless can be a COT customer, a system company can also be a COT customer, and an ASIC company can serve customers in a COT way for a certain project.
 
-### 2.4 一张 2×2：谁拥有需求，谁拥有 GDS
+### 2.4 A 2x2: Who owns the demand, who owns the GDS
 
-| | 客户拥有需求 | 公司拥有需求 |
+| | Customer owns the demand | Company owns the demand |
 |---|---|---|
-| **公司拥有 GDS** | **COT 客户 / 系统自研**：客户定义需求，自己或组织团队做到 GDS，直接对接 Foundry | **产品型 Fabless（COT）**：公司定义产品，自己做设计，直接对接 Foundry |
-| **伙伴拥有 GDS** | **ASIC turnkey**：客户定义需求，ASIC 公司交付芯片 | **产品型 Fabless（turnkey）/ ASSP**：公司定义产品，但把设计/交付外包 |
+| **Company owns the GDS** | **COT customer / system self-research**: Customer defines the demand, the company itself or organizes a team to complete the GDS, directly interfaces with Foundry | **Product-type Fabless (COT)**: Company defines the product, does the design itself, directly interfaces with Foundry |
+| **Partner owns the GDS** | **ASIC turnkey**: Customer defines the demand, ASIC company delivers the chip | **Product-type Fabless (turnkey)/ ASSP**: Company defines the product, but outsources the design/deliver |
 
-> 这张表的核心不是“谁写代码”，而是“谁拥有需求”和“谁拥有 GDS”。两个维度组合出四种典型关系，也决定了风险、成本和退出方式。
+> The core of this table is not "who writes the code", but "who owns the demand" and "who owns the GDS". The combination of the two dimensions results in four typical relationships, which also determine the risk, cost, and exit options.
 
-### 2.5 COT 能力成熟度（自评）
+### 2.5 COT capability maturity (self-assessment)
 
-COT 不是“有”或“没有”，而是能力成熟度。企业可以据此判断自己适合纯 COT、混合还是 ASIC。
+COT is not "yes" or "no", but a level of capability maturity. Companies can use this to determine whether they are suitable for pure COT, hybrid, or ASIC.
 
-| 等级 | 特征 | 能做什么 | 典型风险 |
+| Level | Feature | What It Can Do | Typical Risks |
 |---|---|---|---|
-| L1 依赖型 | 有产品/架构，但没有后端和量产团队 | 只能做架构/前端，后端/封测/量产外包 | 供应商锁定、进度不可控 |
-| L2 前端型 | 有前端/验证，缺后端/DFT/Foundry 工程 | 可做 COT + 设计服务 | 后端/tapeout 依赖伙伴 |
-| L3 后端型 | 有后端/DFT/签核能力，封测/供应链外包 | 可做较完整的 COT | 封测/良率/产能管理薄弱 |
-| L4 运营型 | 有 Foundry 工程、封测、测试、供应链、质量体系 | 可做多项目 COT | 先进封装/chiplet 能力不足 |
-| L5 平台型 | 多产品线、平台化 IP、先进封装/chiplet、全球供应链 | 可做领先节点 COT 和平台复用 | 组织复杂度、资本效率 |
+| L1 Dependent | Has product/architecture, but no backend and mass production team | Can only do architecture/frontend, backend/packaging/test/manufacturing outsourced | Vendor lock-in, uncontrollable schedule |
+| L2 Frontend | Has frontend/validation, lacks backend/DFT/Foundry engineering | Can do COT + design services | Backend/tapeout dependency on partners |
+| L3 Backend | Has backend/DFT/signoff capabilities, packaging/test/supply chain outsourced | Can do relatively complete COT | Weakness in packaging/yield/production management |
+| L4 Operational | Has Foundry engineering, packaging, testing, supply chain, quality system | Can do multi-project COT | Advanced packaging/chiplet capabilities insufficient |
+| L5 Platform | Multi-product lines, platformized IP, advanced packaging/chiplet, global supply chain | Can do leading node COT and platform reuse | Organizational complexity, capital efficiency |
 
----
+## 3. Overview of the Full Process: From Architecture Definition to Delivery
 
-## 3. 全流程总览：从架构定义到交付
-
-### 3.1 十个阶段与九个闸门
+### 3.1 Ten Phases and Nine Gates
 
 ```mermaid
 flowchart LR
-  S0["S0 市场与商业论证"] --> S1["S1 产品定义与规格"]
-  S1 --> S2["S2 架构定义与可行性"]
-  S2 --> S3["S3 前端设计与 IP 集成"]
-  S3 --> S4["S4 验证、DFT 与软件协同"]
-  S4 --> S5["S5 后端物理实现与签核"]
-  S5 --> S7["S7 流片、制造与硅后调试"]
-  S2 -.-> S6["S6 工艺、封装、测试与供应链准备"]
+  S0["S0 Market and Business Justification"] --> S1["S1 Product Definition and Specifications"]
+  S1 --> S2["S2 Architecture Definition and Feasibility"]
+  S2 --> S3["S3 Front-End Design and IP Integration"]
+  S3 --> S4["S4 Verification, DFT, and Software Co-verification"]
+  S4 --> S5["S5 Backend Physical Implementation and Signoff"]
+  S5 --> S7["S7 Tape-out, Manufacturing, and Post-Silicon Debug"]
+  S2 -.-> S6["S6 Process, Packaging, Testing, and Supply Chain Preparation"]
   S3 -.-> S6
   S5 -.-> S6
   S6 -.-> S7
-  S7 --> S8["S8 封装测试、认证与量产爬坡"]
-  S8 --> S9["S9 量产、交付、现场支持与 EOL"]
+  S7 --> S8["S8 Packaging Testing, Certification, and Ramp-up"]
+  S8 --> S9["S9 Mass Production, Delivery, Field Support, and EOL"]
 ```
 
-> S6 不是“最后才做”的阶段，而是从 S2 开始并行推进的“使能/量产准备”阶段。很多项目失败，不是设计做不出来，而是封装、测试、基板、产能没有提前准备。
+> S6 is not a stage that is done at the end, but rather a "Enablement/Production Preparation" stage that starts from S2 and runs in parallel. Many projects fail not because the design cannot be made, but because packaging, testing, substrate, and capacity are not prepared in advance.
 >
-> S0–S1 是架构定义之前的“输入阶段”，列在这里是为了说明架构不是凭空产生的；S2–S9 是通常所说的“从架构到交付”的主流程。
+> S0–S1 are the "input stages" before architecture definition and are listed here to indicate that architecture is not created out of nowhere; S2–S9 are typically referred to as the main flow from architecture to delivery.
 
-| 阶段 | 核心问题 | 关键交付物 | 闸门 | COT 的最终负责（A） | ASIC 的最终负责（A） |
+| Stage | Core Question | Key Deliverables | Gate | COT Final Owner (A) | ASIC Final Owner (A) |
 |---|---|---|---|---|---|
-| S0 市场与商业论证 | 值不值得做？ | 商业计划、目标规格、预算 | G0 立项 | 客户 CEO/产品委员会 | 客户 CEO/产品委员会 |
-| S1 产品定义与规格 | 做什么、不做什么？ | PRD、系统规格、合规矩阵 | G1 规格冻结 | 客户产品/系统负责人 | 客户产品负责人（ASIC 公司对可实现性负责） |
-| S2 架构与可行性 | 怎么做、能否做成？ | 架构规格、IP 清单、性能模型、floorplan | G2 架构评审 | 客户首席架构师 | ASIC 公司首席架构师（客户批准） |
-| S3 前端设计与 IP 集成 | 能否变成干净可综合的 RTL？ | RTL、集成规格、lint/CDC 报告 | G3 RTL 冻结 | 客户前端负责人 | ASIC 公司前端负责人 |
-| S4 验证、DFT 与软件协同 | 如何证明它是对的？ | 验证报告、覆盖率、DFT 规格、软件版本 | G4 验证签核 | 客户 DV 负责人 | ASIC 公司 DV 负责人 |
-| S5 后端物理实现与签核 | 能否变成可制造的 GDS？ | GDS、STA/PV/IR/EM 签核报告、tapeout 包 | G5 流片评审 | 客户后端负责人 | ASIC 公司后端负责人 |
-| S6 工艺、封装、测试与供应链准备 | 能否制造、封装、测试、供应？ | 封装规格、测试程序、qual 计划、供应计划 | G5 流片/量产准备评审 | 客户 NPI/运营负责人 | ASIC 公司 NPI/运营负责人 |
-| S7 流片、制造与硅后调试 | 第一颗硅能否点亮？ | 首硅、bring-up 报告、特性数据、errata | G6 点亮退出 | 客户产品工程/硅后负责人 | ASIC 公司 NPI/硅后负责人 |
-| S8 封装测试、认证与量产爬坡 | 能否稳定、可靠、低成本量产？ | qual 报告、测试程序、yield 看板、PRQ | G7 量产放行 | 客户质量/产品工程负责人 | ASIC 公司质量/NPI 负责人 |
-| S9 量产、交付、现场支持与 EOL | 如何持续、稳定、可盈利地交付？ | 交付芯片、CoC、PCN、RMA/8D、EOL 通知 | G8 持续量产 | 客户供应链/销售负责人 | ASIC 公司运营/销售负责人 |
+| S0 Market and Business Justification | Worth doing? | Business plan, target specification, budget | G0 Initiation | Customer CEO/Product Committee | Customer CEO/Product Committee |
+| S1 Product Definition and Specification | What to do, what not to do? | PRD, system specification, compliance matrix | G1 Specification Freeze | Customer Product/System Owner | Customer Product Owner (ASIC Company is responsible for feasibility) |
+| S2 Architecture and Feasibility | How to do it, can it be done? | Architecture specification, IP list, performance model, floorplan | G2 Architecture Review | Customer Chief Architect | ASIC Company Chief Architect (Customer approval) |
+| S3 Frontend Design and IP Integration | Can it be turned into clean synthesizable RTL? | RTL, integration specification, lint/CDC report | G3 RTL Freeze | Customer Frontend Owner | ASIC Company Frontend Owner |
+| S4 Verification, DFT and Software Co-simulation | How to prove it is correct? | Verification report, coverage, DFT specification, software version | G4 Verification Signoff | Customer DV Owner | ASIC Company DV Owner |
+| S5 Backend Physical Implementation and Signoff | Can it be turned into manufacturable GDS? | GDS, STA/PV/IR/EM signoff report, tapeout package | G5 Tape-out Review | Customer Backend Owner | ASIC Company Backend Owner |
+| S6 Process, Packaging, Testing and Supply Chain Preparation | Can it be manufactured, packaged, tested, and supplied? | Packaging specification, test program, qual plan, supply plan | G5 Tape-out/Production Preparation Review | Customer NPI/Operations Owner | ASIC Company NPI/Operations Owner |
+| S7 Tape-out, Manufacturing and Post-silicon Debug | Can the first silicon be turned on? | First silicon, bring-up report, feature data, errata | G6 Power-on Exit | Customer Product Engineering/Post-silicon Owner | ASIC Company NPI/Post-silicon Owner |
+| S8 Packaging Test, Certification and Production Ramp-up | Can it be stably, reliably, and low-costly mass-produced? | Qual report, test program, yield dashboard, PRQ | G7 Production Release | Customer Quality/Product Engineering Owner | ASIC Company Quality/NPI Owner |
+| S9 Mass Production, Delivery, Field Support and EOL | How to continuously, stably, and profitably deliver? | Delivered chips, CoC, PCN, RMA/8D, EOL notice | G8 Continuous Mass Production | Customer Supply Chain/Sales Owner | ASIC Company Operations/Sales Owner |
 
-> 表中的“ASIC 的最终负责（A）”以 **full turnkey** 为默认场景。若是 design-only、backend-only 或 front-end-only，A 的转移点会相应后移或分拆；具体见 1.3 的变体表。
+> The "ASIC Final Responsibility (A)" in the table defaults to **full turnkey**. If it is design-only, backend-only, or front-end-only, the transfer point of A will shift or be split accordingly; see the variant table in 1.3 for details.
 
-### 3.2 时间量级
+### 3.2 Time Scale
 
-| 阶段 | 量级参考 | 说明 |
+| Phase | Time Scale Reference | Notes |
 |---|---|---|
-| S1–S2 产品定义与架构 | 3–9 个月 | 复杂度、IP 成熟度、工艺选择影响很大 |
-| S3 前端设计 | 6–12 个月 | 与架构有重叠，IP 集成是关键路径 |
-| S4 验证与软件 | 6–12 个月 | 通常与前端并行，先进 SoC 更长 |
-| S5 后端与签核 | 3–6 个月 | 先进节点、MCMM、IR/EM 可能更久 |
-| S6 使能与量产准备 | 3–9 个月 | 与 S2–S5 并行，封装/基板/测试是长周期项 |
-| S7 流片与 bring-up | 3–6 个月 | mask + fab + 封装 + 首硅调试 |
-| S8 认证与爬坡 | 3–6 个月 | 汽车/工业认证更久 |
-| **合计** | **18–36 个月** | 先进 SoC 常见；成熟节点/小芯片可能 12–24 个月 |
+| S1–S2 Product Definition and Architecture | 3–9 months | Greatly influenced by complexity, IP maturity, and process selection |
+| S3 Front-End Design | 6–12 months | Overlaps with architecture, IP integration is the critical path |
+| S4 Verification and Software | 6–12 months | Usually runs in parallel with front-end, longer for advanced SoCs |
+| S5 Backend and Signoff | 3–6 months | May take longer for advanced nodes, MCMM, IR/EM |
+| S6 Enablement and Mass Production Preparation | 3–9 months | Runs in parallel with S2–S5, packaging/substrate/test are long-cycle items |
+| S7 Tape-out and Bring-up | 3–6 months | Mask + fab + packaging + first silicon debug |
+| S8 Certification and Ramp-up | 3–6 months | Longer for automotive/industrial certification |
+| **Total** | **18–36 months** | Common for advanced SoCs; mature nodes/small chips may take 12–24 months |
 
-> 以上只是量级参考，不是承诺。实际周期取决于工艺节点、芯片复杂度、IP 成熟度、团队经验、Foundry/OSAT 产能和客户决策速度。
+> The above is only a time scale reference, not a promise. The actual cycle depends on process node, chip complexity, IP maturity, team experience, Foundry/OSAT capacity, and customer decision speed.
 
-### 3.3 交付物的五种形态
+### 3.3 Five Forms of Delivery
 
-“芯片交付到用户”不是一个单一动作。不同模式下，交付物形态不同：
+"Delivering a chip to the user" is not a single action. The form of delivery varies depending on the mode:
 
-| 形态 | 内容 | 典型模式 | 客户需要的能力 |
+| Form | Content | Typical Mode | Customer Required Capabilities |
 |---|---|---|---|
-| 晶圆（Wafer） | 未切割的晶圆，客户自行 CP/封测 | 纯 COT | 封测管理、测试工程、良率分析 |
-| 裸片（KGD） | 已知良品 die，客户自行封装 | COT、chiplet | 先进封装、KGD 测试、系统集成 |
-| 封装成品 | 封装并测试好的芯片 | ASIC、COT + OSAT | 系统验证、整机集成 |
-| 模组/板卡/系统 | SiP、OAM、PCIe 卡、参考设计 | ASIC、系统自研 | 系统软件、整机/平台集成 |
-| 软件/SDK/文档 | 驱动、SDK、编译器、errata、qual 报告 | 两种模式都有 | 软件集成、客户支持 |
+| Wafer | Un-cut wafer, customer performs CP/packaging and testing | Pure COT | Packaging and testing management, test engineering, yield analysis |
+| KGD | Known good die, customer performs packaging | COT, chiplet | Advanced packaging, KGD testing, system integration |
+| Packaged Product | Packaged and tested chip | ASIC, COT + OSAT | System verification, system/platform integration |
+| Module/Board/System | SiP, OAM, PCIe card, reference design | ASIC, system self-research | System software, system/platform integration |
+| Software/SDK/Documentation | Driver, SDK, compiler, errata, qual report | Both modes | Software integration, customer support |
 
-> 在 B2B 语境中，“交付到用户”可能是交付给客户的客户（OEM/ODM），也可能是交付给最终端用户。合同里要明确交付节点、验收标准、质量责任和 RMA 流程。
+> In the B2B context, "delivery to the user" may refer to delivery to the customer's customer (OEM/ODM), or to the end user. The contract should clearly define delivery milestones, acceptance criteria, quality responsibility, and RMA process.
 
-### 3.4 全流程的三条主线
+### 3.4 Three Main Lines of the Full Process
 
-芯片项目不是一条线，而是三条主线并行：
+A chip project is not a single line, but three parallel main lines:
 
-| 主线 | 起点 | 终点 | 关键闸门 |
+| Main Line | Start | End | Key Gate |
 |---|---|---|---|
-| 技术主线 | 规格 → 架构 → RTL → GDS → 硅 → 量产 | 可量产的产品 | G1–G7 |
-| 商务主线 | 商业论证 → 合同 → PO → 交付 → 回款 | 可持续的生意 | G0、合同评审、量产放行 |
-| 质量主线 | 质量计划 → DFT/验证 → qual → PRQ → DPPM | 客户满意 | G4、G7、G8 |
+| Technical Main Line | Specification → Architecture → RTL → GDS → Silicon → Mass Production | A producible product | G1–G7 |
+| Business Main Line | Business justification → Contract → PO → Delivery → Collection | A sustainable business | G0, contract review, mass production release |
+| Quality Main Line | Quality plan → DFT/verification → Qual → PRQ → DPPM | Customer satisfaction | G4, G7, G8 |
 
-> 很多项目“技术成功、商业失败”，是因为只盯技术主线，忽略了商务主线和质量主线。COT/ASIC 的选择，本质上是三条主线如何在客户和供应商之间分配。
+> Many projects "technically successful, commercially failed" because they focus only on the technical main line and neglect the business and quality main lines. The choice between COT/ASIC essentially determines how the three main lines are distributed between the customer and the supplier.
 
-### 3.5 责任重心的转移
+### 3.5 Transfer of Responsibility Focus
 
-把十个阶段压缩成一句话：**COT 模式下，客户始终是 A；在典型的 full turnkey ASIC 项目中，A 在 S1 之后从客户转移到 ASIC 公司。** 对于 design-only、backend-only 等变体，A 的转移点会相应后移。这也是为什么 ASIC 合同要把“规格责任”和“实现责任”分开写。
+**In COT mode, the customer remains A throughout; in a typical full turnkey ASIC project, A transfers from the customer to the ASIC company after S1.** For variants like design-only or backend-only, the transfer point of A shifts accordingly. This is why ASIC contracts separate "specification responsibility" and "implementation responsibility."
 
-| 阶段 | COT 的 A | ASIC 的 A | 客户在 ASIC 模式中的角色 |
+| Stage | COT's A | ASIC's A | Customer's Role in ASIC Mode |
 |---|---|---|---|
-| S0–S1 | 客户 | 客户 | 决策者、需求定义者 |
-| S2–S5 | 客户 | ASIC 公司 | 评审者、批准者 |
-| S6–S8 | 客户 | ASIC 公司 | 验收者、审计者 |
-| S9 | 客户 | ASIC 公司 | 合同管理者、客户界面 |
+| S0–S1 | Customer | Customer | Decision-maker, Requirements Definer |
+| S2–S5 | Customer | ASIC Company | Reviewer, Approver |
+| S6–S8 | Customer | ASIC Company | Validator, Auditor |
+| S9 | Customer | ASIC Company | Contract Manager, Customer Interface |
 
-### 3.6 两种模式的全流程叙事
+### 3.6 Full Process Narrative of the Two Models
 
-**COT 模式（以 full COT 为例）**
+**COT Mode (Full COT Example)**
 
-1. 客户定义产品、架构、工艺和 IP 策略，完成商业论证。
-2. 客户（可用设计服务补能力）完成前端、验证、后端和签核，客户拍板 GDS。
-3. 客户直接向 Foundry 下单 tapeout/wafer，向 OSAT 下单封装测试，向 IP/EDA 付费。
-4. 客户做首硅 bring-up、qual、量产爬坡和交付，Foundry/OSAT 按合同承担制造/封测责任。
-5. 客户承担设计功能、产品良率、库存和交付的最终责任，同时保留 GDS、mask 和供应链主权。
+1. The customer defines the product, architecture, process, and IP strategy, completing the business case.
+2. The customer (with optional design services to supplement capabilities) completes front-end, verification, back-end, and signoff, and approves the GDS.
+3. The customer directly places an order with the Foundry for tapeout/wafer and with the OSAT for packaging and test, and pays for IP/EDA.
+4. The customer performs first silicon bring-up, qualification, mass production ramp-up, and delivery, while the Foundry/OSAT assumes manufacturing and packaging/test responsibilities as per the contract.
+5. The customer bears the final responsibility for design functionality, product yield, inventory, and delivery, while retaining sovereignty over GDS, masks, and the supply chain.
 
-**ASIC 模式（以 full turnkey 为例）**
+**ASIC Mode (Full Turnkey Example)**
 
-1. 客户提出需求/规格，ASIC 公司做架构、可行性、NRE/单价估算。
-2. ASIC 公司完成前端、验证、后端、DFT，客户按里程碑评审和批准。
-3. ASIC 公司向 Foundry tapeout、向 OSAT 下单封测，管理 IP/EDA 和供应链。
-4. ASIC 公司做 bring-up、qual、量产爬坡，向客户交付封装测试好的芯片/模组。
-5. 客户按 NRE + 单价付费，承担 spec/市场风险；ASIC 公司按合同承担设计执行和交付责任。
+1. The customer proposes requirements/specifications, and the ASIC company handles architecture, feasibility, NRE/unit cost estimation.
+2. The ASIC company completes front-end, verification, back-end, and DFT, with the customer reviewing and approving at each milestone.
+3. The ASIC company places an order with the Foundry for tapeout and with the OSAT for packaging and test, managing IP/EDA and the supply chain.
+4. The ASIC company performs bring-up, qualification, mass production ramp-up, and delivers the packaged and tested chip/module to the customer.
+5. The customer pays based on NRE + unit cost, bearing the spec and market risks; the ASIC company assumes responsibility for design execution and delivery as per the contract.
 
-> 这两个叙事是“骨架”，第 4 章按阶段展开“肌肉和神经”：每个阶段谁负责、交付什么、什么算通过、常见怎么失败。
+These two narratives are the "skeleton," and Chapter 4 unfolds the "muscles and nerves" in stages: who is responsible for each stage, what is delivered, what constitutes passing, and how common failures occur.
 
----
+## 4. Stage-by-Stage Breakdown: Who Does What When
 
-## 4. 逐阶段拆解：谁在什么时间做什么
-
-> 本章按“从架构定义到产品交付”的顺序展开。每个阶段都给出：阶段问题、主要活动、COT/ASIC 的责任对比、交付物与闸门、参与的公司角色、参与的内部部门、常见失败模式。
+> This chapter unfolds in the order of "from architecture definition to product delivery." Each stage provides: stage questions, main activities, COT/ASIC responsibility comparison, deliverables and gates, participating company roles, internal department involvement, and common failure modes.
 >
-> 表中的 **A（Accountable）** 指最终负责、拍板并承担结果的人；**R（Responsible）** 指主要执行者。一个阶段通常只有一个 A，但可以有多个 R。以下 ASIC 模式以 **full turnkey** 为默认场景；design-only、backend-only 等变体的 A/R 会相应变化。
+> In the table, **A (Accountable)** refers to the person ultimately responsible, who makes the decision and takes the result; **R (Responsible)** refers to the main executor. A stage typically has only one A, but can have multiple R's. The following ASIC model is based on the **full turnkey** scenario by default; variations such as design-only, backend-only, etc., will have corresponding changes in A/R.
 
-### 4.1 S0 市场洞察与商业论证
+### 4.1 S0 Market Insight and Business Case
 
-**这一阶段回答的问题**：这个芯片值不值得做？用 COT、ASIC 还是直接买 ASSP？
+**The question this stage answers**: Is this chip worth doing? Should we use COT, ASIC, or directly buy an ASSP?
 
-**主要活动**
+**Main Activities**
 
-- 市场与客户需求：TAM/SAM/SOM、目标客户、替代方案、竞争格局。
-- 产品定位：性能/成本/功耗/上市时间的差异化。
-- 商业模型：销量、价格、生命周期、毛利率、NRE、现金流。
-- 成本模型：die size、wafer 价格、封装、测试、良率、IP/EDA。
-- 模式选择：COT、ASIC、混合、外购 ASSP、FPGA 原型。
-- 财务与风险：NPV/IRR、融资、技术风险、供应链风险、合规风险。
+- Market and Customer Needs: TAM/SAM/SOM, target customers, alternatives, competitive landscape.
+- Product Positioning: Differentiation in performance/cost/power/launch time.
+- Business Model: Sales volume, pricing, lifecycle, gross margin, NRE, cash flow.
+- Cost Model: Die size, wafer price, packaging, testing, yield, IP/EDA.
+- Mode Selection: COT, ASIC, hybrid, purchasing ASSP, FPGA prototype.
+- Financial and Risk: NPV/IRR, financing, technical risk, supply chain risk, compliance risk.
 
-| 维度 | COT 模式 | ASIC 模式 |
+| Dimension | COT Model | ASIC Model |
 |---|---|---|
-| 最终负责（A） | 客户 CEO/产品委员会 | 客户 CEO/产品委员会 |
-| 主要执行（R） | 客户战略/产品/财务 | 客户战略/产品/财务 + ASIC 公司销售/解决方案 |
-| 客户角色 | 自己做商业论证和投资决策 | 自己做商业论证，ASIC 公司提供 NRE/单价估算 |
-| 关键外部接口 | Foundry 成本、IP 报价、设计服务报价 | ASIC 公司报价、参考案例 |
-| 风险主要落在 | 固定投资、产能、库存 | NRE 沉没、供应商锁定 |
+| Final Responsibility (A) | Customer CEO/Product Committee | Customer CEO/Product Committee |
+| Main Executor (R) | Customer Strategy/Product/Finance | Customer Strategy/Product/Finance + ASIC Company Sales/Solutions |
+| Customer Role | Do the business case and investment decision themselves | Do the business case themselves, ASIC company provides NRE/unit cost estimation |
+| Key External Interface | Foundry cost, IP quotation, design service quotation | ASIC company quotation, reference cases |
+| Risk Mainly Lies With | Fixed investment, capacity, inventory | NRE sunk cost, supplier lock-in |
 
-**交付物与闸门**：商业计划、目标规格、预算、进度、采购策略；**G0 立项**。
+**Deliverables and Gates**: Business plan, target specifications, budget, schedule, procurement strategy; **G0 Initiation**.
 
-**参与的公司角色**：市场研究机构、分销商/渠道、Foundry、ASIC 公司、IP 供应商、财务顾问。
+**Roles Involved**: Market research institutions, distributors/channels, Foundry, ASIC company, IP supplier, financial advisor.
 
-**参与的内部部门**：战略/投资、产品管理、市场、销售、财务、PMO、法务。
+**Internal Departments Involved**: Strategy/investment, product management, marketing, sales, finance, PMO, legal.
 
-**常见失败模式**
+**Common Failure Modes**
 
-- 高估销量、低估 NRE 和量产资金。
-- 只看芯片单价，不算封装/测试/良率/库存/物流。
-- 工艺选择与产品生命周期不匹配。
-- 没有想清楚“差异化在哪里”，最后做成同质化产品。
+- Overestimating sales, underestimating NRE and mass production funding.
+- Focusing only on chip unit price, without considering packaging/test/yield/inventory/logistics.
+- Mismatch between process selection and product lifecycle.
+- Not clearly defining "where the differentiation lies," resulting in homogenized products.
 
-### 4.2 S1 产品定义与规格
+### 4.2 S1 Product Definition and Specifications
 
-**这一阶段回答的问题**：做什么、不做什么？哪些需求是必须的，哪些可以砍？
+**Questions Addressed in This Phase**: What to do, what not to do? Which requirements are mandatory, which can be cut?
 
-**主要活动**
+**Main Activities**
 
-- 用例与场景：目标应用、workload、接口、环境、寿命、客户系统。
-- 规格：性能、功耗、面积、温度、封装、引脚、协议、安全、功能安全、可靠性。
-- 软件：boot、OS、driver、firmware、SDK、toolchain、虚拟化、安全。
-- 商业：成本目标、价格、版本/衍生、生命周期、供货策略。
-- 合规：行业标准、认证、出口管制、客户特殊要求。
-- 需求追溯：每条需求有来源、优先级、验收方法。
+- Use cases and scenarios: Target application, workload, interface, environment, lifespan, customer system.
+- Specifications: Performance, power consumption, area, temperature, packaging, pins, protocol, security, functional safety, reliability.
+- Software: Boot, OS, driver, firmware, SDK, toolchain, virtualization, security.
+- Business: Cost target, price, version/derivative, lifecycle, supply strategy.
+- Compliance: Industry standards, certification, export control, customer special requirements.
+- Requirements traceability: Each requirement has a source, priority, and acceptance method.
 
-| 维度 | COT 模式 | ASIC 模式 |
+| Dimension | COT Mode | ASIC Mode |
 |---|---|---|
-| 最终负责（A） | 客户产品经理/系统架构师 | 客户产品经理；ASIC 公司解决方案架构师对可实现性负责 |
-| 主要执行（R） | 客户产品/系统/软件/质量 | 客户 + ASIC 公司解决方案/架构 |
-| 客户角色 | 拥有 spec，拍板优先级和取舍 | 提出需求，确认 spec，管理变更 |
-| 关键外部接口 | IP、Foundry、标准组织、客户 | ASIC 公司 |
-| 风险主要落在 | 规格错误/蔓延 | 规格错误（客户）；实现误解（ASIC 公司） |
+| Final Responsibility (A) | Customer product manager/system architect | Customer product manager; ASIC company solution architect responsible for feasibility |
+| Main Execution (R) | Customer product/system/software/quality | Customer + ASIC company solution/architecture |
+| Customer Role | Owns spec, decides priority and trade-offs | Proposes requirements, confirms spec, manages changes |
+| Key External Interfaces | IP, Foundry, standard organizations, customer | ASIC company |
+| Risk Mainly Lies With | Specification errors/migration | Specification errors (customer); implementation misunderstanding (ASIC company) |
 
-**交付物与闸门**：PRD、系统规格、接口规格、合规矩阵、成本目标、进度；**G1 规格冻结**（变更走 change control）。
+**Deliverables and Gate**: PRD, system specification, interface specification, compliance matrix, cost target, schedule; **G1 Specification Freeze** (changes go through change control).
 
-**参与的公司角色**：OEM/ODM、软件伙伴、IP 供应商、标准组织、认证机构。
+**Roles Involved**: OEM/ODM, software partners, IP supplier, standard organizations, certification bodies.
 
-**参与的内部部门**：产品管理、系统架构、软件、FAE、质量、法务、财务。
+**Internal Departments Involved**: Product management, system architecture, software, FAE, quality, legal, finance.
 
-**常见失败模式**
+**Common Failure Modes**
 
-- 需求含糊，靠“后面再说”推进。
-- 漏掉关键用例（如低功耗待机、热插拔、故障恢复）。
-- 接口/协议版本不匹配，导致 IP 或系统返工。
-- 功耗/成本目标在架构阶段才发现不可行。
-- 规格蔓延，没有变更控制。
+- Vague requirements, pushed forward with "we'll discuss it later."
+- Missing critical use cases (e.g., low-power standby, hot swap, fault recovery).
+- Incompatible interface/protocol versions, leading to IP or system rework.
+- Power/cost targets discovered to be unachievable during the architecture phase.
+- Specification sprawl without change control.
 
-### 4.3 S2 架构定义与可行性
+### 4.3 S2 Architecture Definition and Feasibility
 
-**这一阶段回答的问题**：怎么做？能否在 PPA、成本、进度和风险之间找到可实现的解？
+**Questions Answered in This Phase**: How to do it? Can a feasible solution be found between PPA, cost, schedule, and risk?
 
-**主要活动**
+**Key Activities**
 
-- SoC 框图：CPU/GPU/NPU/ISP/DSP、存储层次（HBM/DDR）、NoC/总线、高速接口（PCIe/CXL/Ethernet）、外设。
-- 性能模型：带宽、延迟、吞吐、缓存、并发、典型 workload。
-- 功耗/热：功耗预算、DVFS、电源域、封装热设计。
-- 工艺选择：节点、PDK、SRAM/IO 库、IP 可获得性、成本。
-- IP make-vs-buy：自研、第三方、hard/soft IP、chiplet 分区。
-- DFT/DFx、安全、boot/debug、RAS 架构。
-- 封装/PCB 协同：ball map、SI/PI、基板、散热。
-- Floorplan trial、die size/成本估算、进度和风险。
+- SoC Block Diagram: CPU/GPU/NPU/ISP/DSP, memory hierarchy (HBM/DDR), NoC/bus, high-speed interfaces (PCIe/CXL/Ethernet), peripherals.
+- Performance Model: Bandwidth, latency, throughput, cache, concurrency, typical workload.
+- Power/Thermal: Power budget, DVFS, power domains, package thermal design.
+- Process Selection: Node, PDK, SRAM/IO library, IP availability, cost.
+- IP Make-vs-Buy: In-house, third-party, hard/soft IP, chiplet partitioning.
+- DFT/DFx, security, boot/debug, RAS architecture.
+- Packaging/PCB Collaboration: Ball map, SI/PI, substrate, thermal management.
+- Floorplan Trial, die size/cost estimation, schedule and risk.
 
-| 维度 | COT 模式 | ASIC 模式 |
+| Dimension | COT Model | ASIC Model |
 |---|---|---|
-| 最终负责（A） | 客户首席架构师 | ASIC 公司首席架构师/解决方案负责人（客户批准） |
-| 主要执行（R） | 客户架构/IP/后端/封装 | ASIC 公司架构/IP/后端/封装 |
-| 客户角色 | 拍板架构、工艺、IP 选择 | 提供系统约束，评审架构，批准 |
-| 关键外部接口 | IP、Foundry、EDA、封装/基板 | ASIC 公司平台/IP/Foundry |
-| 风险主要落在 | 架构/PPA/工艺选择 | 架构/PPA（ASIC 公司）；系统匹配（客户） |
+| Final Responsibility (A) | Customer Chief Architect | ASIC Company Chief Architect/Solution Owner (Customer Approved) |
+| Main Execution (R) | Customer Architecture/IP/Backend/Packaging | ASIC Company Architecture/IP/Backend/Packaging |
+| Customer Role | Approve architecture, process, IP selection | Provide system constraints, review architecture, approve |
+| Key External Interfaces | IP, Foundry, EDA, Packaging/Substrate | ASIC Company Platform/IP/Foundry |
+| Risk Mainly Lies With | Architecture/PPA/Process Selection | Architecture/PPA (ASIC Company); System Matching (Customer) |
 
-**交付物与闸门**：架构规格、block 规格、IP 清单、性能模型、floorplan、成本模型、风险清单；**G2 架构评审**。
+**Deliverables and Gate**: Architecture specification, block specification, IP list, performance model, floorplan, cost model, risk list; **G2 Architecture Review**.
 
-**参与的公司角色**：IP、Foundry、EDA、封装/基板、设计服务、软件生态。
+**Roles Involved**: IP, Foundry, EDA, Packaging/substrate, Design Services, Software Ecosystem.
 
-**参与的内部部门**：架构、IP 管理、工艺/器件、后端、封装、DFT、安全、软件、PMO、财务。
+**Internal Departments Involved**: Architecture, IP Management, Process/Device, Backend, Packaging, DFT, Security, Software, PMO, Finance.
 
-**常见失败模式**
+**Common Failure Modes**
 
-- PPA 目标没有量化，靠“应该可以”。
-- IP 不成熟或不可获得，架构被迫返工。
-- 工艺选择只看性能，不看成本/产能/IP 生态。
-- 低估带宽、功耗、热和封装成本。
-- chiplet 接口/互操作风险没有提前验证。
+- PPA targets are not quantified, relying on "should be possible".
+- IP is immature or unavailable, forcing architecture rework.
+- Process selection focuses only on performance, not cost/capacity/IP ecosystem.
+- Underestimating bandwidth, power, thermal, and packaging costs.
+- Chiplet interface/interoperability risks are not validated in advance.
 
-### 4.4 S3 前端设计与 IP 集成
+### 4.4 S3 Frontend Design and IP Integration
 
-> 任务级展开见 11.2。
+> Task-level breakdown is in 11.2.
 
-**这一阶段回答的问题**：能否把架构变成干净、可综合、可验证的 RTL？
+**Questions Addressed in This Phase**: Can the architecture be transformed into clean, synthesizable, and verifiable RTL?
 
-**主要活动**
+**Main Activities**
 
-- RTL 设计：模块、SoC 集成、时钟/复位、低功耗（UPF）、CDC/RDC、lint。
-- IP 集成：接口适配、寄存器映射、boot ROM、DFT-ready 设计。
-- 综合 trial：面积、时序、功耗的早期评估。
-- 设计评审：编码规范、版本控制、可测性、可调试性。
-- 与验证/后端/软件并行：尽早暴露集成问题。
+- RTL Design: Modules, SoC Integration, Clock/Reset, Low Power (UPF), CDC/RDC, Lint.
+- IP Integration: Interface Adaptation, Register Mapping, Boot ROM, DFT-ready Design.
+- Synthesis Trial: Early assessment of area, timing, and power.
+- Design Review: Coding Standards, Version Control, Testability, Debuggability.
+- Parallel with Verification/Backend/Software: Early exposure of integration issues.
 
-| 维度 | COT 模式 | ASIC 模式 |
+| Dimension | COT Mode | ASIC Mode |
 |---|---|---|
-| 最终负责（A） | 客户前端负责人 | ASIC 公司前端负责人 |
-| 主要执行（R） | 客户前端/SoC/IP | ASIC 公司前端/SoC/IP |
-| 客户角色 | 拥有 RTL 和集成 | 提供专有 IP/规格，评审里程碑 |
-| 关键外部接口 | IP、EDA、设计服务 | ASIC 公司 |
-| 风险主要落在 | IP 晚到、集成错误 | ASIC 公司执行；客户 IP 质量 |
+| Final Responsibility (A) | Customer Frontend Lead | ASIC Company Frontend Lead |
+| Main Execution (R) | Customer Frontend/SoC/IP | ASIC Company Frontend/SoC/IP |
+| Customer Role | Owns RTL and Integration | Provides proprietary IP/specs, reviews milestones |
+| Key External Interfaces | IP, EDA, Design Services | ASIC Company |
+| Risk Mainly Lies With | IP delay, integration errors | ASIC Company execution; customer IP quality |
 
-**交付物与闸门**：RTL、集成规格、寄存器规格、lint/CDC 清洁、综合 trial、IP 集成签核；**G3 RTL 冻结**。
+**Deliverables and Gates**: RTL, Integration Specification, Register Specification, Lint/CDC Clean, Synthesis Trial, IP Integration Signoff; **G3 RTL Freeze**.
 
-**参与的公司角色**：IP 供应商、EDA、设计服务、验证服务。
+**Roles Involved**: IP Supplier, EDA, Design Services, Verification Services.
 
-**参与的内部部门**：数字前端、SoC 集成、IP 管理、低功耗、DFT、软件/固件、CAD。
+**Internal Departments Involved**: Digital Frontend, SoC Integration, IP Management, Low Power, DFT, Software/Firmware, CAD.
 
-**常见失败模式**
+**Common Failure Modes**
 
-- IP 晚到，前端团队空转。
-- IP 接口/时序/电源意图理解错误。
-- CDC/RDC 问题留到后端才发现。
-- 低功耗设计没有从架构阶段贯穿。
-- 规格理解偏差，RTL 与系统需求不一致。
+- IP is late, front-end team is idle.
+- IP interface/timing/power intent is misunderstood.
+- CDC/RDC issues are found only after back-end.
+- Low power design is not carried through from architecture phase.
+- Specification misunderstanding, RTL is inconsistent with system requirements.
 
-### 4.5 S4 验证、DFT 与软件协同
+### 4.5 S4 Verification, DFT, and Software Synergy
 
-> 验证/DFT 的任务级展开见 11.2.4、11.2.7、11.4.1。
+> The task-level expansion of verification/DFT is described in 11.2.4, 11.2.7, and 11.4.1.
 
-**这一阶段回答的问题**：如何证明它在流片前是对的，并让软件同步 ready？
+**Questions addressed in this phase**: How to prove it is correct before tape-out, and ensure software is ready in sync?
 
-**主要活动**
+**Main activities**
 
-- DV 计划、UVM 测试平台、VIP、覆盖率、回归。
-- 形式化验证、断言、等价性检查。
-- 仿真/Emulation/FPGA 原型：功能、性能、功耗、软件 bring-up。
-- DFT 架构：scan、compression、MBIST/LBIST、boundary scan、测试点。
-- 软件：boot、firmware、driver、OS、SDK、安全、兼容性。
-- 硅后验证计划：测试点、调试接口、量产测试相关性。
+- DV plan, UVM testbench, VIP, coverage, regression.
+- Formal verification, assertions, equivalence check.
+- Simulation/Emulation/FPGA prototype: functionality, performance, power consumption, software bring-up.
+- DFT architecture: scan, compression, MBIST/LBIST, boundary scan, test points.
+- Software: boot, firmware, driver, OS, SDK, security, compatibility.
+- Post-silicon verification plan: test points, debug interface, correlation with mass production testing.
 
-| 维度 | COT 模式 | ASIC 模式 |
+| Dimension | COT Mode | ASIC Mode |
 |---|---|---|
-| 最终负责（A） | 客户 DV 负责人 | ASIC 公司 DV 负责人 |
-| 主要执行（R） | 客户 DV/DFT/软件 | ASIC 公司 DV/DFT/软件 |
-| 客户角色 | 拥有验证签核 | 评审计划，跑系统软件，验收 |
-| 关键外部接口 | EDA、VIP、IP、Emulation 实验室 | ASIC 公司 |
-| 风险主要落在 | 验证逃逸 | ASIC 公司执行；客户系统软件 |
+| Final Responsibility (A) | Customer DV owner | ASIC company DV owner |
+| Main Execution (R) | Customer DV/DFT/software | ASIC company DV/DFT/software |
+| Customer Role | Owns verification signoff | Reviews plan, runs system software, accepts |
+| Key External Interfaces | EDA, VIP, IP, Emulation lab | ASIC company |
+| Risk mainly lies with | Verification escape | ASIC company execution; customer system software |
 
-**交付物与闸门**：验证报告、覆盖率收敛、回归结果、DFT 规格/向量、软件版本、硅后验证计划；**G4 验证签核**。
+**Deliverables and Gates**: Verification report, coverage convergence, regression results, DFT specification/vectors, software version, post-silicon verification plan; **G4 Verification Signoff**.
 
-**参与的公司角色**：EDA、VIP、IP、软件生态、Emulation/FPGA 实验室、测试厂。
+**Involved company roles**: EDA, VIP, IP, software ecosystem, Emulation/FPGA lab, test foundry.
 
-**参与的内部部门**：DV、形式化、Emulation、DFT、软件、固件、系统、安全。
+**Involved internal departments**: DV, formal verification, Emulation, DFT, software, firmware, system, security.
 
-**常见失败模式**
+**Common failure modes**
 
-- 覆盖率“数字好看”，但关键场景没覆盖。
-- 规格变更没有同步到验证计划。
-- 软件/驱动晚于硅，导致 bring-up 受阻。
-- Emulation 资源不足，排队等设备。
-- VIP 本身有 bug，浪费调试时间。
+- Coverage "looks good in numbers," but key scenarios are not covered.
+- Specification changes are not synchronized with the verification plan.
+- Software/drivers are delivered after silicon, causing delays in bring-up.
+- Emulation resources are insufficient, leading to waiting for equipment.
+- VIP itself has bugs, wasting debugging time.
 
-### 4.6 S5 后端物理实现与签核
+### 4.6 S5 Backend Physical Implementation and Signoff
 
-> 任务级展开见 11.3。
+> Task-level details are in 11.3.
 
-**这一阶段回答的问题**：能否把 RTL 变成可制造、可签核的 GDS？
+**Questions answered in this phase**: Can RTL be transformed into manufacturable and signoff-ready GDS?
 
-**主要活动**
+**Main Activities**
 
-- 综合、DFT insertion、floorplan、电源网格、placement、CTS、routing、优化。
-- STA（MCMM、OCV/AOCV/POCV）、IR/EM、SI、DRC/LVS/ANT/DFM。
-- Metal fill、chip finishing、seal ring、scribe line、PCM/testline。
-- Tapeout package：GDSII/OASIS、layer map、job deck、reticle floorplan。
-- Mask data prep、OPC、MRC、mask 下单。
+- Synthesis, DFT insertion, floorplan, power grid, placement, CTS, routing, optimization.
+- STA (MCMM, OCV/AOCV/POCV), IR/EM, SI, DRC/LVS/ANT/DFM.
+- Metal fill, chip finishing, seal ring, scribe line, PCM/testline.
+- Tapeout package: GDSII/OASIS, layer map, job deck, reticle floorplan.
+- Mask data prep, OPC, MRC, mask ordering.
 
-| 维度 | COT 模式 | ASIC 模式 |
+| Dimension | COT Mode | ASIC Mode |
 |---|---|---|
-| 最终负责（A） | 客户后端负责人 | ASIC 公司后端负责人 |
-| 主要执行（R） | 客户 PD/STA/PV/PI/SI | ASIC 公司 PD/STA/PV/PI/SI |
-| 客户角色 | 拥有 GDS 和签核 | 评审 PPA/签核报告，批准 tapeout |
-| 关键外部接口 | Foundry、EDA、IP hardening、mask shop | ASIC 公司 + Foundry |
-| 风险主要落在 | timing/DRC/IR/EM | ASIC 公司执行；客户 IP/约束 |
+| Final Responsibility (A) | Customer backend owner | ASIC company backend owner |
+| Main Execution (R) | Customer PD/STA/PV/PI/SI | ASIC company PD/STA/PV/PI/SI |
+| Customer Role | Owns GDS and signoff | Reviews PPA/signoff report, approves tapeout |
+| Key External Interfaces | Foundry, EDA, IP hardening, mask shop | ASIC company + Foundry |
+| Risk Mainly Lies With | Timing/DRC/IR/EM | ASIC company execution; customer IP/constraints |
 
-**交付物与闸门**：GDSII/OASIS、signoff 报告、tapeout 包、mask 数据；**G5 流片评审**。
+**Deliverables and Gates**: GDSII/OASIS, signoff report, tapeout package, mask data; **G5 Tape-out Review**.
 
-**参与的公司角色**：Foundry、EDA、IP hardening、mask shop、封装/基板。
+**Involved Company Roles**: Foundry, EDA, IP hardening, mask shop, packaging/substrate.
 
-**参与的内部部门**：后端、STA、PV、PI/SI、DFT、CAD、工艺/Foundry 工程、封装。
+**Departments Involved**: Backend, STA, PV, PI/SI, DFT, CAD, Process/Foundry Engineering, Packaging.
 
-**常见失败模式**
+**Common Failure Modes**
 
-- 时序/congestion/IR drop 在最后才暴露。
-- DRC/LVS 反复迭代，错过 mask 排期。
-- IP hardening 不完整，缺少 signoff 模型。
-- 最后一刻 ECO，导致 signoff 重跑。
-- mask 数据/job deck 错误，造成昂贵 respin。
+- Timing/congestion/IR drop issues are only revealed at the last moment.
+- DRC/LVS repeatedly iterated, missing mask scheduling.
+- IP hardening is incomplete, lacking signoff models.
+- Last-minute ECOs lead to signoff re-runs.
+- Mask data/job deck errors result in expensive respins.
 
-### 4.7 S6 工艺、封装、测试与供应链准备
+### 4.7 Process, Packaging, Testing, and Supply Chain Preparation
 
-> 封装/测试/供应链的任务级展开见 11.3、11.6。
+> Packaging/test/supply chain task-level breakdown is detailed in 11.3 and 11.6.
 
-**这一阶段回答的问题**：设计能否被制造、封装、测试和供应？这是从 S2 就开始并行的“使能”阶段。
+**Questions Addressed in This Phase**: Can the design be manufactured, packaged, tested, and supplied? This is the "enabling" phase that has been running in parallel since S2.
 
-**主要活动**
+**Key Activities**
 
-- 工艺：PDK/corner/库/Memory Compiler、mask rules、OPC/DFM、WAT/PCM。
-- IP：授权、交付、QA、hardening、合规、版本管理。
-- 封装：封装选型、基板、ball map、热、SI/PI、机械、可靠性。
-- 测试：DFT、ATPG、MBIST/LBIST、boundary scan、ATE 程序、probe card/load board、覆盖率、测试时间。
-- 供应链：Foundry 产能、wafer start、mask 下单、OSAT/基板、物流、BCP。
+- Process: PDK/corner/library/Memory Compiler, mask rules, OPC/DFM, WAT/PCM.
+- IP: Licensing, delivery, QA, hardening, compliance, version management.
+- Packaging: Packaging selection, substrate, ball map, thermal, SI/PI, mechanical, reliability.
+- Testing: DFT, ATPG, MBIST/LBIST, boundary scan, ATE program, probe card/load board, coverage, test time.
+- Supply Chain: Foundry capacity, wafer start, mask ordering, OSAT/substrate, logistics, BCP.
 
-| 维度 | COT 模式 | ASIC 模式 |
+| Dimension | COT Model | ASIC Model |
 |---|---|---|
-| 最终负责（A） | 客户 NPI/运营负责人 | ASIC 公司 NPI/运营负责人 |
-| 主要执行（R） | 客户工艺/封装/测试/供应链 + Foundry/OSAT | ASIC 公司 NPI + Foundry/OSAT |
-| 客户角色 | 直接管理供应商 | 评审/审计，签质量协议 |
-| 关键外部接口 | Foundry、OSAT、基板、测试厂 | ASIC 公司统一管理 |
-| 风险主要落在 | 封装/测试/产能 | ASIC 公司；客户需求预测 |
+| Final Responsibility (A) | Customer NPI/Operations Lead | ASIC Company NPI/Operations Lead |
+| Main Execution (R) | Customer Process/Packaging/Testing/Supply Chain + Foundry/OSAT | ASIC Company NPI + Foundry/OSAT |
+| Customer Role | Directly managing suppliers | Reviewing/auditing, signing quality agreements |
+| Key External Interfaces | Foundry, OSAT, substrate, test house | ASIC Company manages uniformly |
+| Risk Mainly Lies With | Packaging/Testing/Capacity | ASIC Company; customer demand forecasting |
 
-**交付物与闸门**：封装规格、测试计划/程序、qual 计划、供应计划、NPI readiness；**G5 流片/量产准备评审**（可与 G5 合并为子闸门）。
+**Deliverables and Gate**: Package specification, test plan/program, qual plan, supply plan, NPI readiness; **G5 Tape-out/Volume Production Readiness Review** (can be merged with G5 as a sub-gate).
 
-**参与的公司角色**：Foundry、OSAT、基板厂、测试厂、IP、EDA、设备/材料。
+**Involved Company Roles**: Foundry, OSAT, Substrate Factory, Test Facility, IP, EDA, Equipment/Materials.
 
-**参与的内部部门**：工艺/器件、Foundry 工程、封装、测试、产品工程、可靠性、供应链、SQA。
+**Involved Internal Departments**: Process/Device, Foundry Engineering, Packaging, Test, Product Engineering, Reliability, Supply Chain, SQA.
 
-**常见失败模式**
+**Common Failure Modes**
 
-- 基板/封装交期长，没有提前下单。
-- 测试覆盖率不足或测试时间过长，量产成本失控。
-- 热设计不达标，封装方案返工。
-- PDK 版本/模型与设计不一致。
-- 产能没有锁定，量产爬坡时拿不到 wafer。
+- Long lead time for substrate/packaging, no early order placed.
+- Inadequate test coverage or excessive test time, leading to out-of-control volume production costs.
+- Thermal design not meeting requirements, requiring rework on packaging solution.
+- PDK version/model not aligned with design.
+- Capacity not locked, unable to obtain wafer during volume production ramp-up.
 
-### 4.8 S7 流片、制造与硅后调试
+### 4.8 S7 Tape-out, Manufacturing and Post-Silicon Debug
 
-**这一阶段回答的问题**：第一颗硅能否点亮？是否需要 respin？
+**Questions to be Answered in This Phase**: Can the first silicon die be powered up? Is a respin required?
 
-**主要活动**
+**Main Activities**
 
-- Mask 制造、wafer start、Fab 工艺、WAT、CP（wafer sort）。
-- 封装、首硅 bring-up、debug、characterization。
-- 功能/性能/功耗/接口/兼容性验证。
-- Errata 整理、软件 workaround、respin 决策。
-- 良率分析、FA（failure analysis）、工艺/设计 corner 分析。
+- Mask manufacturing, wafer start, Fab process, WAT, CP (wafer sort).
+- Packaging, first silicon bring-up, debug, characterization.
+- Functional/performance/power/interface/compatibility verification.
+- Errata compilation, software workarounds, respin decision.
+- Yield analysis, FA (failure analysis), process/design corner analysis.
 
-| 维度 | COT 模式 | ASIC 模式 |
+| Dimension | COT Mode | ASIC Mode |
 |---|---|---|
-| 最终负责（A） | 客户产品工程/硅后负责人 | ASIC 公司 NPI/硅后负责人 |
-| 主要执行（R） | 客户硅后/设计/测试 + Foundry/OSAT | ASIC 公司 + Foundry/OSAT |
-| 客户角色 | 拥有首硅和 debug | 参与系统验证，验收 |
-| 关键外部接口 | Foundry、mask shop、OSAT、FA lab | ASIC 公司 |
-| 风险主要落在 | respin/良率/进度 | ASIC 公司执行；客户规格/系统 |
+| Final Responsibility (A) | Customer Product Engineering/Post-Silicon Owner | ASIC Company NPI/Post-Silicon Owner |
+| Main Execution (R) | Customer Post-Silicon/Design/Test + Foundry/OSAT | ASIC Company + Foundry/OSAT |
+| Customer Role | Owns first silicon and debug | Participates in system verification, acceptance |
+| Key External Interfaces | Foundry, mask shop, OSAT, FA lab | ASIC Company |
+| Risk Mainly Lies With | Respin/yield/schedule | ASIC Company execution; customer specification/system |
 
-**交付物与闸门**：首硅、bring-up 报告、特性数据、errata、良率报告、respin 决策；**G6 点亮退出**。
+**Deliverables and Gate**: First silicon, bring-up report, characteristic data, errata, yield report, respin decision; **G6 Power-up Exit**.
 
-**参与的公司角色**：Foundry、mask shop、OSAT、测试厂、FA 实验室、EDA、调试设备。
+**Company Roles Involved**: Foundry, mask shop, OSAT, test foundry, FA laboratory, EDA, debug equipment.
 
-**参与的内部部门**：产品工程、硅后验证、设计（前端/后端）、测试、可靠性、Foundry 工程、FA。
+**Internal Departments Involved**: Product engineering, post-silicon validation, design (front-end/back-end), test, reliability, Foundry engineering, FA.
 
-**常见失败模式**
+**Common Failure Modes**
 
-- 首硅不 boot，软件/时钟/复位/电源问题。
-- 功能 bug 需要 metal respin，成本和时间双杀。
-- 时序 marginal，corner 下不稳定。
-- 良率低，找不到设计还是工艺原因。
-- 封装/基板问题导致系统级失效。
+- No boot on first silicon, software/clock/reset/power issues.
+- Functional bugs requiring metal respin, killing both cost and time.
+- Timing marginal, unstable in corner conditions.
+- Low yield, unable to determine whether design or process-related.
+- Packaging/substrate issues leading to system-level failure.
 
-### 4.9 S8 封装测试、认证与量产爬坡
+### 4.9 S8 Packaging Test, Certification, and Mass Production Ramp-Up
 
-**这一阶段回答的问题**：能否稳定、可靠、低成本地量产？
+**Questions Addressed in This Phase**: Can it be mass-produced stably, reliably, and at low cost?
 
-**主要活动**
+**Main Activities**
 
-- 测试程序 correlation、CP/FT、burn-in、SLT（系统级测试）。
-- 可靠性：HTOL、THB、HAST、ESD、latch-up、温度循环。
-- 认证：JEDEC、AEC-Q100、ISO 26262 功能安全、PPAP（汽车）。
-- 良率爬坡、binning、SPC、DPPM、FA。
-- 量产放行（PRQ）、供应商质量、客户审核。
+- Test program correlation, CP/FT, burn-in, SLT (system-level test).
+- Reliability: HTOL, THB, HAST, ESD, latch-up, temperature cycling.
+- Certification: JEDEC, AEC-Q100, ISO 26262 functional safety, PPAP (automotive).
+- Yield ramp-up, binning, SPC, DPPM, FA.
+- Mass production release (PRQ), supplier quality, customer audit.
 
-| 维度 | COT 模式 | ASIC 模式 |
+| Dimension | COT Mode | ASIC Mode |
 |---|---|---|
-| 最终负责（A） | 客户质量/产品工程负责人 | ASIC 公司质量/NPI 负责人 |
-| 主要执行（R） | 客户测试/可靠性/质量 + OSAT | ASIC 公司 + OSAT/测试厂 |
-| 客户角色 | 拥有量产放行 | 审计/验收，签质量协议 |
-| 关键外部接口 | OSAT、测试厂、可靠性实验室、认证机构 | ASIC 公司 |
-| 风险主要落在 | qual fail/测试逃逸/良率 | ASIC 公司；客户应用条件 |
+| Final Responsibility (A) | Customer quality/product engineering lead | ASIC company quality/NPI lead |
+| Main Execution (R) | Customer test/reliability/quality + OSAT | ASIC company + OSAT/test foundry |
+| Customer Role | Owns mass production release | Audit/acceptance, signs quality agreement |
+| Key External Interfaces | OSAT, test foundry, reliability lab, certification body | ASIC company |
+| Risk Mainly Lies With | Qual fail/test escape/yield | ASIC company; customer application conditions |
 
-**交付物与闸门**：qual 报告、测试程序 release、良率看板、PRQ、PPAP；**G7 量产放行**。
+**Deliverables and Gate**: Qual report, test program release, yield dashboard, PRQ, PPAP; **G7 Mass Production Release**.
 
-**参与的公司角色**：OSAT、测试厂、可靠性实验室、认证机构、Foundry。
+**Company Roles Involved**: OSAT, test foundry, reliability lab, certification body, Foundry.
 
-**参与的内部部门**：测试、产品工程、可靠性、质量、SQA、供应链、FA。
+**Internal Departments Involved**: Test, product engineering, reliability, quality, SQA, supply chain, FA.
 
-**常见失败模式**
+**Common Failure Modes**
 
-- qual 失败，需要改设计/封装/工艺。
-- 测试逃逸，客户端 DPPM 超标。
-- 良率爬不上去，成本模型失效。
-- 汽车/工业认证周期被低估。
-- 测试程序/硬件没有版本管理，量产一致性差。
+- qual failure, requires design/encapsulation/process changes.
+- test escape, client DPPM exceeds standard.
+- yield cannot be improved, cost model fails.
+- automotive/industrial certification cycle underestimated.
+- test program/hardware lacks version control, leading to inconsistency in mass production.
 
-### 4.10 S9 量产、交付、现场支持与 EOL
+### 4.10 S9 Mass Production, Delivery, Field Support and EOL
 
-**这一阶段回答的问题**：如何持续、稳定、可盈利地交付？
+**This phase answers the question**: How to deliver continuously, stably, and profitably?
 
-**主要活动**
+**Main Activities**
 
-- 需求预测、wafer start、封装/测试订单、库存、物流。
-- 分销商/ODM/OEM 交付、客户 bring-up、FAE 支持。
-- RMA/FA、PCN、8D、DPPM 改善、cost down。
-- 第二来源、BCP（业务连续性）、EOL/LTB（最后采购）。
-- 季度业务回顾（QBR）、客户满意度、长期供货承诺。
+- Demand forecasting, wafer start, packaging/test orders, inventory, logistics.
+- Distributor/ODM/OEM delivery, client bring-up, FAE support.
+- RMA/FA, PCN, 8D, DPPM improvement, cost reduction.
+- Second source, BCP (business continuity), EOL/LTB (last purchase).
+- Quarterly business review (QBR), customer satisfaction, long-term supply commitment.
 
-| 维度 | COT 模式 | ASIC 模式 |
+| Dimension | COT Model | ASIC Model |
 |---|---|---|
-| 最终负责（A） | 客户供应链/销售负责人 | ASIC 公司运营/销售负责人 |
-| 主要执行（R） | 客户供应链/销售/FAE + Foundry/OSAT/分销商 | ASIC 公司运营/销售/FAE |
-| 客户角色 | 直接管理渠道和客户 | 通过 ASIC 公司交付 |
-| 关键外部接口 | 分销商、ODM、OEM、物流 | ASIC 公司 |
-| 风险主要落在 | 库存/交付/质量 | ASIC 公司；客户预测 |
+| Final Responsibility (A) | Customer supply chain/sales manager | ASIC company operations/sales manager |
+| Main Execution (R) | Customer supply chain/sales/FAE + Foundry/OSAT/distributor | ASIC company operations/sales/FAE |
+| Customer Role | Directly manages channels and customers | Delivered through ASIC company |
+| Key External Interface | Distributor, ODM, OEM, logistics | ASIC company |
+| Risk Mainly Lies With | Inventory/delivery/quality | ASIC company; customer forecast |
 
-**交付物与闸门**：交付芯片、CoC、PCN、RMA/8D、EOL 通知、QBR；**G8 持续量产**（无终点，持续运营）。
+**Deliverables and Gate**: Delivering chips, CoC, PCN, RMA/8D, EOL notice, QBR; **G8 Continuous Mass Production** (no endpoint, continuous operation).
 
-**参与的公司角色**：分销商、ODM、物流、测试厂、FA 实验室、认证机构。
+**Involved Company Roles**: Distributor, ODM, logistics, test factory, FA laboratory, certification body.
 
-**参与的内部部门**：供应链、销售、FAE、质量、客服、财务、法务。
+**Involved Internal Departments**: Supply chain, sales, FAE, quality, customer service, finance, legal.
 
-**常见失败模式**
+**Common Failure Modes**
 
-- 产能分配不足，客户断供。
-- 质量逃逸导致召回/索赔。
-- 物流/海关/汇率问题。
-- PCN 没有提前通知，客户认证失效。
-- EOL 没有 LTB 计划，客户无法备货。
+- Insufficient capacity allocation, leading to customer supply interruption.
+- Quality escape leading to recall/claim.
+- Logistics/customs/exchange rate issues.
+- PCN not notified in advance, leading to customer certification failure.
+- No LTB plan for EOL, making it impossible for customers to stock up.
 
----
+## 5. Industry Role Map: What Each Company is Responsible For
 
-## 5. 产业角色地图：不同公司各自负责什么
+### 5.1 Role Summary Table
 
-### 5.1 角色总表
-
-| 角色 | 核心价值 | 收入模式 | 在 COT 中的位置 | 在 ASIC 中的位置 | 代表（示例） |
+| Role | Core Value | Revenue Model | Position in COT | Position in ASIC | Representative (Example) |
 |---|---|---|---|---|---|
-| EDA | 设计工具、仿真、实现、签核、封装/PCB | License/订阅/服务 | 客户直接采购 | ASIC 公司采购 | Synopsys、Cadence、Siemens EDA、Ansys、Keysight、华大九天、概伦电子 |
-| IP | 可复用处理器/接口/存储/模拟/安全 IP | License + Royalty | 客户直接授权 | ASIC 公司授权 | Arm、Synopsys、Cadence、Imagination、VeriSilicon、Alphawave、Rambus、Arteris、SiFive |
-| Foundry | 晶圆制造、PDK、工艺、产能 | Wafer 价格 | 客户直接签合同 | ASIC 公司签合同 | TSMC、Samsung Foundry、Intel Foundry、GlobalFoundries、UMC、SMIC、Hua Hong、X-FAB、Tower |
-| Mask shop | 掩模制造、OPC、mask 数据服务 | Mask 价格 | 客户/Foundry | ASIC 公司/Foundry | Photronics、Toppan、DNP、Foundry 内置 mask shop |
-| OSAT | 封装、组装、测试 | 服务费 | 客户直接签合同 | ASIC 公司签合同 | ASE、Amkor、JCET、TFME、ChipMOS、KYEC、UTAC |
-| 设计服务/ASIC 公司 | 架构、设计、后端、DFT、tapeout、量产交付 | NRE + 单颗毛利 + royalty | 可选的外脑/外手 | 总承包商 | Alchip、GUC、Faraday、VeriSilicon、Socionext、Broadcom Custom Silicon、Marvell Custom、ASICLAND、PGC |
-| 产品型 Fabless（常为 COT 客户） | 产品定义、品牌、渠道、系统生态 | 芯片 ASP | 总集成商 | 客户 | Qualcomm、MediaTek、NVIDIA、AMD、海思、兆易创新、韦尔股份 |
-| 系统/CSP 自研 | 系统差异化、TCO、供应安全 | 系统/服务收入 | 总集成商 | 客户 | Apple、Google、Amazon、Microsoft、Meta、Tesla |
-| 分销商 | 渠道、物流、账期、需求创造、FAE | 进销差价 | 渠道 | 渠道 | Arrow、Avnet、WPG、中电港 |
-| ODM/OEM/模组 | 板卡/整机/模组设计、系统集成 | 系统/整机收入 | 客户 | 客户 | Foxconn、Quanta、Wistron、Compal、Pegatron、立讯 |
-| 测试厂/ATE | 测试程序、测试硬件、量产测试 | 服务费/设备 | 供应商 | 供应商 | Advantest、Teradyne、KYEC、ChipMOS |
-| 基板/材料 | 封装基板、interposer、TIM、underfill | 材料销售 | 供应商 | 供应商 | Ibiden、Shinko、Unimicron、AT&S、深南电路、兴森科技 |
-| 设备/材料 | 光刻、刻蚀、沉积、量测、材料 | 设备/材料销售 | 上游 | 上游 | ASML、Applied Materials、Lam、TEL、KLA、北方华创、中微 |
-| 标准组织/联盟 | 接口、测试、质量、互操作标准 | 会员费/认证 | 影响者 | 影响者 | JEDEC、PCI-SIG、UCIe、OCP、IEEE、AEC |
-| 专业服务 | 法律、FA、可靠性、保险、咨询 | 服务费 | 支持 | 支持 | 律所、FA 实验室、保险经纪、咨询公司 |
+| EDA | Design tools, simulation, implementation, signoff, packaging/PCB | License/Subscription/Service | Customer direct procurement | ASIC company procurement | Synopsys, Cadence, Siemens EDA, Ansys, Keysight, Huada Ninth Heaven, Guolin Electronics |
+| IP | Reusable processor/interface/memory/analog/security IP | License + Royalty | Customer direct licensing | ASIC company licensing | Arm, Synopsys, Cadence, Imagination, VeriSilicon, Alphawave, Rambus, Arteris, SiFive |
+| Foundry | Wafer manufacturing, PDK, process, capacity | Wafer price | Customer direct contract | ASIC company contract | TSMC, Samsung Foundry, Intel Foundry, GlobalFoundries, UMC, SMIC, Hua Hong, X-FAB, Tower |
+| Mask shop | Mask manufacturing, OPC, mask data service | Mask price | Customer/Foundry | ASIC company/Foundry | Photronics, Toppan, DNP, Foundry internal mask shop |
+| OSAT | Packaging, assembly, testing | Service fee | Customer direct contract | ASIC company contract | ASE, Amkor, JCET, TFME, ChipMOS, KYEC, UTAC |
+| Design service/ASIC company | Architecture, design, backend, DFT, tapeout, mass production delivery | NRE + per-unit gross margin + royalty | Optional external brain/hand | General contractor | Alchip, GUC, Faraday, VeriSilicon, Socionext, Broadcom Custom Silicon, Marvell Custom, ASICLAND, PGC |
+| Product-type Fabless (often COT customer) | Product definition, brand, channel, system ecosystem | Chip ASP | Total integrator | Customer | Qualcomm, MediaTek, NVIDIA, AMD, HiSilicon, Great Wall, Weir |
+| System/CSP self-research | System differentiation, TCO, supply security | System/service revenue | Total integrator | Customer | Apple, Google, Amazon, Microsoft, Meta, Tesla |
+| Distributor | Channel, logistics, payment terms, demand creation, FAE | Gross margin | Channel | Channel | Arrow, Avnet, WPG, China Electronics Port |
+| ODM/OEM/Module | Board/system/module design, system integration | System/whole machine revenue | Customer | Customer | Foxconn, Quanta, Wistron, Compal, Pegatron, Luxshare |
+| Test factory/ATE | Test program, test hardware, mass production testing | Service fee/equipment | Supplier | Supplier | Advantest, Teradyne, KYEC, ChipMOS |
+| Substrate/Material | Packaging substrate, interposer, TIM, underfill | Material sales | Supplier | Supplier | Ibiden, Shinko, Unimicron, AT&S, Shenzhen Nanshan Circuit, XingSen Technology |
+| Equipment/Material | Lithography, etching, deposition, measurement, material | Equipment/material sales | Upstream | Upstream | ASML, Applied Materials, Lam, TEL, KLA, NAURA, AMEC |
+| Standard organization/Alliance | Interface, testing, quality, interoperability standards | Membership fee/certification | Influencer | Influencer | JEDEC, PCI-SIG, UCIe, OCP, IEEE, AEC |
+| Professional service | Law, FA, reliability, insurance, consulting | Service fee | Support | Support | Law firm, FA laboratory, insurance broker, consulting company |
 
-> 表中的“代表”只是举例，不构成完整名单，也不代表这些公司只做这一项业务。很多公司同时横跨多个角色（如 Broadcom/Marvell 既有产品也有 custom silicon；Samsung 既有 Foundry 也有产品）。
+> The "representatives" in the table are just examples and do not constitute a complete list, nor do they imply that these companies only engage in one type of business. Many companies span multiple roles (e.g., Broadcom/Marvell have both products and custom silicon; Samsung has both Foundry and products).
 
-可以把产业角色分成四层来理解：
+We can understand the industry roles as being divided into four layers:
 
-| 层级 | 主要角色 | 在芯片项目中的职责 |
+| Layer | Main Role | Responsibilities in a Chip Project |
 |---|---|---|
-| 工具与 IP 层 | EDA、IP、VIP | 提供设计工具、可复用模块和验证模型 |
-| 制造与封测层 | Foundry、Mask shop、OSAT、基板/材料、设备/材料 | 把 GDS 变成可工作的芯片，提供产能、工艺和封装测试 |
-| 设计与交付层 | ASIC 公司、设计服务 | 承接架构/设计/后端/tapeout/量产，交付芯片 |
-| 产品与系统层 | 产品型 Fabless、系统/CSP、ODM/OEM、分销商 | 定义产品、软件生态、渠道和系统集成，面对最终客户 |
+| Tool and IP Layer | EDA, IP, VIP | Provide design tools, reusable modules, and verification models |
+| Manufacturing and Packaging & Test Layer | Foundry, Mask shop, OSAT, Substrate/Materials, Equipment/Materials | Transform GDS into a working chip, providing capacity, process, and packaging & test |
+| Design and Delivery Layer | ASIC Company, Design Service | Undertake architecture/design/backend/tape-out/mass production, delivering the chip |
+| Product and System Layer | Product-type Fabless, System/CSP, ODM/OEM, Distributor | Define products, software ecosystem, channels, and system integration, facing the end customer |
 
-> COT 客户站在“产品与系统层”，但直接穿透到“制造与封测层”；ASIC 客户站在“产品与系统层”，把“设计与交付层”整体外包。层级越往下，资本和工程越重；越往上，越接近客户和品牌。
+> COT customers stand at the "Product and System Layer" but directly penetrate into the "Manufacturing and Packaging & Test Layer"; ASIC customers stand at the "Product and System Layer" and outsource the entire "Design and Delivery Layer" to others. The lower the layer, the heavier the capital and engineering investment; the higher the layer, the closer it is to the customer and brand.
 
-### 5.2 两种模式的合同流与信息流
+### 5.2 Contract Flow and Information Flow of the Two Models
 
 ```mermaid
 flowchart TB
-  subgraph COT["COT 模式：客户是总集成商"]
-    C1["COT 客户 / 产品公司"] -->|"晶圆合同"| F1["Foundry"]
-    C1 -->|"封装测试合同"| O1["OSAT"]
-    C1 -->|"IP 授权"| I1["IP 供应商"]
-    C1 -->|"EDA 授权"| E1["EDA 供应商"]
-    C1 -.->|"可选：设计服务"| D1["设计服务公司"]
-    C1 -->|"芯片/模组"| X1["分销商 / ODM / OEM"]
+  subgraph COT["COT model: the customer is the lead integrator"]
+    C1["COT Customer / Product Company"] -->|"Wafer Contract"| F1["Foundry"]
+    C1 -->|"Packaging and Test Contract"| O1["OSAT"]
+    C1 -->|"IP License"| I1["IP Provider"]
+    C1 -->|"EDA License"| E1["EDA Provider"]
+    C1 -.->|"Optional: Design Services"| D1["Design Service Company"]
+    C1 -->|"Chip/Module"| X1["Distributor / ODM / OEM"]
   end
-  subgraph ASIC["ASIC 模式：ASIC 公司是总承包商"]
-    C2["客户"] -->|"需求 + NRE"| A2["ASIC 公司"]
-    A2 -->|"GDS / tapeout"| F2["Foundry"]
-    A2 -->|"封装测试"| O2["OSAT"]
-    A2 -->|"IP 授权"| I2["IP 供应商"]
-    A2 -->|"EDA 授权"| E2["EDA 供应商"]
-    A2 -->|"成品芯片"| C2
+  subgraph ASIC["ASIC Mode: ASIC Company is the Prime Contractor"]
+    C2["Customer"] -->|"Requirements + NRE"| A2["ASIC Company"]
+    A2 -->|"GDS / Tape-out"| F2["Foundry"]
+    A2 -->|"Packaging and Test"| O2["OSAT"]
+    A2 -->|"IP License"| I2["IP Provider"]
+    A2 -->|"EDA License"| E2["EDA Provider"]
+    A2 -->|"Finished Chip"| C2
   end
 ```
 
-**信息流**：COT 客户通常能直接看到 Foundry 的 WIP、yield、OSAT 的测试良率和质量数据；ASIC 客户通常通过 ASIC 公司的报表和例会了解进度，深度取决于合同、系统对接和审计权。**信息透明度本身就是一种谈判筹码。**
+**Information Flow**: COT customers typically have direct visibility into Foundry's WIP, yield, OSAT test yield and quality data; ASIC customers usually understand the progress through reports and meetings from the ASIC company, with the depth depending on the contract, system integration and audit rights. **Information transparency itself is a negotiation leverage.**
 
-**COT 的合同流**：
+**COT Contract Flow**:
 
-- 客户 ↔ Foundry：wafer 价格、mask、tapeout、产能、forecast、yield、付款、NDA、工艺变更。
-- 客户 ↔ OSAT：封装/测试价格、package qual、测试程序归属、probe card/load board、yield、产能、质量。
-- 客户 ↔ IP/EDA：IP 的授权范围、工艺节点、交付物、支持、royalty、indemnity；EDA 的 license 类型、算力、支持、版本。
-- 客户 ↔ 设计服务（可选）：SOW、milestone、交付物归属、warranty、IP assignment。
-- 客户 ↔ 分销商/ODM/OEM：供货、价格、账期、FAE、RMA。
+- Customer ↔ foundry: wafer pricing, masks, tape-out, capacity, forecasts, yield, payment, confidentiality, and process changes.
+- Customer ↔ OSAT: packaging and test prices, package qualification, test-program ownership, probe cards and load boards, yield, capacity, and quality.
+- Customer ↔ IP and EDA suppliers: IP licence scope, process node, deliverables, support, royalties, and indemnity. EDA terms cover licence type, compute resources, support, and versions.
+- Customer ↔ design services (optional): statement of work, milestones, ownership of deliverables, warranty, and IP assignment.
+- Customer ↔ distributor, ODM, or OEM: supply, pricing, payment terms, field application support, and returns.
 
-**ASIC 的合同流**：
+**Contracts under the ASIC model**
 
-- 客户 ↔ ASIC 公司：需求、NRE、milestone、单价、royalty、mask/GDS 归属、IP 归属、warranty、yield、respin、供货连续性。
-- ASIC 公司 ↔ Foundry/OSAT/IP/EDA：由 ASIC 公司统一管理，客户通常只有审计权/质量协议。
-- ASIC 公司 ↔ 客户：成品芯片/模组交付，客户验收。
+- Customer ↔ ASIC provider: requirements, NRE, milestones, unit price, royalties, mask and GDS ownership, IP ownership, warranty, yield, respins, and continuity of supply.
+- ASIC provider ↔ foundry, OSAT, IP and EDA vendors: the provider manages these contracts. The customer typically has audit rights and a quality agreement.
+- ASIC provider ↔ customer: the provider delivers finished chips or modules for customer acceptance.
 
-**混合模式**：
+**Hybrid model**
 
-- 客户 ↔ Foundry：客户保留 wafer 合同和 GDS 所有权。
-- 客户 ↔ 设计服务：后端/DFT/验证/物理实现外包。
-- 客户 ↔ OSAT：封测合同由客户签，或委托设计服务代管。
-- 关键：合同边界要和 GDS/tapeout 责任边界一致，否则出问题会互相推诿。
+- Customer ↔ foundry: the customer retains the wafer contract and owns the GDS.
+- Customer ↔ design services: the customer outsources back-end design, DFT, verification, or physical implementation.
+- Customer ↔ OSAT: the customer signs the packaging and test contract or delegates its management to the design service provider.
+- Contract boundaries must reflect responsibility for GDS and tape-out. Otherwise, each party can hold another responsible when problems arise.
 
-### 5.3 谁离客户更近，谁捕获价值
+### 5.3 Companies closer to the customer capture more value
 
-产业链价值呈“微笑曲线”：
+The value chain follows a “smile curve”:
 
-- **上游 IP/EDA**：高毛利、可复用、按 license/royalty 收费，附加值高。
-- **晶圆制造**：资本密集、利用率驱动、工艺领先者议价强。
-- **封测**：规模、质量和成本驱动，附加值相对低，但先进封装在提升。
-- **设计服务/ASIC**：工程杠杆、NRE + 单颗毛利，受客户集中度和项目成功率影响。
-- **产品型 Fabless**：产品毛利、品牌、软件生态、渠道，附加值高。
-- **系统/品牌**：最接近终端用户，捕获最终市场价值。
+- **Upstream IP/EDA**: High margin, reusable, charged by license/royalty, high added value.
+- **Wafer Fabrication**: Capital intensive, utilization driven, strong pricing power for process leaders.
+- **Packaging and Test**: Driven by scale, quality, and cost, relatively low added value, but advanced packaging is improving.
+- **Design Services/ASIC**: Engineering leverage, NRE + per-unit margin, affected by customer concentration and project success rate.
+- **Product-based Fabless**: Product margin, brand, software ecosystem, distribution, high added value.
+- **System/Brand**: Closest to end users, capturing the final market value.
 
-COT 让产品公司把设计、供应链和客户关系的附加值留在体内；ASIC 模式让产品公司用 NRE 购买设计能力，把固定成本变成可变成本。**选择哪种模式，本质上是在“价值捕获”和“风险承担”之间做取舍。**
+COT allows product companies to retain the added value of design, supply chain, and customer relationships within the company; the ASIC model allows product companies to purchase design capabilities using NRE, converting fixed costs into variable costs. **Choosing which model essentially involves a trade-off between "value capture" and "risk bearing."**
 
-### 5.4 角色之间的边界与常见冲突
+### 5.4 Boundaries Between Roles and Common Conflicts
 
-| 界面 | 常见冲突 | 合同/管理抓手 |
+| Interface | Common Conflicts | Contract/Management Leverage |
 |---|---|---|
-| Foundry–客户 | 良率归因、tapeout review、工艺变更、产能分配 | wafer acceptance criteria、PCN、yield report、capacity agreement |
-| Foundry–OSAT | 封装兼容性、assembly yield、bump/基板 | package design rule、co-design review、yield 数据共享 |
-| ASIC 公司–客户 | 规格变更、进度、前景 IP、mask 归属、respin 费用 | SOW、change control、IP schedule、mask ownership、respin cap |
-| IP–集成方 | IP bug vs 集成 bug、工艺兼容、支持响应 | IP QA report、integration guide、warranty、indemnity |
-| EDA–设计方 | 工具 bug vs 流程误用、license 不足 | support contract、regression、flow review |
-| 分销商–FAE | 需求创造 vs 技术支持、库存 vs 项目 | channel agreement、FAE SLA、forecast |
-| ODM–芯片厂 | design-in、第二来源、BOM 成本 | reference design、PCN、second source approval |
+| Foundry–Customer | Yield attribution, tape-out review, process change, capacity allocation | Wafer acceptance criteria, PCN, yield report, capacity agreement |
+| Foundry–OSAT | Packaging compatibility, assembly yield, bump/substrate | Package design rule, co-design review, yield data sharing |
+| ASIC Company–Customer | Specification change, schedule, prospect IP, mask ownership, respin cost | SOW, change control, IP schedule, mask ownership, respin cap |
+| IP–Integration Party | IP bug vs integration bug, process compatibility, support response | IP QA report, integration guide, warranty, indemnity |
+| EDA–Design House | Tool bug vs process misuse, license shortage | Support contract, regression, flow review |
+| Distributor–FAE | Demand creation vs technical support, inventory vs project | Channel agreement, FAE SLA, forecast |
+| ODM–Foundry | Design-in, second source, BOM cost | Reference design, PCN, second source approval |
 
-> 这些冲突在 COT 和 ASIC 中都存在，只是“谁来协调”不同：COT 由客户的总集成团队协调，ASIC 由 ASIC 公司的项目/客户团队协调。
+> These conflicts exist in both COT and ASIC, but the "who coordinates" differs: COT is coordinated by the customer's integration team, while ASIC is coordinated by the ASIC company's project/customer team.
 
-### 5.5 先进封装与 Chiplet 带来的新角色
+### 5.5 New Roles Introduced by Advanced Packaging and Chiplet
 
-Chiplet 把“一颗芯片”拆成多颗 die + 先进封装，改变了 COT/ASIC 的边界：
+Chiplet breaks down "a single chip" into multiple dies + advanced packaging, changing the boundary of COT/ASIC:
 
-- **多 die 供应**：CPU/GPU/IO/HBM 可能来自不同供应商，客户要协调 die 供应、KGD、interposer。
-- **先进封装**：CoWoS、EMIB、Foveros、InFO、2.5D/3D，封装成为性能/成本/良率的关键。
-- **测试**：KGD 测试、die-to-die 互连测试、系统级测试（SLT）更重要。
-- **标准**：UCIe、BoW、OpenHBI 等 die-to-die 接口标准。
-- **合同**：die 供应合同、封装合同、测试合同、IP 授权交叉，比单 die 复杂得多。
+- **Multi-die Supply**: CPU/GPU/IO/HBM may come from different suppliers, and the customer needs to coordinate die supply, KGD, and interposer.
+- **Advanced Packaging**: CoWoS, EMIB, Foveros, InFO, 2.5D/3D, packaging becomes key for performance/cost/yield.
+- **Testing**: KGD testing, die-to-die interconnect testing, system-level testing (SLT) is more important.
+- **Standards**: UCIe, BoW, OpenHBI, etc., for die-to-die interface standards.
+- **Contracts**: Die supply contracts, packaging contracts, testing contracts, IP licensing cross, much more complex than single-die.
 
-COT 客户需要更强的系统集成和先进封装能力；ASIC 公司可能提供 chiplet 平台，但客户仍需定义 die 组合和软件架构。
+COT customers need stronger system integration and advanced packaging capabilities; ASIC companies may provide chiplet platforms, but the customer still needs to define die combinations and software architecture.
 
----
+## 6. Internal Functional Departments: From Marketing to RMA
 
-## 6. 公司内部职能部门：从市场到 RMA 的分工
+> This chapter answers the question "Once inside the company, who is responsible for what." Department names may vary across different companies, but the functions are generally correspondingly aligned. The following is organized into three groups: "Product/Architecture/Research and Development", "Process/Packaging and Test/Quality/Supply Chain", and "Business/Project/Support".
 
-> 本章回答“进入公司内部，谁负责什么”。不同公司的部门名称不同，但职能大体对应。以下按“产品/研发”“工艺/封测/质量/供应链”“商务/项目/支撑”三组展开。
+### 6.1 Product, Architecture, and R&D
 
-### 6.1 产品、架构与研发
-
-| 部门 | 核心职责 | 关键交付物 | 主要外部接口 | 主要阶段 |
+| Department | Core Responsibilities | Key Deliverables | Main External Interfaces | Main Phases |
 |---|---|---|---|---|
-| 战略/投资 | 技术路线、资本配置、并购、生态投资 | 战略规划、投资备忘录 | 董事会、Foundry、投资机构 | S0 |
-| 产品管理/产品线 | 产品路线图、PRD、定价、版本、生命周期 | PRD、路线图、商业计划 | 客户、销售、研发 | S0–S2、S9 |
-| 市场/竞争分析 | 市场模型、竞争分析、定位、上市 | 市场模型、发布计划 | 市场研究、分销商 | S0、S9 |
-| 销售/大客户/BD | 设计 win、合同、收入、客户关系 | 设计 win、预测、合同 | OEM/ODM、分销商 | S0、S9 |
-| 系统架构 | 系统级分区、用例、性能/功耗目标、软硬接口 | 系统规格、性能模型 | 系统厂、软件伙伴 | S1–S2 |
-| SoC 架构 | 框图、互连、存储、时钟/电源、IP 选择、floorplan | SoC 规格、IP 清单、floorplan | IP、Foundry、后端 | S2 |
-| 数字前端/SoC 集成 | RTL、集成、CDC、低功耗、lint | RTL、网表、集成规格 | IP、验证、后端 | S3 |
-| 验证/形式化/仿真 | DV 计划、UVM、覆盖率、形式化、Emulation | 验证报告、覆盖率、回归结果 | EDA、VIP、IP | S3–S4 |
-| 模拟/混合信号/RF | AMS、RF、SerDes、PMIC、IO、ESD | 电路、版图、模型 | Foundry、IP、封装 | S2–S5 |
-| DFT | DFT 架构、ATPG、MBIST/LBIST、边界扫描 | DFT 规格、测试向量 | 测试、后端、OSAT | S4–S6 |
-| 后端/STA/PV | 综合、P&R、CTS、时序、DRC/LVS、IR/EM | GDS、签核报告 | Foundry、EDA、IP | S5 |
-| IP 管理 | make-vs-buy、授权、交付、集成、版本 | IP 清单、集成指南 | IP 供应商、法务 | S2–S3 |
-| 软件/固件/SDK | boot、驱动、OS、编译器、runtime、工具链 | SDK、驱动、release | 客户、OS 生态 | S1–S9 |
-| 安全/功能安全 | 安全架构、认证、ISO 26262、TEE | 安全规格、认证报告 | 认证机构、客户 | S1–S8 |
+| Strategy/Investment | Technology roadmap, capital allocation, M&A, ecosystem investment | Strategic planning, investment memorandum | Board of Directors, Foundry, investment institutions | S0 |
+| Product Management/Product Line | Product roadmap, PRD, pricing, version, lifecycle | PRD, roadmap, business plan | Customers, sales, R&D | S0–S2, S9 |
+| Market/Competitive Analysis | Market model, competitive analysis, positioning, launch | Market model, launch plan | Market research, distributors | S0, S9 |
+| Sales/Big Customer/BD | Design win, contracts, revenue, customer relationship | Design win, forecast, contracts | OEM/ODM, distributors | S0, S9 |
+| System Architecture | System-level partitioning, use cases, performance/power targets, soft-hard interface | System specification, performance model | System vendor, software partners | S1–S2 |
+| SoC Architecture | Block diagram, interconnect, memory, clock/power, IP selection, floorplan | SoC specification, IP list, floorplan | IP, Foundry, backend | S2 |
+| Digital Frontend/SoC Integration | RTL, integration, CDC, low power, lint | RTL, netlist, integration specification | IP, verification, backend | S3 |
+| Verification/Formal/Emulation | DV plan, UVM, coverage, formal, emulation | Verification report, coverage, regression results | EDA, VIP, IP | S3–S4 |
+| Analog/Mixed-Signal/RF | AMS, RF, SerDes, PMIC, IO, ESD | Circuit, layout, model | Foundry, IP, packaging | S2–S5 |
+| DFT | DFT architecture, ATPG, MBIST/LBIST, boundary scan | DFT specification, test vectors | Test, backend, OSAT | S4–S6 |
+| Backend/STA/PV | Synthesis, P&R, CTS, timing, DRC/LVS, IR/EM | GDS, signoff report | Foundry, EDA, IP | S5 |
+| IP Management | Make-vs-buy, licensing, delivery, integration, version | IP list, integration guide | IP supplier, legal | S2–S3 |
+| Software/Firmware/SDK | Boot, driver, OS, compiler, runtime, toolchain | SDK, driver, release | Customers, OS ecosystem | S1–S9 |
+| Security/Functional Safety | Security architecture, certification, ISO 26262, TEE | Security specification, certification report | Certification body, customer | S1–S8 |
 
-### 6.2 工艺、封测、质量与供应链
+### 6.2 Process, Packaging, Quality, and Supply Chain
 
-| 部门 | 核心职责 | 关键交付物 | 主要外部接口 | 主要阶段 |
+| Department | Core Responsibilities | Key Deliverables | Main External Interfaces | Main Phases |
 |---|---|---|---|---|
-| 工艺/器件/Foundry 工程 | 工艺选择、PDK、corner、tapeout、WAT/yield | 工艺规格、tapeout 包、yield 报告 | Foundry | S2–S8 |
-| 封装工程 | 封装选型、基板、ball map、热、SI/PI | 封装规格、基板设计 | OSAT、基板厂 | S2–S6 |
-| 测试工程 | 测试策略、ATE 程序、probe card/load board | 测试程序、测试硬件 | OSAT、ATE 厂商 | S4–S8 |
-| 产品工程/NPI | bring-up、characterization、yield、binning、PRQ | 特性报告、yield 模型、PRQ | Foundry、OSAT、客户 | S7–S9 |
-| 可靠性/质量/FA | qual、QMS、AEC-Q100、FA、RMA | qual 报告、FA 报告、质量体系 | 实验室、认证机构、客户 | S6–S9 |
-| 供应链/运营 | 需求计划、wafer start、OSAT/基板、库存、物流 | 供应计划、PO、交付 | Foundry、OSAT、分销商 | S6–S9 |
-| 采购/供应商质量 | 供应商选择、审核、质量协议、CoC | 合同、审核报告 | 供应商 | S6–S9 |
-| 客户质量/客服 | RMA、8D、PCN、客户审核、满意度 | 8D、CoC、PCN | 客户 | S9 |
+| Process/Die/Foundry Engineering | Process selection, PDK, corner, tape-out, WAT/yield | Process specification, tape-out package, yield report | Foundry | S2–S8 |
+| Packaging Engineering | Packaging selection, substrate, ball map, thermal, SI/PI | Packaging specification, substrate design | OSAT, substrate manufacturer | S2–S6 |
+| Test Engineering | Test strategy, ATE program, probe card/load board | Test program, test hardware | OSAT, ATE vendor | S4–S8 |
+| Product Engineering/NPI | Bring-up, characterization, yield, binning, PRQ | Characterization report, yield model, PRQ | Foundry, OSAT, customer | S7–S9 |
+| Reliability/Quality/FA | Qual, QMS, AEC-Q100, FA, RMA | Qual report, FA report, quality system | Laboratory, certification body, customer | S6–S9 |
+| Supply Chain/Operations | Demand planning, wafer start, OSAT/substrate, inventory, logistics | Supply plan, PO, delivery | Foundry, OSAT, distributor | S6–S9 |
+| Procurement/Supplier Quality | Supplier selection, audit, quality agreement, CoC | Contract, audit report | Supplier | S6–S9 |
+| Customer Quality/Service | RMA, 8D, PCN, customer audit, satisfaction | 8D, CoC, PCN | Customer | S9 |
 
-### 6.3 商务、项目与支撑
+### 6.3 Business, Project, and Support
 
-| 部门 | 核心职责 | 关键交付物 | 主要外部接口 | 主要阶段 |
+| Department | Core Responsibilities | Key Deliverables | Main External Interfaces | Main Phases |
 |---|---|---|---|---|
-| PMO/项目管理 | 计划、预算、风险、闸门、跨部门协调 | 项目计划、状态报告、闸门评审 | 所有部门、客户 | S0–S9 |
-| CAD/EDA/IT | 流程、license、算力、PDK 管理、数据安全 | 设计流程、基础设施 | EDA、IT | S2–S9 |
-| 法务/IP/合规 | 合同、IP 归属、出口管制、NDA、专利 | 合同、IP 清单、合规意见 | 客户、供应商、律师 | S0–S9 |
-| 财务/成本 | COGS、NRE 资本化、定价、ROI、汇率 | 成本模型、P&L | 供应商、客户 | S0–S9 |
-| 文档/配置管理 | 版本、ECO、release、归档 | 配置基线、release note | 研发、客户 | S3–S9 |
-| 人力资源/组织 | 招聘、培训、绩效、能力建设 | 组织计划、培训 | 高校、招聘机构 | S0–S9 |
+| PMO/Project Management | Planning, budgeting, risk, gate, cross-department coordination | Project plan, status report, gate review | All departments, customer | S0–S9 |
+| CAD/EDA/IT | Process, license, computing power, PDK management, data security | Design process, infrastructure | EDA, IT | S2–S9 |
+| Legal/IP/Compliance | Contracts, IP ownership, export control, NDA, patents | Contracts, IP inventory, compliance opinion | Customer, supplier, lawyer | S0–S9 |
+| Financial/Cost | COGS, NRE capitalization, pricing, ROI, exchange rate | Cost model, P&L | Supplier, customer | S0–S9 |
+| Documentation/Configuration Management | Version, ECO, release, archiving | Configuration baseline, release note | R&D, customer | S3–S9 |
+| Human Resources/Organization | Recruitment, training, performance, capability building | Organizational plan, training | Universities, recruitment agencies | S0–S9 |
 
-### 6.4 阶段—部门对照
+### 6.4 Phase–Department Mapping
 
-| 阶段 | 主导部门 | 强协作部门 | 关键外部角色 |
+| Stage | Leading Department | Strong Collaboration Department | Key External Roles |
 |---|---|---|---|
-| S0 商业论证 | 战略/产品/财务 | 市场/销售/法务 | 市场研究、Foundry、ASIC 公司 |
-| S1 产品定义 | 产品管理/系统架构 | 软件/质量/法务/FAE | 客户、IP、标准组织 |
-| S2 架构 | 架构/IP/后端 | 封装/DFT/软件/工艺 | IP、Foundry、EDA |
-| S3 前端 | 数字前端 | 验证/IP/DFT/后端 | IP、EDA |
-| S4 验证 | 验证/DFT/软件 | 前端/后端/测试 | EDA、VIP、实验室 |
-| S5 后端 | 后端 | DFT/工艺/封装/CAD | Foundry、EDA、mask shop |
-| S6 使能/NPI | 工艺/封装/测试/供应链 | 产品/质量/采购 | Foundry、OSAT、基板、测试厂 |
-| S7 流片/bring-up | 产品工程/硅后 | 设计/测试/工艺/FA | Foundry、OSAT、FA lab |
-| S8 认证/爬坡 | 测试/产品/质量 | 可靠性/供应链/FA | OSAT、测试厂、认证机构 |
-| S9 量产/交付 | 供应链/销售/FAE | 质量/财务/法务 | 分销商、ODM、OEM |
+| S0 Business Case | Strategy/Product/Finance | Market/Sales/Legal | Market Research, Foundry, ASIC Provider |
+| S1 Product Definition | Product Management/System Architecture | Software/Quality/Legal/FAE | Customer, IP, Standards Organization |
+| S2 Architecture | Architecture/IP/Backend | Packaging/DFT/Software/Process | IP, Foundry, EDA |
+| S3 Frontend | Digital Frontend | Verification/IP/DFT/Backend | IP, EDA |
+| S4 Verification | Verification/DFT/Software | Frontend/Backend/Test | EDA, VIP, Lab |
+| S5 Backend | Backend | DFT/Process/Packaging/CAD | Foundry, EDA, Mask Shop |
+| S6 Enablement/NPI | Process/Packaging/Test/Supply Chain | Product/Quality/Purchasing | Foundry, OSAT, Substrate, Test Facility |
+| S7 Tape-out/Bring-up | Product Engineering/Silicon Backend | Design/Test/Process/FA | Foundry, OSAT, FA Lab |
+| S8 Certification/Scaling | Test/Product/Quality | Reliability/Supply Chain/FA | OSAT, Test Facility, Certification Body |
+| S9 Mass Production/Deliver | Supply Chain/Sales/FAE | Quality/Finance/Legal | Distributor, ODM, OEM |
 
-### 6.5 不同类型公司的组织差异
+### 6.5 Organizational Differences Across Different Types of Companies
 
-同一职能在不同类型公司中的权重完全不同：
+The weight of the same function varies significantly across different types of companies:
 
-| 职能 | 产品型 Fabless | ASIC 公司 | 系统自研 | IP 公司 |
+| Function | Product-type Fabless | ASIC Company | System Self-research | IP Company |
 |---|---|---|---|---|
-| 产品定义 | 核心 | 客户项目 | 核心 | IP 路线图 |
-| 架构 | 核心 | 核心 | 核心 | IP 架构 |
-| 前端 | 核心 | 核心 | 核心 | IP 设计 |
-| 后端 | 核心（COT） | 核心 | 部分/外包 | 无 |
-| Foundry 工程 | 核心 | 核心 | 核心 | 无 |
-| 封测 | 核心 | 核心 | 部分 | 无 |
-| 供应链 | 核心 | 核心 | 核心 | 无 |
-| 软件 | 核心 | 支持 | 核心 | 支持 |
-| 销售 | 产品渠道 | 客户项目 | 内部 | IP 授权 |
-| 法务 | 核心 | 核心 | 核心 | 核心 |
-| PMO | 核心 | 核心 | 核心 | 弱 |
+| Product Definition | Core | Customer Project | Core | IP Roadmap |
+| Architecture | Core | Core | Core | IP Architecture |
+| Front-end | Core | Core | Core | IP Design |
+| Back-end | Core (COT) | Core | Partial/Outsourced | None |
+| Foundry Engineering | Core | Core | Core | None |
+| Packaging and Test | Core | Core | Partial | None |
+| Supply Chain | Core | Core | Core | None |
+| Software | Core | Support | Core | Support |
+| Sales | Product Channel | Customer Project | Internal | IP Licensing |
+| Legal | Core | Core | Core | Core |
+| PMO | Core | Core | Core | Weak |
 
-> 表中的“核心”指该职能是公司必须掌握的关键能力，不代表必须自有资产。Fabless 的“封测”通常是管理 OSAT，而不是拥有封测厂；“Foundry 工程”是管理与 Foundry 的工艺接口，而不是拥有晶圆厂。
+> In the table, "Core" indicates that the function is a key capability the company must master, but does not mean it must have its own assets. For Fabless companies, "Packaging and Test" typically involves managing OSATs, rather than owning a packaging and test facility; "Foundry Engineering" refers to managing the process interface with the Foundry, rather than owning a wafer fab.
 
-**解读**：
+**Interpretation**:
 
-- **产品型 Fabless**：产品营销、品牌、渠道、软件生态权重高；大公司自建后端/供应链，走 COT。
-- **ASIC 公司**：客户项目、解决方案架构、项目管理、IP 复用、信息安全权重高；产品营销弱，销售是“项目型销售”。
-- **系统自研**：系统架构、软件、workload 理解权重高；芯片团队可能不带销售/渠道，但需要更强的内部客户管理。
-- **IP 公司**：IP 产品化、文档、QA、授权法务、生态合作权重高；没有晶圆/封测/供应链职能。
+- **Product-type Fabless**: Product marketing, brand, channel, and software ecosystem have high weight; large companies build their own back-end/ supply chain and go with COT.
+- **ASIC Company**: Customer project, solution architecture, project management, IP reuse, and information security have high weight; product marketing is weak, and sales are "project-based sales".
+- **System Self-research**: System architecture, software, and workload understanding have high weight; the chip team may not include sales/channels, but needs stronger internal customer management.
+- **IP Company**: IP productization, documentation, QA, licensing legal, and ecosystem cooperation have high weight; no functions related to wafer fab, packaging and test, or supply chain.
 
-### 6.6 组织能力清单
+### 6.6 Organization Capability Checklist
 
-| 能力 | 纯 COT | 纯 ASIC | 混合 |
+| Capability | Pure COT | Pure ASIC | Hybrid |
 |---|---|---|---|
-| 架构定义 | 必须 | 客户 + ASIC 公司 | 客户 |
-| 前端设计 | 必须 | ASIC 公司 | 客户 |
-| 验证 | 必须 | ASIC 公司 | 客户/伙伴 |
-| 后端/DFT | 必须 | ASIC 公司 | 伙伴 |
-| Foundry 工程 | 必须 | ASIC 公司 | 客户/伙伴 |
-| 封装/测试 | 必须 | ASIC 公司 | 伙伴 |
-| 供应链 | 必须 | ASIC 公司 | 客户 |
-| 客户项目/PMO | 必须 | ASIC 公司 | 共享 |
-| 软件 | 视产品 | 视产品 | 视产品 |
-| 法务/IP | 必须 | 必须 | 必须 |
+| Architecture Definition | Mandatory | Customer + ASIC Company | Customer |
+| Frontend Design | Mandatory | ASIC Company | Customer |
+| Verification | Mandatory | ASIC Company | Customer/Partner |
+| Backend/DFT | Mandatory | ASIC Company | Partner |
+| Foundry Engineering | Mandatory | ASIC Company | Customer/Partner |
+| Packaging/Test | Mandatory | ASIC Company | Partner |
+| Supply Chain | Mandatory | ASIC Company | Customer |
+| Customer Project/PMO | Mandatory | ASIC Company | Shared |
+| Software | Depends on Product | Depends on Product | Depends on Product |
+| Legal/IP | Mandatory | Mandatory | Mandatory |
 
-> 如果某一项标“必须”但公司没有，要么招聘/建团队，要么在合同里明确由谁承担、如何审计、如何退出。**“外包”不等于“免责”。**
+> If an item is marked as "Mandatory" but the company does not have the capability, either hire/build a team or clearly define in the contract who is responsible, how to audit, and how to exit. **"Outsourcing" does not equal "Liability exemption".**
 
----
+## 7. Business and Contract: How Control Transforms into Clauses
 
-## 7. 商务与合同：控制权如何变成条款
+### 7.1 Contract Structure of COT
 
-### 7.1 COT 的合同结构
+COT customers typically sign multiple contracts, forming a "contract cluster":
 
-COT 客户通常要签多份合同，形成“合同簇”：
+- **Foundry Agreement**: Wafer price, mask cost, tape-out cost, MPW/Shuttle, forecast, capacity allocation, lead time, yield, payment, NDA, process change notice, FA.
+- **OSAT Agreement**: Packaging/test price, package qualification, test program ownership, probe card/load board, yield, capacity, quality, RMA.
+- **IP License**: Scope of license (project/product/process/geographic area), deliverables, support, royalty, indemnity, escrow.
+- **EDA License**: License type, computing power, support, cloud, version.
+- **Design Service Agreement**: Statement of Work (SOW), milestones, deliverables ownership, warranty, IP assignment, acceptance criteria.
+- **Mask Ownership**: Customers typically fund/own mask data; physical custody, usage rights, and transfer rights of masks may be separated. The key is whether the customer can transfer the design to another Foundry/OSAT.
+- **Quality/Supplier Management**: Customers are responsible for the quality system, PCN, changes, and audits of Foundry/OSAT.
 
-- **Foundry 协议**：wafer 价格、mask 费用、tapeout 费用、MPW/Shuttle、forecast、产能分配、lead time、yield、付款、NDA、工艺变更通知、FA。
-- **OSAT 协议**：封装/测试价格、package qualification、测试程序归属、probe card/load board、yield、产能、质量、RMA。
-- **IP 授权**：授权范围（项目/产品/工艺/地域）、交付物、支持、royalty、indemnity、escrow。
-- **EDA 授权**：license 类型、算力、支持、cloud、版本。
-- **设计服务合同**：SOW、milestone、交付物归属、warranty、IP assignment、验收标准。
-- **Mask 所有权**：客户通常资助/拥有 mask 数据；mask 的物理保管、使用权、转移权可能分离。关键是客户能否把设计带到另一家 Foundry/OSAT。
-- **质量/供应商管理**：客户对 Foundry/OSAT 的质量体系、PCN、变更、audit 负责。
+### 7.2 Contract Structure of ASIC
 
-### 7.2 ASIC 的合同结构
+The ASIC model is typically "main agreement + project SOW":
 
-ASIC 模式通常是“主协议 + 项目 SOW”：
+- **Master agreement**: Confidentiality, IP, liability, warranty, termination, audit, compliance.
+- **SOW**: Scope, spec, milestone, deliverables, acceptance criteria, schedule, change process.
+- **NRE**: Payment by milestone (spec, RTL, tape-out, bring-up, qual, PRQ).
+- **Unit price**: Wafer/package/test/margin; volume tier; annual price reduction; exchange rate/raw material adjustment.
+- **Royalty**: Based on sales volume/sales revenue, common in IP-intensive or long-life cycle projects.
+- **Mask/GDS ownership**: Belongs to ASIC company or customer, depending on negotiation; customer should strive for "second source rights" or "escrow".
+- **Test program/test hardware ownership**: Ownership and reuse rights of test program, probe card, load board, socket, which affect second source and mass production switch.
+- **IP ownership**: Background IP belongs to ASIC company or third party; foreground IP belongs to customer, ASIC company, or shared; license-back clause should be included.
+- **Warranty/yield/quality**: ASIC company is responsible for design execution and delivery quality as per contract, but spec responsibility lies with the customer; yield/DPPM should have clear metrics.
+- **Respin**: Who bears the cost, maximum number of times, impact on schedule.
+- **Supply continuity**: Capacity guarantee, escrow, second source, EOL/LTB.
+- **Termination**: Termination conditions, incurred costs, IP/data handover.
 
-- **Master agreement**：保密、IP、责任、保修、终止、审计、合规。
-- **SOW**：范围、spec、milestone、交付物、验收标准、进度、变更流程。
-- **NRE**：按 milestone 付款（spec、RTL、tapeout、bring-up、qual、PRQ）。
-- **单价**：wafer/package/test/margin；volume tier；价格年降；汇率/原材料调整。
-- **Royalty**：按销量/销售额，常见于 IP 密集或长生命周期项目。
-- **Mask/GDS 归属**：ASIC 公司或客户，取决于谈判；客户要争取“第二来源权”或“escrow”。
-- **测试程序/测试硬件归属**：测试程序、probe card、load board、socket 的归属和复用权，影响第二来源和量产切换。
-- **IP 归属**：背景 IP 归 ASIC 公司/第三方；前景 IP 归客户、ASIC 公司或共有；要有 license-back 条款。
-- **Warranty/yield/quality**：ASIC 公司按合同对设计执行和交付质量负责，但 spec 责任在客户；yield/DPPM 要有明确指标。
-- **Respin**：谁承担费用、次数上限、进度影响。
-- **Supply continuity**：产能保证、escrow、second source、EOL/LTB。
-- **Termination**：终止条件、已发生费用、IP/数据移交。
+### 7.3 Key Clause Comparison
 
-### 7.3 关键条款对照
-
-| 条款 | COT | ASIC | 风险归属 |
+| Clause | COT | ASIC | Risk Ownership |
 |---|---|---|---|
-| GDS 所有权 | 客户 | ASIC 公司或客户（谈判） | 决定退出/移植能力 |
-| Mask 所有权 | 客户资助/拥有，Foundry 保管 | ASIC 公司或客户 | 决定 respin/第二来源 |
-| Foundry 合同 | 客户直接签 | ASIC 公司签 | 产能/价格/交期 |
-| OSAT 合同 | 客户直接签 | ASIC 公司签 | 封装/测试/质量 |
-| NRE | 客户承担 mask/IP/EDA/团队 | 客户支付 ASIC NRE | 前期现金流 |
-| 单颗价格 | 客户付 wafer/package/test | ASIC 公司报价 | 量产成本 |
-| 良率 | 客户承担产品良率 | ASIC 公司按合同承担/定价 | 成本/交付 |
-| 产能 | 客户锁定 | ASIC 公司锁定 | 断供风险 |
-| 设计功能 | 客户负责 | ASIC 公司负责（按 spec） | 功能/性能 |
-| 规格 | 客户负责 | 客户负责（ASIC 公司参与则共担） | 需求/变更 |
-| 前景 IP | 客户 | ASIC 公司/客户/共有 | 长期资产 |
-| Respin | 客户承担 | 按合同分摊/上限 | 成本/进度 |
-| 质保 | 客户对终端 | ASIC 公司对客户 | 索赔/召回 |
-| 供货连续性 | 客户管理 | ASIC 公司承诺，客户可要求 escrow | 长期供货 |
-| 退出/移植 | 客户拥有 GDS，较容易 | 锁定，需 GDS/escrow/第二来源 | 议价能力 |
+| GDS Ownership | Customer | ASIC Company or Customer (negotiable) | Decision on Exit/Portability |
+| Mask Ownership | Customer-funded/owned, Foundry holds custody | ASIC Company or Customer | Decision on Respin/Second Source |
+| Foundry Contract | Customer signs directly | ASIC Company signs | Capacity/Price/Delivery |
+| OSAT Contract | Customer signs directly | ASIC Company signs | Packaging/Test/Quality |
+| NRE | Customer bears mask/IP/EDA/team | Customer pays ASIC NRE | Initial Cash Flow |
+| Per Unit Price | Customer pays wafer/package/test | ASIC Company quotes | Mass Production Cost |
+| Yield | Customer bears product yield | ASIC Company bears/quotes per contract | Cost/Delivery |
+| Capacity | Customer locks in | ASIC Company locks in | Supply Interruption Risk |
+| Design Functionality | Customer responsible | ASIC Company responsible (per spec) | Functionality/Performance |
+| Specification | Customer responsible | Customer responsible (ASIC Company shares if involved) | Requirements/Change |
+| Foreground IP | Customer | ASIC Company/Customer/Shared | Long-term Asset |
+| Respin | Customer bears | Allocated per contract/with cap | Cost/Progress |
+| Warranty | Customer to end-user | ASIC Company to customer | Claims/Recall |
+| Supply Continuity | Customer manages | ASIC Company commits, customer may request escrow | Long-term Supply |
+| Exit/Portability | Customer owns GDS, easier | Locked, requires GDS/escrow/second source | Bargaining Power |
 
-### 7.4 定价与成本结构
+### 7.4 Pricing and Cost Structure
 
-| 成本项 | COT | ASIC |
+| Cost Item | COT | ASIC |
 |---|---|---|
-| Mask | 客户直接承担 | 含在 NRE |
-| Wafer | 客户直接付 | 含在单价 |
-| 封装/测试 | 客户直接付 | 含在单价 |
-| 良率损失 | 客户承担 | ASIC 公司定价/承担 |
-| IP | 客户授权 | ASIC 公司/客户授权 |
-| EDA | 客户采购 | ASIC 公司采购 |
-| 团队 | 客户自建 | ASIC 公司 |
-| 运营/供应链 | 客户自建 | ASIC 公司 |
-| ASIC 公司毛利 | 无 | 含在 NRE/单价 |
+| Mask | Customer directly bears | Included in NRE |
+| Wafer | Customer directly pays | Included in unit price |
+| Packaging/Test | Customer directly pays | Included in unit price |
+| Yield Loss | Customer bears | ASIC company pricing/assumed |
+| IP | Customer licensing | ASIC company/customer licensing |
+| EDA | Customer procurement | ASIC company procurement |
+| Team | Customer self-built | ASIC company |
+| Operation/Supply Chain | Customer self-built | ASIC company |
+| ASIC Company Gross Margin | None | Included in NRE/unit price |
 
-**COT 的成本优势**来自：
+**Cost Advantages of COT** come from:
 
-- 没有 ASIC 公司这一层的 NRE 毛利和单颗毛利。
-- 直接看到 wafer/封装/测试价格，便于 cost down。
-- 设计/供应链能力沉淀为长期资产。
+- No NRE gross margin and per-unit gross margin from the ASIC company layer.
+- Direct visibility into wafer/packaging/test prices, facilitating cost reduction.
+- Design and supply chain capabilities are accumulated as long-term assets.
 
-**COT 的成本劣势**来自：
+**Cost Disadvantages of COT** come from:
 
-- 固定团队、EDA、IP、mask 的前期投入。
-- 产量不足时，固定成本摊不薄。
-- 良率/库存/respin 风险自担。
-- 多供应商管理复杂度。
+- Fixed upfront investments in team, EDA, IP, and mask.
+- Fixed costs cannot be spread thinly when production volume is insufficient.
+- Yield/inventory/respin risks are self-assumed.
+- Complexity of managing multiple suppliers.
 
-**ASIC 的成本优势**来自：
+**Cost Advantages of ASIC** come from:
 
-- 前期现金流可控，NRE 可预测。
-- 不需要养完整团队。
-- ASIC 公司的规模效应和供应链议价。
-- 上市时间快，机会成本低。
+- Controllable upfront cash flow with predictable NRE.
+- No need to maintain a full team.
+- Scale effect and supply chain bargaining power of the ASIC company.
+- Faster time-to-market with low opportunity cost.
 
-**ASIC 的成本劣势**来自：
+**Cost Disadvantages of ASIC** come from:
 
-- NRE 和单颗毛利包含 ASIC 公司利润。
-- 长期量产成本可能高于 COT。
-- 切换供应商困难，议价能力弱。
-- 对供应链/WIP 可见度低。
+- NRE and per-unit gross margin include the ASIC company's profit.
+- Long-term production costs may be higher than COT.
+- Difficulty in switching suppliers, weak bargaining power.
+- Low visibility into supply chain/WIP.
 
-> 结论：**不要只比较 NRE 或单颗价格，要比较产品全生命周期的总成本（TCO）和风险调整后的回报。**
+> Conclusion: **Do not only compare NRE or unit price, but compare the total cost of ownership (TCO) and return adjusted for risk.**
 
----
+## 8. How to Choose: COT, ASIC, or Hybrid
 
-## 8. 如何选择：COT、ASIC 还是混合
+### 8.1 Decision Dimensions
 
-### 8.1 决策维度
-
-| 维度 | 关键问题 | 更偏 COT | 更偏 ASIC | 权重建议 |
+| Dimension | Key Question | More COT-Friendly | More ASIC-Friendly | Weight Suggestion |
 |---|---|---|---|---|
-| 年出货量/生命周期收入 | 能否摊薄固定成本？ | 高销量/长生命周期 | 低销量/短生命周期 | 25% |
-| 硅差异化 | 芯片是否是核心竞争力？ | 是，且需要定制 | 否，可用参考方案 | 15% |
-| 团队能力 | 是否有架构/后端/供应链团队？ | 有完整团队 | 团队缺口大 | 15% |
-| 上市时间 | 晚半年是否致命？ | 可接受较长周期 | 要快 | 10% |
-| 工艺/IP | 是否需要领先工艺/特殊 IP？ | 需要，且能拿到 | ASIC 公司有现成平台 | 10% |
-| 供应链控制 | 断供是否致命？ | 是 | 可接受供应商管理 | 10% |
-| 资本/风险 | 能否承担 mask/respin/库存？ | 能 | 不能 | 10% |
-| 合规/客户要求 | 是否需要本地化/可追溯？ | 高 | 中 | 5% |
+| Annual Shipments/Lifecycle Revenue | Can fixed costs be amortized? | High volume/long lifecycle | Low volume/short lifecycle | 25% |
+| Silicon Differentiation | Is the chip a core competitive advantage? | Yes, and requires customization | No, reference solutions can be used | 15% |
+| Team Capability | Do you have architecture/backend/supply chain teams? | Complete team available | Large team gap | 15% |
+| Time-to-Market | Is a six-month delay fatal? | Acceptable longer cycle | Needs to be fast | 10% |
+| Process/IP | Do you need leading process/special IP? | Required and available | ASIC company has ready platform | 10% |
+| Supply Chain Control | Is supply disruption fatal? | Yes | Acceptable supplier management | 10% |
+| Capital/Risk | Can you bear mask/respin/inventory? | Yes | No | 10% |
+| Compliance/Customer Requirements | Do you need localization/traceability? | High | Medium | 5% |
 
-### 8.2 盈亏平衡测算
+### 8.2 Break-Even Calculation
 
-简化模型：
+Simplified model:
 
 ```text
-COT 总成本  = COT 固定成本 + COT 单颗可变成本 × 销量
-ASIC 总成本 = ASIC NRE + ASIC 单颗价格 × 销量
+COT Total Cost  = COT Fixed Cost + COT Per-Unit Variable Cost × Volume
+ASIC Total Cost = ASIC NRE + ASIC Per-Unit Price × Volume
 
-盈亏平衡销量 V* = (COT 固定成本 - ASIC NRE) / (ASIC 单颗价格 - COT 单颗可变成本)
+Break-Even Volume V* = (COT Fixed Cost - ASIC NRE) / (ASIC Per-Unit Price - COT Per-Unit Variable Cost)
 ```
 
-> 若分子为负，说明 COT 的固定投入低于 ASIC NRE，COT 在成本上占优；若分母为负，说明 COT 单颗可变成本高于 ASIC 单价，COT 在成本上不占优。公式只回答“成本交叉点”，不回答“该不该做 COT”。
+> If the numerator is negative, it indicates that COT's fixed investment is lower than ASIC NRE, and COT is cost-effective; if the denominator is negative, it indicates that COT's per-unit variable cost is higher than ASIC's unit price, and COT is not cost-effective. The formula only answers the "cost crossover point," not whether "you should do COT."
 
-**示例（仅为示意，不是报价）**：
+**Example (for illustration only, not a quotation)**:
 
-- COT 固定成本：8,000 万元（团队、EDA、IP、mask、测试/封装开发）。
-- COT 单颗可变成本：120 元（wafer、封装、测试、良率损失、物流）。
-- ASIC NRE：5,000 万元。
-- ASIC 单颗价格：200 元。
+- COT Fixed Cost: 80 million yuan (team, EDA, IP, mask, testing/packaging development).
+- COT Per-Unit Variable Cost: 120 yuan (wafer, packaging, testing, yield loss, logistics).
+- ASIC NRE: 50 million yuan.
+- ASIC Per-Unit Price: 200 yuan.
 
 ```text
-V* = (8,000 - 5,000) / (200 - 120) = 3,000 / 80 = 37.5 万颗
+Break-even volume = (CNY 80 million − CNY 50 million) / (CNY 200 − CNY 120)
+                  = 375,000 chips
 ```
 
-- 销量 20 万颗：COT ≈ 8,000 + 2,400 = 10,400 万元；ASIC ≈ 5,000 + 4,000 = 9,000 万元 → ASIC 更便宜。
-- 销量 100 万颗：COT ≈ 8,000 + 12,000 = 20,000 万元；ASIC ≈ 5,000 + 20,000 = 25,000 万元 → COT 更便宜。
+- At 200,000 chips, COT costs about CNY 104 million (80 + 24 million), versus CNY 90 million (50 + 40 million) for ASIC. ASIC costs less.
+- At one million chips, COT costs about CNY 200 million (80 + 120 million), versus CNY 250 million (50 + 200 million) for ASIC. COT costs less.
 
-> 这个模型只用于“量级判断”，没有考虑时间价值、风险、良率爬坡、库存、汇率、质量成本、供应链安全。真实决策要把这些因素加权。
+> This model is only for "order of magnitude judgment" and does not consider time value, risk, yield ramp-up, inventory, exchange rate, quality cost, supply chain security. Real decision-making should weight these factors.
 
-### 8.3 评分表
+### 8.3 Scoring Table
 
-建议用加权评分表把“直觉”变成“可讨论的假设”。模板见附录 B，基本步骤：
+It is recommended to use a weighted scoring table to turn "intuition" into "discussable assumptions." The template is in Appendix B, with the basic steps:
 
-1. 按 8.1 的维度逐项打分（1–5 分），COT 和 ASIC 各打一遍；1 分 = 明显不利，3 分 = 中性，5 分 = 明显有利。
-2. 开会校准分歧最大的三项，记录理由，避免“先有结论再找理由”。
-3. 加权求和；如果两者差距小于 10%，优先考虑混合模式或分阶段决策。
-4. 对“必须项”（GDS 归属、供应链安全、合规、IP）设一票否决。
-5. 每个闸门或每半年复核一次，假设变了就重算。
+1. Score each item according to the dimensions in 8.1 (1–5 points), scoring COT and ASIC separately; 1 point = clearly unfavorable, 3 points = neutral, 5 points = clearly favorable.
+2. Hold a meeting to calibrate the three most disputed items, record the reasons, and avoid "having a conclusion before finding reasons."
+3. Weighted sum; if the difference between the two is less than 10%, prioritize a hybrid model or phased decision.
+4. Set a veto for "must-have" items (GDS ownership, supply chain security, compliance, IP).
+5. Review each gate or every half year, and recalculate if the assumptions change.
 
-### 8.4 场景建议
+### 8.4 Scenario Recommendations
 
-| 场景 | 建议 | 理由 |
+| Scenario | Recommendation | Reason |
 |---|---|---|
-| 年出货数千万颗的消费 SoC | COT | 固定成本可摊薄，成本/差异化/供应链控制重要 |
-| 低量、高可靠工业/汽车定制芯片 | ASIC turnkey | 无设计团队，需要 AEC-Q100/PPAP，供应商管理复杂 |
-| AI 初创首颗芯片 | 混合/COT + 设计服务 | 保留架构/软件，借后端/DFT/封测；避免重资产 |
-| 云厂商自研 CPU/加速器 | COT/系统自研 | 自用规模大，TCO/差异化/供应安全优先 |
-| 通信设备商定制芯片 | 混合 | 自研架构/前端，后端/量产外包，保留 Foundry 合同 |
-| 小批量、多品种的模组厂 | ASIC/ASSP | 量小，定制不经济，优先现成方案 |
+| Annual shipment of tens of millions of consumer SoCs | COT | Fixed costs can be amortized, cost/differentiation/ supply chain control are important |
+| Low volume, high reliability industrial/auto customized chips | ASIC turnkey | No design team required, need AEC-Q100/PPAP, supplier management is complex |
+| AI startup's first chip | Hybrid/COT + design service | Retain architecture/software, leverage backend/DFT/packaging and test; avoid heavy capital investment |
+| Cloud vendor's self-developed CPU/accelerator | COT/system self-developed | Large self-use scale, TCO/differentiation/supply security are prioritized |
+| Communication equipment vendor's customized chip | Hybrid | Self-develop architecture/frontend, backend/manufacturing outsourced, retain Foundry contract |
+| Small batch, multi-variety module factory | ASIC/ASSP | Small volume, customization is not economical, prioritize existing solutions |
 
-### 8.5 常见决策错误
+### 8.5 Common Decision Errors
 
-1. **为了省 NRE 选 COT**：COT 的固定成本更高，团队/EDA/IP/mask 都要自己承担。
-2. **为了控制权选 ASIC**：ASIC 模式天然让渡部分控制权，合同只能缓解，不能消除。
-3. **忽略 mask/respin 成本**：一次 metal respin 可能吞掉整个项目的利润。
-4. **低估供应链**：基板、封装、测试、产能的长周期项没有提前锁定。
-5. **没有退出计划**：GDS/mask/IP/第二来源没有谈清楚，后期被锁定。
-6. **没有阶段闸门**：一路“边做边改”，最后无法收敛。
-7. **组织不匹配**：选了 COT，却没有 Foundry 工程/封测/供应链团队。
+1. **Choosing COT to save NRE costs**: COT has higher fixed costs, team/EDA/IP/mask all need to be self-responsible.
+2. **Choosing ASIC to maintain control**: ASIC mode inherently gives up some control, contracts can only alleviate, not eliminate.
+3. **Ignoring mask/respin costs**: A single metal respin can eat up the entire project's profit.
+4. **Underestimating the supply chain**: Long-cycle items such as substrate, packaging, testing, and capacity are not locked in advance.
+5. **No exit plan**: GDS/mask/IP/second source are not clearly discussed, leading to being locked in later.
+6. **No phased gate process**: Proceeding with "do and modify as you go", making it impossible to converge at the end.
+7. **Organizational mismatch**: Choosing COT, but no Foundry engineering/packaging/test/ supply chain team.
 
----
+## 9. Risk and Control
 
-## 9. 风险与控制
+### 9.1 Risk Checklist
 
-### 9.1 风险清单
-
-| 风险 | 典型表现 | COT 承担（典型） | ASIC 承担（典型） | 缓解措施 | 监控指标 |
+| Risk | Typical Manifestation | COT Responsibility (Typical) | ASIC Responsibility (Typical) | Mitigation | Monitoring Metrics |
 |---|---|---|---|---|---|
-| 需求/规格 | 规格蔓延、歧义、漏用例 | 客户 | 客户（ASIC 公司共担实现） | PRD、需求追溯、变更控制 | 变更请求数、需求覆盖率 |
-| 架构/PPA | 性能不达标、功耗超标 | 客户 | ASIC 公司 | 性能模型、margin、架构评审 | PPA vs 目标 |
-| IP | 交付延迟、不兼容、bug | 客户 | ASIC 公司 | IP 认证、escrow、备选 IP | IP readiness、bug 数 |
-| 验证 | 逃逸、覆盖率不足 | 客户 | ASIC 公司 | 覆盖率、形式化、Emulation、硅后验证 | 覆盖率、bug 曲线 |
-| 后端 | timing/DRC/IR/EM | 客户 | ASIC 公司 | 早期 floorplan、MCMM、signoff review | WNS/TNS、DRC 数 |
-| 工艺良率 | yield 低、corner 失效 | 客户/Foundry | ASIC 公司/Foundry | yield 模型、PCM、DFM、ramp plan | wafer yield、DPPM |
-| 封装/基板 | 交期、热、SI/PI | 客户 | ASIC 公司 | 早期 co-design、合格供应商 | 交期、热阻、眼图 |
-| 测试 | 覆盖率/测试时间/测试逃逸 | 客户 | ASIC 公司 | DFT、ATPG、test time 优化 | 覆盖率、测试成本、DPPM |
-| 量产爬坡 | 良率不爬、产能不足 | 客户 | ASIC 公司 | qual、SPC、产能协议 | yield、OTIF |
-| 供应链 | 断供、涨价、物流 | 客户 | ASIC 公司 | forecast、wafer bank、second source | lead time、库存 |
-| 合规 | 出口管制、认证 | 客户 | 客户/ASIC 公司 | 分类、许可证、法务评审 | 合规审计 |
-| IP/法律 | 侵权、归属争议 | 客户 | 共担 | FTO、indemnity、escrow | 索赔/争议 |
-| 数据安全 | 客户 IP 泄露 | 客户 | ASIC 公司 | NDA、访问控制、隔离 | 审计结果 |
-| 财务 | NRE 超支、现金流 | 客户 | ASIC 公司 | milestone、预算缓冲 | 成本 vs 预算 |
+| Requirements/Specification | Specification Drift, Ambiguity, Missing Use Cases | Customer | Customer (ASIC Company Shared Implementation) | PRD, Requirements Traceability, Change Control | Change Request Count, Requirements Coverage |
+| Architecture/PPA | Performance Not Met, Power Over Budget | Customer | ASIC Company | Performance Model, Margin, Architecture Review | PPA vs Target |
+| IP | Delivery Delay, Incompatibility, Bugs | Customer | ASIC Company | IP Certification, Escrow, Alternative IP | IP Readiness, Bug Count |
+| Verification | Escape, Coverage Inadequacy | Customer | ASIC Company | Coverage, Formal Verification, Emulation, Post-Silicon Verification | Coverage, Bug Curve |
+| Backend | Timing/DRC/IR/EM | Customer | ASIC Company | Early Floorplan, MCMM, Signoff Review | WNS/TNS, DRC Count |
+| Process Yield | Low Yield, Corner Failure | Customer/Foundry | ASIC Company/Foundry | Yield Model, PCM, DFM, Ramp Plan | Wafer Yield, DPPM |
+| Packaging/Substrate | Delivery Delay, Thermal, SI/PI | Customer | ASIC Company | Early Co-Design, Qualified Supplier | Delivery Delay, Thermal Resistance, Eye Diagram |
+| Testing | Coverage/Testing Time/Testing Escape | Customer | ASIC Company | DFT, ATPG, Test Time Optimization | Coverage, Testing Cost, DPPM |
+| Mass Production Ramp-Up | Yield Not Ramp, Capacity Insufficient | Customer | ASIC Company | Qual, SPC, Capacity Agreement | Yield, OTIF |
+| Supply Chain | Supply Disruption, Price Increase, Logistics | Customer | ASIC Company | Forecast, Wafer Bank, Second Source | Lead Time, Inventory |
+| Compliance | Export Control, Certification | Customer | Customer/ASIC Company | Classification, License, Legal Review | Compliance Audit |
+| IP/Legal | Infringement, Ownership Dispute | Customer | Shared | FTO, Indemnity, Escrow | Claim/Dispute |
+| Data Security | Customer IP Leakage | Customer | ASIC Company | NDA, Access Control, Isolation | Audit Result |
+| Financial | NRE Overrun, Cash Flow | Customer | ASIC Company | Milestone, Budget Buffer | Cost vs Budget |
 
-### 9.2 阶段闸门检查清单
+### 9.2 Gate Checklists
 
-| 闸门 | 检查项 | 通过标准 | 责任 |
+| Gate | Check Items | Pass Criteria | Responsibility |
 |---|---|---|---|
-| G0 立项 | 商业计划、预算、目标规格、模式选择 | 委员会批准，资金到位 | 产品/财务/CEO |
-| G1 规格冻结 | PRD、接口、合规、成本、进度 | 需求可追溯，变更流程就绪 | 产品/系统架构 |
-| G2 架构评审 | 架构、IP、工艺、封装、DFT、风险 | PPA/成本/进度可行 | 首席架构师 |
-| G3 RTL 冻结 | RTL、lint/CDC、综合 trial、IP 集成 | 无 blocker，验证可启动 | 前端负责人 |
-| G4 验证签核 | 覆盖率、回归、形式化、Emulation | 达到签核标准，无高风险 bug | DV 负责人 |
-| G5 流片评审 | STA/PV/IR/EM、DFT、tapeout 包、mask 数据 | 所有 signoff clean，风险可接受 | 后端/Foundry 工程 |
-| G6 点亮退出 | boot、基本功能、特性、errata | 主要功能可用，respin 决策明确 | 产品工程/硅后 |
-| G7 量产放行 | qual、测试程序、yield、PRQ/PPAP | 质量/良率/交付达标 | 质量/产品工程 |
-| G8 持续量产 | yield、DPPM、交付、成本、PCN | 稳定达标，持续改善 | 供应链/质量 |
+| G0 Initiation | Business plan, budget, target specification, mode selection | Committee approval, funding secured | Product/Finance/CEO |
+| G1 Specification Freeze | PRD, interface, compliance, cost, schedule | Requirements traceable, change process ready | Product/System Architecture |
+| G2 Architecture Review | Architecture, IP, process, packaging, DFT, risk | PPA/Cost/Schedule feasibility | Chief Architect |
+| G3 RTL Freeze | RTL, lint/CDC, synthesis trial, IP integration | No blockers, verification can start | Frontend Lead |
+| G4 Verification Signoff | Coverage, regression, formal, Emulation | Meet signoff criteria, no high-risk bugs | DV Lead |
+| G5 Tape-out Review | STA/PV/IR/EM, DFT, tapeout package, mask data | All signoffs clean, risks acceptable | Backend/Foundry Engineering |
+| G6 Power-on Exit | Boot, basic functions, features, errata | Main functions available, respin decision clear | Product Engineering/Silicon Post |
+| G7 Mass Production Release | Qual, test program, yield, PRQ/PPAP | Quality/yield/deliverables meet standards | Quality/Product Engineering |
+| G8 Continuous Mass Production | Yield, DPPM, delivery, cost, PCN | Stable achievement, continuous improvement | Supply Chain/Quality |
 
-### 9.3 组织层面的控制点
+### 9.3 Organizational Control Points
 
-- **独立评审**：架构、tapeout、qual 要有“非项目组”的评委。
-- **变更控制**：规格/RTL/GDS 变更走 ECO/change request，评估成本/进度/风险。
-- **双源/备份**：关键 IP、封装、基板、测试产能要有备选。
-- **数据安全**：客户 IP 隔离、访问日志、NDA、离职管理。
-- **合同条款**：GDS/mask/IP/escrow/second source/respin cap 要提前谈。
-- **风险准备金**：mask respin、良率爬坡、库存、汇率。
-- **项目复盘**：每个闸门后复盘，记录决策和假设。
+- **Independent Review**: Architecture, tapeout, and qual must have reviewers from outside the project team.  
+- **Change Control**: Changes to specifications/RTL/GDS must go through ECO/change request, with evaluation of cost/schedule/risk.  
+- **Dual Source/Backup**: Critical IP, packaging, substrate, and test capacity must have alternatives.  
+- **Data Security**: Customer IP isolation, access logs, NDA, and employee departure management.  
+- **Contract Terms**: GDS/mask/IP/escrow/second source/respin cap must be discussed in advance.  
+- **Risk Reserve**: Mask respin, yield ramp-up, inventory, and exchange rate.  
+- **Project Retrospective**: Retrospective after each gate, documenting decisions and assumptions.
 
----
+## 10. Typical Scenarios
 
-## 10. 典型场景
+> The following is a "composite scenario" for illustrating mode selection and organizational division, not targeting any specific company.
 
-> 以下为“复合场景”，用于说明模式选择和组织分工，不针对任何特定公司。
+### 10.1 High Volume Consumer SoC
 
-### 10.1 大出货量消费 SoC
+**Background**: Millions of units shipped annually, cost-sensitive, with significant performance/power differentiation, and an existing complete chip team.
 
-**背景**：年出货数千万颗，成本敏感，性能/功耗差异化明显，已有完整芯片团队。
+**Choice**: COT.
 
-**选择**：COT。
+**Why**:
 
-**为什么**：
+- Fixed costs can be amortized over high volume.
+- Need to control PPA, cost, supply chain, and time-to-market.
+- Self-developed architecture/software ecosystem is the source of differentiation.
+- Relationship with Foundry's advanced process is a strategic asset.
 
-- 固定成本可被高销量摊薄。
-- 需要控制 PPA、成本、供应链和上市节奏。
-- 自研架构/软件生态是差异化来源。
-- 与 Foundry 的先进工艺关系是战略资产。
+**Organization**: Architecture, front-end, verification, back-end, DFT, Foundry engineering, packaging, testing, supply chain, and quality are all in place; some IPs are purchased externally, and some back-end/verification can be outsourced.
 
-**组织**：架构、前端、验证、后端、DFT、Foundry 工程、封装、测试、供应链、质量齐全；部分 IP 外购，部分后端/验证可外包。
+**Key Control Points**: Mask/respin budget, yield ramp-up, capacity lock-in, software readiness, cost-down roadmap.
 
-**关键控制点**：mask/respin 预算、良率爬坡、产能锁定、软件 ready、cost down 路线。
+### 10.2 AI Startup's First Chip
 
-### 10.2 AI 初创的首颗芯片
+**Background**: Small team, first chip using advanced node, tight timeline, software/architecture is the differentiation.
 
-**背景**：团队小，首颗芯片用先进节点，时间紧，软件/架构是差异化。
+**Choice**: COT + Design Services (or turnkey, depending on team and investor requirements).
 
-**选择**：COT + 设计服务（或 turnkey，取决于团队和投资人要求）。
+**Why**:
 
-**为什么**：
+- Retain control over architecture, software, and customer interface.
+- Leverage design services' back-end/DFT/packaging/fabrication capabilities.
+- Avoid building a full back-end/supply chain team from the start.
+- If the team is minimal and the timeline is extremely tight, turnkey is faster, but some control is surrendered.
 
-- 保留架构、软件、客户接口的控制权。
-- 借设计服务的后端/DFT/封测/量产能力。
-- 避免一开始就养完整后端/供应链团队。
-- 如果团队极简、时间极紧，turnkey 更快，但要让渡部分控制权。
+**Organization**: Architecture/front-end/software are self-built; back-end/DFT/verification/packaging/testing are outsourced; Foundry contract can be signed by the company itself or managed by the design service.
 
-**组织**：架构/前端/软件自建；后端/DFT/验证/封装/测试外包；Foundry 合同可由自己签，也可由设计服务代管。
+**Key Control Points**: IP selection, verification completeness, CoWoS/advanced packaging capacity, bring-up plan, respin funding.
 
-**关键控制点**：IP 选择、验证充分性、CoWoS/先进封装产能、bring-up 计划、respin 资金。
+### 10.3 Cloud Provider's Self-Developed Accelerator
 
-### 10.3 云厂商自研加速器
+**Background**: Large internal usage, software stack/system integration is core, and the chip is not sold externally.
 
-**背景**：自用规模大，软件栈/系统集成是核心，芯片不对外卖。
+**Choice**: COT/System Self-Development.
 
-**选择**：COT/系统自研。
+**Why**:
 
-**为什么**：
+- The chip is part of TCO and system differentiation.
+- Requires deep software-hardware synergy and workload customization.
+- Supply security/long-term roadmap is more important than short-term chip gross margin.
+- There is an internal system/software team that can take on full integration.
 
-- 芯片是 TCO 和系统差异化的一部分。
-- 需要深度软硬协同和 workload 定制。
-- 供应安全/长期路线比短期芯片毛利更重要。
-- 有内部系统/软件团队，能承担总集成。
+**Organization**: System architecture, chip architecture, software, compiler, etc., are self-built; back-end/DFT/packaging/some IPs can be outsourced; direct cooperation with Foundry/OSAT.
 
-**组织**：系统架构、芯片架构、软件、编译器等自建；后端/DFT/封测/部分 IP 可外包；Foundry/OSAT 直接合作。
+**Key Control Points**: System-level performance model, software ready, advanced packaging, long-term capacity, internal customer commitment.
 
-**关键控制点**：系统级性能模型、软件 ready、先进封装、长期产能、内部客户承诺。
+### 10.4 Industrial/Automotive Tier-1 Custom Chips
 
-### 10.4 工业/汽车 Tier-1 定制芯片
+**Background**: Low volume, high reliability, long lifecycle, typically without a complete chip design team, requiring AEC-Q100/PPAP.
 
-**背景**：低量、高可靠、长生命周期，通常没有完整芯片设计团队，需要 AEC-Q100/PPAP。
+**Choice**: ASIC turnkey.
 
-**选择**：ASIC turnkey。
+**Why**:
 
-**为什么**：
+- Building an in-house design/supply chain team is not cost-effective.
+- The supplier must take responsibility for design execution, packaging and test, qualification, and mass production.
+- The automotive/industrial quality system is complex, and ASIC companies have established processes.
+- The chip is not the core differentiator of the end brand; the system/software is.
 
-- 自建设计/供应链团队不经济。
-- 需要供应商承担设计执行、封测、qual、量产。
-- 汽车/工业质量体系复杂，ASIC 公司有现成流程。
-- 芯片不是终端品牌的核心差异，系统/软件才是。
+**Organization**: Customer product/system/quality team; ASIC company responsible for architecture, design, packaging and test, qualification, and PPAP.
 
-**组织**：客户产品/系统/质量团队；ASIC 公司负责架构、设计、封测、qual、PPAP。
+**Key Control Points**: Specifications, functional safety, quality agreement, long-term supply, second source, EOL/LTB.
 
-**关键控制点**：规格、功能安全、质量协议、长期供货、第二来源、EOL/LTB。
+### 10.5 Hybrid Model for Communication Equipment Vendors
 
-### 10.5 通信设备商的混合模式
+**Background**: Medium volume, high-speed SerDes/protocol differentiation, existing front-end team, lacking back-end/mass production capability.
 
-**背景**：中等量，高速 SerDes/协议差异化，已有前端团队，缺后端/量产能力。
+**Choice**: Hybrid (customer does architecture/front-end, partner does back-end/DFT/mass production, customer retains Foundry contract).
 
-**选择**：混合（客户做架构/前端，伙伴做后端/DFT/量产，客户保留 Foundry 合同）。
+**Why**:
 
-**为什么**：
+- Architecture/front-end is the differentiator and must be done in-house.
+- Back-end/DFT/packaging/test/mass production require scale and experience, outsourcing is more cost-effective.
+- The customer retains GDS and Foundry contract to avoid full lock-in.
+- The partner provides back-end/DFT/test/project management.
 
-- 架构/前端是差异化，必须自己做。
-- 后端/DFT/封测/量产需要规模和经验，外包更经济。
-- 客户保留 GDS 和 Foundry 合同，避免完全锁定。
-- 伙伴提供后端/DFT/测试/项目管理。
+**Organization**: Architecture/front-end/software in-house; back-end/DFT/packaging/test/mass production by design service; customer retains Foundry/OSAT contract and GDS ownership.
 
-**组织**：架构/前端/软件自建；后端/DFT/封装/测试/量产由设计服务承接；客户保留 Foundry/OSAT 合同和 GDS 所有权。
+**Key Control Points**: Contract boundaries, GDS ownership, tape-out responsibility, supplier coordination, progress interface.
 
-**关键控制点**：合同边界、GDS 归属、tapeout 责任、供应商协调、进度接口。
+### 10.6 Summary: Mode Selection is Not a Belief
 
-### 10.6 小结：模式选择不是信仰
+- There is no "best" mode, only the "most suitable" mode for the current product, team, volume, and risk.
+- The mode can change during the product lifecycle: use turnkey for the first chip to validate the market, then switch to COT for mass production; or start with COT + design service and gradually build in-house.
+- The key is to match **responsibility, control, risk, and cost**—not the label.
 
-- 没有“最好的模式”，只有“最适合当前产品、团队、产量、风险”的模式。
-- 模式可以随产品生命周期变化：首颗芯片用 turnkey 验证市场，量产转 COT；或先 COT + 设计服务，再逐步自建。
-- 关键是**责任、控制权、风险、成本**四件事匹配，而不是标签。
+## 11. Frontend and Backend EDA Full Flow: Task-Level Breakdown
 
----
-
-## 11. 前端与后端 EDA 全流程：任务级展开
-
-> 本章以数字 SoC 为主线，按“RTL 进、GDS 出”的顺序，把前端和后端拆成可执行的任务。模拟/混合信号、射频、电源芯片的定制流程在 11.6 单独说明。
+> This chapter focuses on digital SoC, following the order of "RTL in, GDS out" to break down the frontend and backend into executable tasks. The custom flow for analog/mixed-signal, RF, and power ICs is explained separately in 11.6.
 >
-> 不同公司对“前端/后端”的边界定义不同。本章采用常见分法：**前端 = RTL → 网表（含综合、DFT 准备、门级验证）；后端 = 网表 → GDS（含布局布线、签核、tapeout）**。
+> Different companies define the boundary between "frontend/backend" differently. This chapter adopts a common division: **frontend = RTL → netlist (including synthesis, DFT preparation, gate-level verification); backend = netlist → GDS (including placement and routing, signoff, tapeout)**.
 >
-> 工具名仅作类别示例，不构成推荐；实际以公司 license、Foundry 推荐 flow、工艺 deck 和工具版本为准。
+> Tool names are only used as category examples and do not constitute recommendations; actual implementation depends on company license, Foundry recommended flow, process deck, and tool version.
 >
-> 本章讲“任务本身”，不区分 COT/ASIC。两种模式下 EDA 任务相同，区别是“谁执行、谁签核、谁承担风险”（见第 4 章）。
+> This chapter discusses "tasks themselves" without distinguishing between COT/ASIC. The EDA tasks are the same in both modes, with the difference being "who executes, who signs off, and who bears the risk" (see Chapter 4).
 
-### 11.1 流程总览
+### 11.1 Overview of the Flow
 
-#### 11.1.1 从 RTL 到 GDS 的六段手递手
+#### 11.1.1 Six Hand-Off Stages from RTL to GDS
 
-前端和后端不是两个部门，而是两段责任：**前端把“意图”变成“可综合、可验证、可测试、低功耗意图清晰的网表”；后端把“网表”变成“可制造、可签核的 GDS”。** EDA 工具贯穿两段，但工具不能替代判断；每一段都有明确的输入、输出和签核标准。
+Frontend and backend are not two departments, but two responsibilities: **the frontend transforms "intent" into a "synthesizable, verifiable, testable, and low-power-intent-clear netlist"; the backend transforms "netlist" into a "manufacturable and signoff-ready GDS."** EDA tools span both stages, but tools cannot replace judgment; each stage has clear inputs, outputs, and signoff criteria.
 
 ```mermaid
 flowchart LR
-  A["Spec / 架构"] --> B["RTL 设计 / 集成"]
-  B --> C["Lint / CDC / UPF 检查"]
-  C --> D["功能验证 / 形式化 / Emulation"]
-  D --> E["逻辑综合"]
-  E --> F["DFT 插入 / ATPG"]
+  A["Spec / Architecture"] --> B["RTL Design / Integration"]
+  B --> C["Lint / CDC / UPF Check"]
+  C --> D["Functional Verification / Formal / Emulation"]
+  D --> E["Logic Synthesis"]
+  E --> F["DFT Insertion / ATPG"]
   F --> G["Floorplan / Power Plan"]
   G --> H["Placement / CTS / Routing"]
   H --> I["Extraction / STA / IR / EM / SI"]
   I --> J["DRC / LVS / DFM / Fill"]
   J --> K["GDSII / OASIS / Tapeout"]
-  K --> L["封装 / 制造 / 测试"]
+  K --> L["Packaging / Manufacturing / Test"]
 ```
 
-六个手递手可以概括为：
+The six hand-offs can be summarized as:
 
-1. **架构 → RTL**：把 spec、IP、时钟/复位、电源意图、DFT/验证计划交给设计团队。
-2. **RTL → 综合**：RTL freeze，lint/CDC/UPF/DFT 规则干净，SDC 初版可用。
-3. **综合 → 后端**：网表、SDC、UPF、scan DEF、QoR 报告齐全，LEC 通过。
-4. **后端 → 签核**：GDS、SPEF、网表、SDC、UPF 一致，DRC/LVS 初版干净。
-5. **签核 → Tapeout**：所有 signoff corner 干净，waiver 受控，tapeout 数据齐全。
-6. **Tapeout → 封装/测试**：bump map、package spec、test program、ATE 数据交接。
+1. **Architecture → RTL**: Pass the spec, IP, clock/reset, power intent, DFT/validation plan to the design team.  
+2. **RTL → Synthesis**: RTL freeze, lint/CDC/UPF/DFT rules clean, initial SDC available.  
+3. **Synthesis → Backend**: Netlist, SDC, UPF, scan DEF, QoR report complete, LEC passed.  
+4. **Backend → Signoff**: GDS, SPEF, netlist, SDC, UPF consistent, initial DRC/LVS clean.  
+5. **Signoff → Tapeout**: All signoff corners clean, waivers under control, tapeout data complete.  
+6. **Tapeout → Packaging/Test**: Bump map, package spec, test program, ATE data handover.  
 
-#### 11.1.2 六个关键交接点
+#### 11.1.2 Six Key Handoff Points
 
-| 交接点 | 交出方 | 接收方 | 必须交付的数据 | 验收标准 |
+| Handover Point | Delivering Team | Receiving Team | Required Deliverables | Acceptance Criteria |
 |---|---|---|---|---|
-| 架构 → RTL | 架构/系统团队 | 前端/验证/DFT | spec、IP 清单、SDC/UPF 初稿、DFT/验证计划 | 架构评审通过，需求可追溯 |
-| RTL → 综合 | 前端 | 综合/DFT | RTL、SDC、UPF、libs、floorplan | lint/CDC/UPF 干净，RTL freeze |
-| 综合 → 后端 | 综合/DFT | 后端 | 网表、SDC、UPF、scan DEF、QoR 报告 | timing/area/power 达标，LEC 通过 |
-| 后端 → 签核 | 后端 | STA/PV/PI | GDS、SPEF、网表、SDC、UPF | DRC/LVS 初版干净，时序可分析 |
-| 签核 → Tapeout | 签核团队 | Foundry/Mask shop | final GDS、layer map、job deck、签核报告 | 所有 signoff 干净，waiver 批准 |
-| Tapeout → 封装/测试 | Foundry/OSAT | 封装/测试团队 | bump map、package spec、test program | 封装/组装评审通过 |
+| Architecture → RTL | Architecture/System Team | Frontend/Verification/DFT | spec, IP list, SDC/UPF draft, DFT/verification plan | Architecture review passed, requirements traceable |
+| RTL → Synthesis | Frontend | Synthesis/DFT | RTL, SDC, UPF, libs, floorplan | lint/CDC/UPF clean, RTL freeze |
+| Synthesis → Backend | Synthesis/DFT | Backend | Netlist, SDC, UPF, scan DEF, QoR report | Timing/area/power met, LEC passed |
+| Backend → Signoff | Backend | STA/PV/PI | GDS, SPEF, netlist, SDC, UPF | DRC/LVS initial clean, timing analyzable |
+| Signoff → Tapeout | Signoff Team | Foundry/Mask Shop | Final GDS, layer map, job deck, signoff report | All signoff clean, waiver approved |
+| Tapeout → Packaging/Test | Foundry/OSAT | Packaging/Test Team | Bump map, package spec, test program | Packaging/assembly review passed |
 
-> 交接点最容易出问题的地方不是“数据没给”，而是“版本不一致”：RTL 改了但 SDC 没改、网表更新了但 UPF 还是旧的、GDS 和网表不是同一版。**每个交接点都要有版本号、checksum、owner 和签收记录。**
+> The most common issue at handover points is not "data not provided," but "version inconsistency": RTL changed but SDC not updated, netlist updated but UPF still old, GDS and netlist not the same version. **Each handover point must have version number, checksum, owner, and sign-off record.**
 
-#### 11.1.3 关键数据格式
+#### 11.1.3 Key Data Formats
 
-| 数据 | 格式 | 用途 | 主要阶段 |
+| Data | Format | Purpose | Main Stages |
 |---|---|---|---|
-| RTL | Verilog/SystemVerilog/VHDL | 设计描述 | 前端 |
-| 时序约束 | SDC | 时钟、IO、例外、case analysis | 前端/后端 |
-| 低功耗意图 | UPF/CPF | power domain、isolation、retention | 前端/后端 |
-| 时序/功耗库 | Liberty `.lib`/`.db` | 综合、STA、功耗分析 | 前端/后端 |
-| 物理抽象 | LEF | 单元/macro 的物理信息 | 后端 |
-| 布局数据 | DEF | floorplan/placement/routing | 后端 |
-| 门级网表 | Verilog | 综合/后端/形式等价 | 前端/后端 |
-| 寄生参数 | SPEF/DSPF | 时序/功耗/SI 分析 | 后端 |
-| 时序标注 | SDF | 门级仿真 | 后端 |
-| 版图 | GDSII/OASIS | tapeout | 后端 |
-| 电路网表 | CDL | LVS | 后端 |
-| 测试向量 | STIL/WGL | ATE 测试 | DFT/测试 |
-| 翻转率 | SAIF/VCD | 功耗/IR/EM 分析 | 前端/后端 |
-| 封装数据 | bump map/package DEF/CSV | 封装/基板/组装 | 后端/封装 |
+| RTL | Verilog/SystemVerilog/VHDL | Design Description | Frontend |
+| Timing Constraints | SDC | Clock, IO, Exceptions, Case Analysis | Frontend/Backend |
+| Low Power Intent | UPF/CPF | Power Domain, Isolation, Retention | Frontend/Backend |
+| Timing/Power Library | Liberty `.lib`/`.db` | Synthesis, STA, Power Analysis | Frontend/Backend |
+| Physical Abstraction | LEF | Physical Information of Cells/Macros | Backend |
+| Layout Data | DEF | Floorplan/Placement/Routing | Backend |
+| Gate-Level Netlist | Verilog | Synthesis/Backend/Formal Equivalence | Frontend/Backend |
+| Parasitic Parameters | SPEF/DSPF | Timing/Power/SI Analysis | Backend |
+| Timing Annotation | SDF | Gate-Level Simulation | Backend |
+| Layout | GDSII/OASIS | Tapeout | Backend |
+| Circuit Netlist | CDL | LVS | Backend |
+| Test Vectors | STIL/WGL | ATE Testing | DFT/Testing |
+| Flip Rate | SAIF/VCD | Power/IR/EM Analysis | Frontend/Backend |
+| Packaging Data | Bump Map/Package DEF/CSV | Packaging/Substrate/Assembly | Backend/Packaging |
 
-### 11.2 前端设计：从 RTL 到网表
+### 11.2 Frontend Design: From RTL to Netlist
 
-#### 11.2.1 前端的目标与边界
+#### 11.2.1 Objectives and Boundaries of Frontend Design
 
-前端的目标不是“把 RTL 写完”，而是交付一个**可综合、可验证、可测试、低功耗意图清晰、时序/面积/功耗有数**的设计基线。前端的结束点通常是：
+The objective of frontend design is not "to finish writing RTL", but to deliver a **synthesizable, verifiable, testable, clear low-power intent, and with known timing/area/power** design baseline. The endpoint of frontend design is typically:
 
-- RTL freeze（功能/接口/寄存器/时钟/复位冻结）。
-- lint/CDC/RDC/UPF/DFT 规则检查干净，或有批准的 waiver。
-- 功能验证覆盖率达到目标，无高风险未关闭 bug。
-- 综合网表 QoR 达标，LEC 通过。
-- DFT 插入/ATPG 准备就绪，scan DEF 可交给后端。
-- 前端签核包（RTL、SDC、UPF、网表、报告、waiver）完整。
+- RTL freeze (functionality/interface/register/clock/reset freeze).
+- lint/CDC/RDC/UPF/DFT rule checks clean, or with approved waivers.
+- Functional verification coverage meets target, no high-risk open bugs.
+- Synthesized netlist QoR meets target, LEC passed.
+- DFT insertion/ATPG ready, scan DEF ready to hand over to backend.
+- Front-end signoff package (RTL, SDC, UPF, netlist, reports, waivers) complete.
 
-#### 11.2.2 前端任务表
+#### 11.2.2 Front-end Task List
 
-> 下表中的 F/B 编号可直接用作项目 WBS 的任务编号；每个任务都应有 owner、输入、输出、完成标准和签收记录。
+> The F/B numbers in the table below can be directly used as task numbers for the project WBS; each task should have an owner, inputs, outputs, completion criteria, and sign-off record.
 
-| ID | 任务组 | 任务 | 关键动作 / 完成标准 | 主要输出 | 主责 |
+| ID | Task Group | Task | Key Actions / Completion Criteria | Main Output | Primary Owner |
 |---|---|---|---|---|---|
-| F01 | 输入 | 设计输入与交接 | 确认 spec/架构/IP/时钟复位/电源/DFT/封装；架构评审通过 | spec、IP 清单、SDC/UPF 初稿、DFT/验证计划 | 架构/PM |
-| F02 | 输入 | RTL 环境 | 目录、编码规范、版本库、编译脚本、lint 规则；可复现 | RTL repo、flow 脚本 | 前端/CAD |
-| F03 | 输入 | SDC 初版 | clock/generated clock、IO timing、exceptions、case analysis | SDC | 前端/STA |
-| F04 | 输入 | UPF 初版 | power domains、isolation、level shifter、retention、always-on | UPF | 低功耗/架构 |
-| F05 | 输入 | DFT/验证计划 | scan/compression/MBIST/boundary scan、coverage target、test time | DFT plan、verification plan | DFT/DV |
-| F06 | RTL | 模块 RTL | 功能、接口、FSM、datapath、memory；可综合 | RTL modules | 设计 |
-| F07 | RTL | SoC 集成 | clock/reset、interconnect、memory map、peripherals、boot | top RTL | SoC 集成 |
-| F08 | RTL | IP 集成 | adapters、register map、DFT/UPF hooks、timing models | integrated RTL | IP/SoC |
-| F09 | RTL | 低功耗 RTL | clock gating、power gating、isolation、retention、level shift | RTL/UPF | 设计/低功耗 |
-| F10 | RTL | RTL 评审/基线 | code review、coding style、synthesizability、reset/clock | RTL baseline | 前端负责人 |
-| F11 | 静态检查 | Lint | syntax、width、case、FSM、latch、comb loop、synthesizability | lint report | 前端/CAD |
-| F12 | 静态检查 | CDC/RDC | synchronizers、async FIFO、handshake、reset sequencing | CDC report | 前端/CDC |
-| F13 | 静态检查 | DFT rule check | scan-ready、clock/reset control、test points、contention | DFT report | DFT |
-| F14 | 静态检查 | UPF lint | isolation/level shifter/retention/power switch | UPF report | 低功耗 |
-| F15 | 静态检查 | 修复/waiver | fix or waive with owner/rationale | waiver list | 前端/架构 |
-| F16 | 验证 | UVM 环境 | agents、scoreboard、reference model、VIP、coverage | TB | DV |
-| F17 | 验证 | 仿真/回归 | directed/random、boot、performance、power | regression report | DV |
-| F18 | 验证 | 形式化/断言 | properties、invariants、equivalence | formal report | DV/formal |
-| F19 | 验证 | 覆盖率 | functional/code/assertion/FSM | coverage report | DV |
-| F20 | 验证 | Emulation/FPGA | software bring-up、performance、long tests | emulation report | DV/软件 |
-| F21 | 低功耗 | 低功耗仿真 | power-aware simulation、isolation/retention | low-power sim report | DV/低功耗 |
-| F22 | 低功耗 | 功耗估算 | vector-based/vectorless、early power | power report | 低功耗/架构 |
-| F23 | 综合 | 综合环境 | libs、LEF、tech、RC、SDC、UPF；可复现 | synthesis script | 综合/CAD |
-| F24 | 综合 | 约束/编译 | read/elaborate/link/uniquify、compile、optimize | netlist、reports | 综合 |
-| F25 | 综合/DFT | DFT 插入 | scan/compression/MBIST/boundary scan | DFT netlist、scan DEF | DFT |
-| F26 | 综合 | 网表 QoR | timing/area/power/DRV/fanout | QoR report | 综合/STA |
-| F27 | 综合 | LEC | RTL vs netlist | LEC report | 综合/formal |
-| F28 | DFT | ATPG | stuck-at/transition/path delay/bridging | patterns | DFT |
-| F29 | 门级 | GLS | zero/unit/SDF、scan、UPF | GLS report | DV |
-| F30 | 签核 | 前端签核 | checklist、RTL freeze、handoff | signoff package | 前端负责人 |
+| F01 | Input | Design Input and Handoff | Confirm spec/architecture/IP/clock/reset/power/DFT/packaging; architecture review passed | spec, IP list, SDC/UPF draft, DFT/verification plan | Architecture/PM |
+| F02 | Input | RTL Environment | Directory, coding standards, version control, compilation scripts, lint rules; reproducible | RTL repo, flow scripts | Frontend/CAD |
+| F03 | Input | SDC Draft | Clock/generated clock, IO timing, exceptions, case analysis | SDC | Frontend/STA |
+| F04 | Input | UPF Draft | Power domains, isolation, level shifter, retention, always-on | UPF | Low Power/Architecture |
+| F05 | Input | DFT/Verification Plan | Scan/compression/MBIST/boundary scan, coverage target, test time | DFT plan, verification plan | DFT/DV |
+| F06 | RTL | Module RTL | Functionality, interface, FSM, datapath, memory; synthesizable | RTL modules | Design |
+| F07 | RTL | SoC Integration | Clock/reset, interconnect, memory map, peripherals, boot | Top RTL | SoC Integration |
+| F08 | RTL | IP Integration | Adapters, register map, DFT/UPF hooks, timing models | Integrated RTL | IP/SoC |
+| F09 | RTL | Low Power RTL | Clock gating, power gating, isolation, retention, level shift | RTL/UPF | Design/Low Power |
+| F10 | RTL | RTL Review/Baseline | Code review, coding style, synthesizability, reset/clock | RTL baseline | Frontend Lead |
+| F11 | Static Check | Lint | Syntax, width, case, FSM, latch, comb loop, synthesizability | Lint report | Frontend/CAD |
+| F12 | Static Check | CDC/RDC | Synchronizers, async FIFO, handshake, reset sequencing | CDC report | Frontend/CDC |
+| F13 | Static Check | DFT Rule Check | Scan-ready, clock/reset control, test points, contention | DFT report | DFT |
+| F14 | Static Check | UPF Lint | Isolation/level shifter/retention/power switch | UPF report | Low Power |
+| F15 | Static Check | Fix/Waiver | Fix or waive with owner/rationale | Waiver list | Frontend/Architecture |
+| F16 | Verification | UVM Environment | Agents, scoreboard, reference model, VIP, coverage | TB | DV |
+| F17 | Verification | Simulation/Regression | Directed/random, boot, performance, power | Regression report | DV |
+| F18 | Verification | Formal/Assertion | Properties, invariants, equivalence | Formal report | DV/Formal |
+| F19 | Verification | Coverage | Functional/code/assertion/FSM | Coverage report | DV |
+| F20 | Verification | Emulation/FPGA | Software bring-up, performance, long tests | Emulation report | DV/Software |
+| F21 | Low Power | Low Power Simulation | Power-aware simulation, isolation/retention | Low-power sim report | DV/Low Power |
+| F22 | Low Power | Power Estimation | Vector-based/vectorless, early power | Power report | Low Power/Architecture |
+| F23 | Synthesis | Synthesis Environment | Libraries, LEF, tech, RC, SDC, UPF; reproducible | Synthesis script | Synthesis/CAD |
+| F24 | Synthesis | Constraint/Compilation | Read/elaborate/link/uniquify, compile, optimize | Netlist, reports | Synthesis |
+| F25 | Synthesis/DFT | DFT Insertion | Scan/compression/MBIST/boundary scan | DFT netlist, scan DEF | DFT |
+| F26 | Synthesis | Netlist QoR | Timing/area/power/DRV/fanout | QoR report | Synthesis/STA |
+| F27 | Synthesis | LEC | RTL vs netlist | LEC report | Synthesis/Formal |
+| F28 | DFT | ATPG | Stuck-at/transition/path delay/bridging | Patterns | DFT |
+| F29 | Gate Level | GLS | Zero/unit/SDF, scan, UPF | GLS report | DV |
+| F30 | Signoff | Frontend Signoff | Checklist, RTL freeze, handoff | Signoff package | Frontend Lead |
 
-#### 11.2.3 前端关键检查点
+#### 11.2.3 Front-end checkpoints
 
-- **Lint/CDC/RDC**：0 critical，waiver 必须有 owner、理由、影响分析和关闭计划。
-- **UPF**：isolation/level shifter/retention/power switch 无遗漏；UPF 与 RTL 一致。
-- **验证**：功能覆盖率、代码覆盖率、断言覆盖率达到目标；无 high-severity 未关闭 bug。
-- **综合**：WNS/TNS、面积、功耗、DRV、fanout 达标；LEC 0 mismatch。
-- **DFT**：scan/MBIST/boundary scan 可用；ATPG 覆盖率、pattern 数、test time、test power 达标。
-- **交接**：RTL/SDC/UPF/网表/scan DEF 版本一致，tag 可追溯。
+- **Lint/CDC/RDC**: Zero critical findings. Every waiver needs an owner, rationale, impact analysis, and closure plan.
+- **UPF**: All isolation cells, level shifters, retention elements, and power switches are accounted for. The UPF matches the RTL.
+- **Verification**: Functional, code, and assertion coverage meet targets. All high-severity bugs are closed.
+- **Synthesis**: WNS, TNS, area, power, design-rule violations, and fanout meet targets. LEC reports zero mismatches.
+- **DFT**: Scan, MBIST, and boundary scan work. ATPG coverage, pattern count, test time, and test power meet targets.
+- **Handoff**: The RTL, SDC, UPF, netlist, and scan DEF versions match and their tags are traceable.
 
-### 11.3 后端设计：从网表到 GDS
+### 11.3 Backend Design: From Netlist to GDS
 
-#### 11.3.1 后端的目标与边界
+#### 11.3.1 Backend Goals and Boundaries
 
-后端的目标不是“布线跑通”，而是交付一个**满足 timing/power/area/DFM/可靠性要求、通过所有物理验证、可交给 Foundry 制造**的 GDS。后端的结束点通常是：
+The goal of backend is not "routing through", but to deliver a **GDS that meets timing/power/area/DFM/reliability requirements, passes all physical verification, and is ready for Foundry manufacturing**. The end point of backend is usually:
 
-- 所有 signoff corner 的 STA 干净（setup/hold/recovery/removal/min pulse 等）。
-- IR/EM/SI 在限制内，电源网格可靠。
-- DRC/LVS/ANT/ERC/DFM 干净，waiver 受控。
-- Metal/poly/OD fill、seal ring、scribe line、PCM、bump/RDL 完成。
-- GDSII/OASIS、layer map、job deck、签核报告齐全。
-- Foundry tapeout review 通过，mask 下单。
+- All signoff corner STA is clean (setup/hold/recovery/removal/min pulse, etc.).
+- IR/EM/SI within limits, power grid reliable.
+- DRC/LVS/ANT/ERC/DFM clean, waivers under control.
+- Metal/poly/OD fill, seal ring, scribe line, PCM, bump/RDL completed.
+- GDSII/OASIS, layer map, job deck, signoff report complete.
+- Foundry tapeout review passed, mask ordered.
 
-#### 11.3.2 后端任务表
+#### 11.3.2 Backend Task List
 
-| ID | 任务组 | 任务 | 关键动作 / 完成标准 | 主要输出 | 主责 |
+| ID | Task Group | Task | Key Actions / Completion Criteria | Main Output | Primary Owner |
 |---|---|---|---|---|---|
-| B01 | 数据准备 | 环境/数据 | LEF/lib/tech/RC/UPF/SDC/DEF；版本一致 | P&R workspace | CAD/PD |
-| B02 | 数据准备 | 网表读入 | netlist、constraints、UPF、library；无 missing/unmapped | imported design | PD |
-| B03 | Floorplan | 尺寸/利用率 | die/core size、aspect ratio、IO、macro、channel、halo、blockage | DEF | PD |
-| B04 | Floorplan | Macro/IO 放置 | macro placement、pin assignment、feedthrough、channel | floorplan | PD |
-| B05 | Power | Power plan | rings、stripes、rails、via、power switch | power grid | PD/PI |
-| B06 | Placement | 全局/详细放置 | global、detailed、legalization；congestion/timing | placed DEF | PD |
-| B07 | Placement | 优化 | timing/area/power、useful skew、buffer | optimized DEF | PD/STA |
-| B08 | CTS | 时钟树 | skew、latency、insertion delay、clock gating | CTS DEF | PD/STA |
-| B09 | CTS | Post-CTS 优化 | setup/hold、DRC、power | optimized DEF | PD/STA |
-| B10 | Routing | 全局/详细布线 | global、track、detailed、via；DRC/congestion | routed DEF | PD |
-| B11 | Routing | Post-route 优化 | timing、SI、power、DRC | routed DEF | PD/STA |
-| B12 | 提取 | RC extraction | RC、SPEF、corners | SPEF | PD/STA |
-| B13 | STA | 多模式多 corner | MCMM、setup/hold、recovery/removal、min pulse、clock gating | STA report | STA |
-| B14 | 电源完整性 | IR/EM | static/dynamic IR、vectorless/vector-based、EM、self-heat | IR/EM report | PI |
-| B15 | 信号完整性 | SI | crosstalk、noise、glitch、delay | SI report | SI/STA |
+| B01 | Data Preparation | Environment/Data | LEF/lib/tech/RC/UPF/SDC/DEF; version consistency | P&R workspace | CAD/PD |
+| B02 | Data Preparation | Netlist Import | netlist, constraints, UPF, library; no missing/unmapped | imported design | PD |
+| B03 | Floorplan | Size/Utilization | die/core size, aspect ratio, IO, macro, channel, halo, blockage | DEF | PD |
+| B04 | Floorplan | Macro/IO Placement | macro placement, pin assignment, feedthrough, channel | floorplan | PD |
+| B05 | Power | Power Plan | rings, stripes, rails, via, power switch | power grid | PD/PI |
+| B06 | Placement | Global/Detailed Placement | global, detailed, legalization; congestion/timing | placed DEF | PD |
+| B07 | Placement | Optimization | timing/area/power, useful skew, buffer | optimized DEF | PD/STA |
+| B08 | CTS | Clock Tree | skew, latency, insertion delay, clock gating | CTS DEF | PD/STA |
+| B09 | CTS | Post-CTS Optimization | setup/hold, DRC, power | optimized DEF | PD/STA |
+| B10 | Routing | Global/Detailed Routing | global, track, detailed, via; DRC/congestion | routed DEF | PD |
+| B11 | Routing | Post-Route Optimization | timing, SI, power, DRC | routed DEF | PD/STA |
+| B12 | Extraction | RC Extraction | RC, SPEF, corners | SPEF | PD/STA |
+| B13 | STA | Multi-mode Multi-corner | MCMM, setup/hold, recovery/removal, min pulse, clock gating | STA report | STA |
+| B14 | Power Integrity | IR/EM | static/dynamic IR, vectorless/vector-based, EM, self-heat | IR/EM report | PI |
+| B15 | Signal Integrity | SI | crosstalk, noise, glitch, delay | SI report | SI/STA |
 | B16 | PV | DRC | run/debug/fix/waiver | DRC report | PV |
 | B17 | PV | LVS | netlist vs layout | LVS report | PV |
-| B18 | PV | ANT/ERC | antenna、ERC、ESD | reports | PV |
-| B19 | DFM | DFM | density、CMP、litho、via | DFM report | PV/DFM |
-| B20 | Fill | Metal/poly/OD fill | density target | filled GDS | PD/PV |
-| B21 | Finishing | Chip finishing | seal ring、scribe、PCM、alignment、chip ID、pad、bump、RDL | final GDS | PD/Foundry |
-| B22 | 低功耗签核 | UPF 一致性 | isolation/level shifter/retention/power switch 与网表/版图一致 | UPF signoff report | 低功耗/PV |
-| B23 | 签核 | Final STA/PV | final netlist/GDS consistency、all corners | signoff reports | STA/PV |
-| B24 | Tapeout | GDS/数据 | GDSII/OASIS、layer map、job deck；MRC/OPC 通常由 Foundry/Mask shop 完成 | tapeout package | PD/Foundry |
-| B25 | 封装 | Package handoff | bump map、substrate、SI/PI、thermal | package data | Package/Thermal |
+| B18 | PV | ANT/ERC | antenna, ERC, ESD | reports | PV |
+| B19 | DFM | DFM | density, CMP, litho, via | DFM report | PV/DFM |
+| B20 | Fill | Metal/poly/OD Fill | density target | filled GDS | PD/PV |
+| B21 | Finishing | Chip Finishing | seal ring, scribe, PCM, alignment, chip ID, pad, bump, RDL | final GDS | PD/Foundry |
+| B22 | Low Power Signoff | UPF Consistency | isolation/level shifter/retention/power switch consistent with netlist/layout | UPF signoff report | Low Power/PV |
+| B23 | Signoff | Final STA/PV | final netlist/GDS consistency, all corners | signoff reports | STA/PV |
+| B24 | Tapeout | GDS/Data | GDSII/OASIS, layer map, job deck; MRC/OPC usually done by Foundry/Mask shop | tapeout package | PD/Foundry |
+| B25 | Packaging | Package Handoff | bump map, substrate, SI/PI, thermal | package data | Package/Thermal |
 
-#### 11.3.3 后端关键检查点
+#### 11.3.3 Backend Key Checkpoints
 
-- **Floorplan**：利用率、macro halo、channel、pin density、power grid 预留是否合理。
-- **Placement**：congestion、cell density、timing、power；不要把所有问题留给 routing。
-- **CTS**：skew、latency、insertion delay、clock power；useful skew 要有约束和验证。
-- **Routing**：DRC、timing、SI、antenna；不要用“最后再修”的心态。
-- **STA**：corner/mode 完整，例外约束合理，OCV/AOCV/POCV、CRPR 设置正确。
-- **PV**：DRC/LVS/ANT/ERC/DFM 全部干净；waiver 必须可追溯。
-- **Fill/Finishing**：density、seal ring、scribe、PCM、bump/RDL 符合 Foundry 规则。
-- **Tapeout**：layer map、job deck、GDS 版本、checksum 一致；MRC/OPC 的责任方明确。
-- **低功耗**：UPF 与网表/版图一致，isolation/retention/power switch 检查通过。
+- **Floorplan**: Utilization, macro halo, channel, pin density, and power grid reservation are reasonable.
+- **Placement**: Congestion, cell density, timing, power; do not leave all issues to routing.
+- **CTS**: Skew, latency, insertion delay, clock power; useful skew must have constraints and verification.
+- **Routing**: DRC, timing, SI, antenna; do not adopt a "fix it at the last minute" mindset.
+- **STA**: Corner/mode completeness, exception constraints are reasonable, OCV/AOCV/POCV, CRPR settings are correct.
+- **PV**: DRC/LVS/ANT/ERC/DFM are all clean; waivers must be traceable.
+- **Fill/Finishing**: Density, seal ring, scribe, PCM, bump/RDL comply with Foundry rules.
+- **Tapeout**: Layer map, job deck, GDS version, checksum are consistent; responsibility for MRC/OPC is clear.
+- **Low Power**: UPF is consistent with netlist/layout, isolation/retention/power switch checks are passed.
 
-### 11.4 跨阶段流程：DFT、低功耗、时序收敛、ECO
+### 11.4 Cross-Stage Flow: DFT, Low Power, Timing Convergence, ECO
 
-#### 11.4.1 DFT 流程
+#### 11.4.1 DFT Flow
 
-DFT 不是“后端附加题”，而是从架构阶段就要介入的流程：
+DFT is not an "afterthought" in the backend, but a process that should be involved from the architecture stage:
 
-1. **DFT 架构**：scan、compression、MBIST、LBIST、boundary scan、test points、analog test、chiplet test。
-2. **DFT 规则**：scan-ready、clock/reset 可控、无 contention、无 combo loop、test mode 可进入。
-3. **DFT 插入**：scan stitching、compression、MBIST、boundary scan；生成 DFT netlist/scan DEF。
-4. **ATPG**：stuck-at、transition、path delay、bridging；覆盖率、pattern 数、test time、test power。
-5. **GLS**：带 SDF/scan/UPF 的门级仿真；检查 X、时序、scan shift/capture。
-6. **ATE 交接**：STIL/WGL、test protocol、probe card/load board、test program。
+1. **DFT Architecture**: scan, compression, MBIST, LBIST, boundary scan, test points, analog test, chiplet test.  
+2. **DFT Rules**: scan-ready, clock/reset controllable, no contention, no combo loop, test mode accessible.  
+3. **DFT Insertion**: scan stitching, compression, MBIST, boundary scan; generate DFT netlist/scan DEF.  
+4. **ATPG**: stuck-at, transition, path delay, bridging; coverage, pattern count, test time, test power.  
+5. **GLS**: gate-level simulation with SDF/scan/UPF; check X, timing, scan shift/capture.  
+6. **ATE Handover**: STIL/WGL, test protocol, probe card/load board, test program.  
 
-> DFT 的常见坑：覆盖率达标但 test time 太长、scan shift 功耗过高导致 IR drop、test mode 下时钟/复位不可控、MBIST 与 scan 冲突、ATE 格式不兼容。
+> Common pitfalls in DFT: coverage meets target but test time is too long, scan shift power consumption is too high leading to IR drop, clock/reset not controllable in test mode, MBIST conflicts with scan, ATE format incompatibility.  
 
-#### 11.4.2 低功耗流程
+#### 11.4.2 Low Power Flow  
 
-低功耗是跨前后端的“意图 + 实现 + 验证”闭环：
+Low power is a closed-loop of "intent + implementation + verification" across front-end and back-end:
 
-1. **架构**：power domain、DVFS、always-on、power gating、retention 策略。
-2. **RTL/UPF**：isolation、level shifter、retention register、power switch；UPF 与 RTL 同步。
-3. **静态检查**：UPF lint、isolation/level shifter 完整性、power switch 控制。
-4. **仿真**：power-aware simulation，验证 isolation/retention/power-up/down 序列。
-5. **实现**：综合/P&R 识别 power domain，插入 isolation/level shifter/retention，检查 UPF 一致性。
-6. **签核**：UPF 静态/动态检查、IR/EM、功耗、热。
+1. **Architecture**: power domain, DVFS, always-on, power gating, retention strategy.  
+2. **RTL/UPF**: isolation, level shifter, retention register, power switch; UPF is synchronized with RTL.  
+3. **Static Check**: UPF lint, isolation/level shifter integrity, power switch control.  
+4. **Simulation**: power-aware simulation, verifying isolation/retention/power-up/down sequences.  
+5. **Implementation**: synthesis/P&R identifies power domain, inserts isolation/level shifter/retention, checks UPF consistency.  
+6. **Signoff**: UPF static/dynamic check, IR/EM, power consumption, thermal.  
 
-> 低功耗的常见坑：UPF 与 RTL 不同步、isolation 漏插、retention 保存/恢复序列错误、power switch 浪涌、DVFS 切换时序。
+> Common pitfalls in low power: UPF not synchronized with RTL, isolation not properly inserted, retention save/recover sequence error, power switch surge, DVFS switching timing.  
 
-#### 11.4.3 时序收敛流程
+#### 11.4.3 Timing Convergence Flow  
 
-时序收敛是后端的主循环：
+Timing convergence is the main loop of backend design:  
 
-1. **约束**：clock、generated clock、IO、exceptions、case analysis、MCMM。
-2. **分析**：setup/hold、recovery/removal、min pulse、clock gating、SI。
-3. **优化**：buffer、gate sizing、useful skew、VT swap、layer assignment、placement/routing 调整。
-4. **ECO**：post-route ECO、metal-only ECO、spare cell、FIB。
-5. **签核**：所有 corner 干净，WNS/TNS/WHS/THS 达标，waiver 受控。
+1. **Constraints**: clock, generated clock, IO, exceptions, case analysis, MCMM.  
+2. **Analysis**: setup/hold, recovery/removal, min pulse, clock gating, SI.  
+3. **Optimization**: buffer, gate sizing, useful skew, VT swap, layer assignment, placement/routing adjustment.  
+4. **ECO**: post-route ECO, metal-only ECO, spare cell, FIB.  
+5. **Signoff**: all corners clean, WNS/TNS/WHS/THS meet requirements, waiver is under control.
 
-> 时序收敛的常见坑：约束不完整、false path/multicycle 滥用、OCV/CRPR 设置错误、CTS 后没有重新优化、SI 没反标、ECO 后没有重跑 PV。
+> Common pitfalls in timing convergence: incomplete constraints, misuse of false path/multicycle, incorrect OCV/CRPR settings, no re-optimization after CTS, SI not back-annotated, and no rerun of PV after ECO.
 
-#### 11.4.4 ECO 流程
+#### 11.4.4 ECO Process
 
-ECO（Engineering Change Order）是芯片设计中不可避免的“变更控制”：
+ECO (Engineering Change Order) is an inevitable "change control" in chip design:
 
-| ECO 类型 | 触发 | 实现方式 | 验证 |
+| ECO Type | Trigger | Implementation | Verification |
 |---|---|---|---|
-| Functional ECO | 功能 bug、规格变更 | RTL 修改、网表修改、spare cell | LEC、仿真、STA |
-| Timing ECO | 时序不收敛 | gate sizing、buffer、useful skew、VT swap | STA、SI、PV |
-| Metal-only ECO | 只剩金属层可改 | spare cell、metal layer 修改 | LEC、STA、PV |
-| Post-silicon ECO | 硅后 bug | software workaround、FIB、metal respin | 硅后验证、可靠性 |
+| Functional ECO | Functional bug, specification change | RTL modification, netlist modification, spare cell | LEC, simulation, STA |
+| Timing ECO | Timing not converged | gate sizing, buffer, useful skew, VT swap | STA, SI, PV |
+| Metal-only ECO | Only metal layer can be modified | spare cell, metal layer modification | LEC, STA, PV |
+| Post-silicon ECO | Bug after silicon | software workaround, FIB, metal respin | post-silicon verification, reliability |
 
-> ECO 的核心不是“改得快”，而是“改得可控”：每个 ECO 要有 ID、原因、影响范围、验证计划、签核人；改完要重跑 LEC/STA/PV，不能只看一个报告。
+> The core of ECO is not "changing quickly," but "changing in a controlled manner": each ECO should have an ID, reason, impact scope, verification plan, and sign-off person; after modification, LEC/STA/PV must be rerun, and it is not acceptable to only look at one report.
 
-### 11.5 工具链地图
+### 11.5 Toolchain Map
 
-| 环节 | 工具类别 | 代表工具（示例） |
+| Stage | Tool Category | Representative Tools (Examples) |
 |---|---|---|
-| RTL 编辑/浏览 | 编辑器/代码智能 | VS Code、Vim、Emacs、Verdi |
-| Lint | RTL lint | Synopsys SpyGlass、Real Intent Ascent Lint、Siemens EDA Questa 系列 |
-| CDC/RDC | CDC 检查 | Synopsys SpyGlass CDC、Real Intent Meridian CDC、Cadence JasperGold CDC |
-| 仿真 | 数字仿真 | Synopsys VCS、Cadence Xcelium、Siemens EDA Questa、Verilator |
-| 形式化 | 形式验证 | Synopsys VC Formal、Cadence JasperGold、Siemens EDA Questa Formal |
-| 覆盖率/调试 | 覆盖率与波形 | Synopsys Verdi、Cadence IMC、Siemens EDA Visualizer |
-| Emulation | 硬件仿真 | Synopsys ZeBu、Cadence Palladium、Siemens EDA Veloce |
-| FPGA 原型 | 原型验证 | Synopsys HAPS、Cadence Protium |
-| 综合 | 逻辑综合 | Synopsys Design Compiler/Fusion Compiler、Cadence Genus、Siemens EDA Precision RTL |
-| DFT/ATPG | DFT | Synopsys TestMAX/DFTMAX、Cadence Modus、Siemens EDA Tessent |
-| P&R | 布局布线 | Synopsys IC Compiler II/Fusion Compiler、Cadence Innovus、Siemens EDA Aprisa |
-| STA | 静态时序 | Synopsys PrimeTime、Cadence Tempus、OpenSTA |
-| 寄生提取 | RC extraction | Synopsys StarRC、Cadence Quantus、Siemens EDA xACT |
-| IR/EM | 电源完整性 | Ansys RedHawk-SC、Cadence Voltus、Synopsys PrimePower、Siemens EDA PowerPro |
-| PV | 物理验证 | Siemens EDA Calibre、Synopsys IC Validator、Cadence Pegasus |
-| DFM/Fill | DFM/填充 | Siemens EDA Calibre DFM/YieldEnhancer、Synopsys IC Validator、Cadence Pegasus |
-| Tapeout | 版图查看/数据准备 | KLayout、Calibre、P&R 工具内置 writer |
-| 封装/板级 | 封装/信号/热 | Cadence Allegro/Sigrity、Ansys HFSS/Icepak、Siemens EDA HyperLynx |
-| AMS | 模拟/混合信号 | Cadence Virtuoso、Synopsys Custom Compiler、Synopsys HSPICE、Cadence Spectre、Siemens EDA AFS |
-| 版本/回归/调度 | 设计管理/CI/调度 | Git、Perforce、Jenkins、GitLab CI、LSF/Slurm |
+| RTL Editing/Browsing | Editor/Code Intelligence | VS Code, Vim, Emacs, Verdi |
+| Lint | RTL Lint | Synopsys SpyGlass, Real Intent Ascent Lint, Siemens EDA Questa Series |
+| CDC/RDC | CDC Check | Synopsys SpyGlass CDC, Real Intent Meridian CDC, Cadence JasperGold CDC |
+| Simulation | Digital Simulation | Synopsys VCS, Cadence Xcelium, Siemens EDA Questa, Verilator |
+| Formal | Formal Verification | Synopsys VC Formal, Cadence JasperGold, Siemens EDA Questa Formal |
+| Coverage/Debug | Coverage and Waveform | Synopsys Verdi, Cadence IMC, Siemens EDA Visualizer |
+| Emulation | Hardware Emulation | Synopsys ZeBu, Cadence Palladium, Siemens EDA Veloce |
+| FPGA Prototype | Prototype Verification | Synopsys HAPS, Cadence Protium |
+| Synthesis | Logic Synthesis | Synopsys Design Compiler/Fusion Compiler, Cadence Genus, Siemens EDA Precision RTL |
+| DFT/ATPG | DFT | Synopsys TestMAX/DFTMAX, Cadence Modus, Siemens EDA Tessent |
+| P&R | Placement and Routing | Synopsys IC Compiler II/Fusion Compiler, Cadence Innovus, Siemens EDA Aprisa |
+| STA | Static Timing | Synopsys PrimeTime, Cadence Tempus, OpenSTA |
+| Parasitic Extraction | RC Extraction | Synopsys StarRC, Cadence Quantus, Siemens EDA xACT |
+| IR/EM | Power Integrity | Ansys RedHawk-SC, Cadence Voltus, Synopsys PrimePower, Siemens EDA PowerPro |
+| PV | Physical Verification | Siemens EDA Calibre, Synopsys IC Validator, Cadence Pegasus |
+| DFM/Fill | DFM/Filling | Siemens EDA Calibre DFM/YieldEnhancer, Synopsys IC Validator, Cadence Pegasus |
+| Tapeout | Layout Viewing/Data Preparation | KLayout, Calibre, P&R Tool Built-in Writer |
+| Packaging/Board Level | Packaging/Signal/Thermal | Cadence Allegro/Sigrity, Ansys HFSS/Icepak, Siemens EDA HyperLynx |
+| AMS | Analog/Mixed-Signal | Cadence Virtuoso, Synopsys Custom Compiler, Synopsys HSPICE, Cadence Spectre, Siemens EDA AFS |
+| Version/Regression/Scheduling | Design Management/CI/Scheduling | Git, Perforce, Jenkins, GitLab CI, LSF/Slurm |
 
-> 工具链的选择不是“越新越好”，而是“与工艺厂 deck、IP 模型、团队经验匹配”。先进节点通常由 Foundry 认证工具版本和 flow；工具升级要走 regression，不能在生产项目上直接换版本。
->
-> 开源工具（Verilator、Yosys、OpenROAD、KLayout、OpenSTA、Magic、ngspice）适合教学、原型和小规模设计，但不能直接替代先进节点的 signoff flow；使用前要确认工艺 deck、模型和签核标准支持。
+Toolchain selection is not "the newer the better," but rather "matching with the foundry deck, IP models, and team experience." Advanced nodes typically use Foundry-certified tool versions and flow; tool upgrades require regression and cannot directly change versions in production projects.
 
-### 11.6 模拟/混合信号（AMS）与定制版图流程
+Open-source tools (Verilator, Yosys, OpenROAD, KLayout, OpenSTA, Magic, ngspice) are suitable for teaching, prototyping, and small-scale design, but cannot directly replace signoff flow for advanced nodes; before use, confirm that the process deck, models, and signoff standards are supported.
 
-数字前端/后端是“标准单元 + 自动布局布线”；模拟/混合信号是“原理图 + 手工版图 + SPICE”，两者在顶层通过 LEF/GDS/CDL/Verilog-A/时序模型/UPF 接口集成。
+### 11.6 Analog/Mixed-Signal (AMS) and Custom Layout Flow
 
-| ID | 任务 | 关键动作 / 完成标准 | 主要输出 | 主责 |
+Digital front-end/back-end is "standard cell + automatic placement and routing"; analog/mixed-signal is "schematic + manual layout + SPICE," and both are integrated at the top level through LEF/GDS/CDL/Verilog-A/timing model/UPF interfaces.
+
+| ID | Task | Key Actions / Completion Criteria | Main Output | Primary Owner |
 |---|---|---|---|---|
-| M01 | 原理图 | schematic capture、符号、参数、层次 | schematic | AMS 设计 |
-| M02 | 电路仿真 | DC/AC/transient/noise、corner、Monte Carlo | simulation report | AMS 设计 |
-| M03 | 版图 | matching、symmetry、guard ring、shield、dummy | GDS | 版图 |
-| M04 | 物理验证 | DRC/LVS/ANT/ERC | reports | PV |
-| M05 | 寄生提取 | PEX、RC、corner | SPEF/DSPF | AMS |
-| M06 | 后仿 | post-layout simulation、corner/MC | report | AMS |
-| M07 | 可靠性 | EM/IR/self-heat、ESD、latch-up | reports | AMS/PV |
-| M08 | Hardening | abstract、LEF、GDS、CDL、timing model | library | AMS |
-| M09 | 集成 | digital/AMS boundary、Verilog-A/behavioral、UPF | top-level | SoC |
-| M10 | AMS 签核 | spec、corner、reliability、model correlation | signoff | AMS lead |
+| M01 | Schematic | schematic capture, symbol, parameters, hierarchy | schematic | AMS Design |
+| M02 | Circuit Simulation | DC/AC/transient/noise, corner, Monte Carlo | simulation report | AMS Design |
+| M03 | Layout | matching, symmetry, guard ring, shield, dummy | GDS | Layout |
+| M04 | Physical Verification | DRC/LVS/ANT/ERC | reports | PV |
+| M05 | Parasitic Extraction | PEX, RC, corner | SPEF/DSPF | AMS |
+| M06 | Post-layout Simulation | post-layout simulation, corner/MC | report | AMS |
+| M07 | Reliability | EM/IR/self-heat, ESD, latch-up | reports | AMS/PV |
+| M08 | Hardening | abstract, LEF, GDS, CDL, timing model | library | AMS |
+| M09 | Integration | digital/AMS boundary, Verilog-A/behavioral, UPF | top-level | SoC |
+| M10 | AMS Signoff | spec, corner, reliability, model correlation | signoff | AMS lead |
 
-> AMS 的常见坑：模型与硅不一致、corner 覆盖不足、版图寄生导致后仿失败、ESD/latch-up 返工、digital/AMS 接口的电压域/时序不匹配。
+> Common pitfalls in AMS: model and silicon mismatch, insufficient corner coverage, layout parasitics leading to post-layout simulation failure, ESD/latch-up rework, voltage domain/timing mismatch between digital and AMS interfaces.
 
-### 11.7 角色、指标与签核
+### 11.7 Roles, Metrics, and Signoff
 
-#### 11.7.1 角色分工
+#### 11.7.1 Role Division
 
-| 角色 | 主要职责 | 关键交付物 | 签核点 |
+| Role | Main Responsibilities | Key Deliverables | Signoff Points |
 |---|---|---|---|
-| RTL 设计 | RTL、集成、lint/CDC、低功耗 RTL | RTL、集成规格 | RTL freeze |
-| DV | 验证计划、TB、覆盖率、形式化、Emulation | 验证报告、覆盖率 | DV signoff |
-| DFT | DFT 架构、scan/MBIST、ATPG、GLS | DFT netlist、patterns | DFT signoff |
-| 综合 | 综合环境、约束、网表、QoR、LEC | 网表、QoR 报告 | 网表 handoff |
-| PD | floorplan、placement、CTS、routing | DEF、GDS | GDS handoff |
-| STA | 约束、MCMM、时序分析、ECO | STA 报告 | STA signoff |
-| PV | DRC/LVS/ANT/ERC/DFM | PV 报告 | PV signoff |
-| PI/SI | power grid、IR/EM、SI | PI/SI 报告 | power signoff |
-| Package | bump、substrate、thermal、SI/PI | package data | package review |
-| CAD | flow、license、回归、数据管理 | flow、基础设施 | flow signoff |
-| Foundry | PDK、deck、tapeout review | tapeout approval | mask release |
+| RTL Design | RTL, integration, lint/CDC, low power RTL | RTL, integration specification | RTL freeze |
+| DV | Verification plan, TB, coverage, formal, Emulation | Verification report, coverage | DV signoff |
+| DFT | DFT architecture, scan/MBIST, ATPG, GLS | DFT netlist, patterns | DFT signoff |
+| Synthesis | Synthesis environment, constraints, netlist, QoR, LEC | Netlist, QoR report | Netlist handoff |
+| PD | Floorplan, placement, CTS, routing | DEF, GDS | GDS handoff |
+| STA | Constraints, MCMM, timing analysis, ECO | STA report | STA signoff |
+| PV | DRC/LVS/ANT/ERC/DFM | PV report | PV signoff |
+| PI/SI | Power grid, IR/EM, SI | PI/SI report | Power signoff |
+| Package | Bump, substrate, thermal, SI/PI | Package data | Package review |
+| CAD | Flow, license, regression, data management | Flow, infrastructure | Flow signoff |
+| Foundry | PDK, deck, tapeout review | Tapeout approval | Mask release |
 
-#### 11.7.2 关键指标
+#### 11.7.2 Key Metrics
 
-| 指标 | 目标 | 主要阶段 |
+| Metric | Target | Main Phase |
 |---|---|---|
-| Lint/CDC critical | 0，或有批准 waiver | 前端 |
-| 功能/代码/断言覆盖率 | 达到项目目标 | 验证 |
-| WNS/TNS | ≥ 0（按项目定义） | 综合/STA |
+| Lint/CDC critical | 0, or with approved waiver | Frontend |
+| Functional/Code/Assertion Coverage | Achieve project target | Verification |
+| WNS/TNS | ≥ 0 (as per project definition) | Synthesis/STA |
 | DRC | 0 | PV |
-| LVS | clean | PV |
-| ANT/ERC | clean | PV |
-| IR drop | 低于项目/Foundry 限制 | PI |
-| EM | 低于限制 | PI |
-| 面积/利用率 | 达到目标 | PD |
-| 功耗 | 达到预算 | 前端/后端 |
-| 回归 runtime | 在可接受范围 | CAD |
+| LVS | Clean | PV |
+| ANT/ERC | Clean | PV |
+| IR drop | Below project/Foundry limit | PI |
+| EM | Below limit | PI |
+| Area/Utilization | Achieve target | PD |
+| Power | Achieve budget | Frontend/Backend |
+| Regression runtime | Within acceptable range | CAD |
 
-#### 11.7.3 签核清单
+#### 11.7.3 Signoff Checklist
 
-- RTL freeze tag、lint/CDC/UPF/DFT waiver 清单。
-- 验证覆盖率报告、bug 关闭记录。
-- 综合网表 QoR、LEC 报告。
-- DFT 覆盖率、pattern、test time、test power。
-- STA 所有 corner/mode 报告，WNS/TNS/WHS/THS。
-- IR/EM/SI 报告，电源网格检查。
-- UPF 一致性/低功耗签核报告。
-- DRC/LVS/ANT/ERC/DFM 报告，waiver 清单。
-- Fill/finishing 检查，seal ring/scribe/PCM/bump。
-- GDS/layer map/job deck/checksum，Foundry review 记录。
+- RTL freeze tag, lint/CDC/UPF/DFT waiver list.
+- Verification coverage report, bug closure records.
+- Synthesis netlist QoR, LEC report.
+- DFT coverage, pattern, test time, test power.
+- STA all corner/mode report, WNS/TNS/WHS/THS.
+- IR/EM/SI report, power grid check.
+- UPF consistency/low power signoff report.
+- DRC/LVS/ANT/ERC/DFM report, waiver list.
+- Fill/finishing check, seal ring/scribe/PCM/bump.
+- GDS/layer map/job deck/checksum, Foundry review record.
 
-### 11.8 先进节点与 Chiplet 对流程的影响
+### 11.8 Impact of Advanced Nodes and Chiplet on the Flow
 
-- **MCMM 与 OCV**：corner/mode 数量增加，AOCV/POCV、CRPR、derate 设置更复杂；STA runtime 和 signoff 成本上升。
-- **Multi-patterning**：coloring、SADP/SAQP、via pillar、EUV 层的规则更复杂；DRC/DFM/OPC 迭代更多。
-- **EM/IR/self-heat**：先进节点电流密度更高，电源网格和 EM 余量更紧；动态 IR/EM 分析成为 signoff 必选项。
-- **RC extraction/fill**：寄生效应更显著，fill 对 timing/SI 的影响要反标；density/CMP 规则更严。
-- **Chiplet/3DIC**：die-to-die 接口（UCIe）、KGD、package-aware STA、thermal、warpage、TSV/hybrid bonding 进入设计流程；封装和测试成为系统级问题。
-- **测试**：chiplet 需要 die-level test、interconnect test、system-level test；测试覆盖和 KGD 成本上升。
+- **MCMM and OCV**: Increased corner/mode count, more complex AOCV/POCV, CRPR, and derate settings; STA runtime and signoff cost increase.
+- **Multi-patterning**: More complex rules for coloring, SADP/SAQP, via pillar, and EUV layers; more iterations for DRC/DFM/OPC.
+- **EM/IR/self-heat**: Higher current density on advanced nodes, tighter power grid and EM margin; dynamic IR/EM analysis becomes a mandatory signoff item.
+- **RC extraction/fill**: More significant parasitic effects, fill impact on timing/SI needs to be back-annotated; density/CMP rules are stricter.
+- **Chiplet/3DIC**: Die-to-die interface (UCIe), KGD, package-aware STA, thermal, warpage, TSV/hybrid bonding entering the design flow; packaging and testing become system-level issues.
+- **Testing**: Chiplet requires die-level test, interconnect test, system-level test; test coverage and KGD cost increase.
 
-> 先进节点的流程不是“把成熟节点的 flow 放大”，而是“多了一整套签核维度”：更多 corner、更多 deck、更多数据、更多跨团队协同。Fabless 需要更强的 CAD/Foundry 工程/签核团队。
+> The flow for advanced nodes is not "scaling up the mature node flow", but "adding a whole set of signoff dimensions": more corners, more decks, more data, and more cross-team collaboration. Fabless companies need stronger CAD/Foundry engineering/signoff teams.
 
-### 11.9 Fabless 的任务分配：自建、外包与供应商
+### 11.9 Task Allocation for Fabless: In-House, Outsourcing, and Suppliers
 
-同样是 Fabless，任务分配可以差别很大：
+Even though they are all Fabless, task allocation can vary significantly:
 
-| 任务组 | 典型自建 | 典型外包/供应商 | 管理要点 |
+| Task Group | Typical In-House | Typical Outsourcing/Supplier | Management Points |
 |---|---|---|---|
-| 架构/规格 | 产品/系统架构 | 顾问/设计服务 | 需求冻结、变更控制 |
-| 前端 RTL/集成 | 数字前端 | 设计服务/外包团队 | 代码规范、IP 集成、版本 |
-| 验证 | DV 团队 | 验证服务/Emulation 实验室 | 覆盖率、回归、bug 关闭 |
-| DFT | DFT 团队 | 设计服务/DFT 专家 | 覆盖率、test time、ATE |
-| 综合 | 综合团队 | 设计服务 | 约束、QoR、LEC |
-| 后端 P&R | PD 团队 | 设计服务 | floorplan、CTS、routing、STA |
-| STA/PV/PI | 签核团队 | 设计服务/顾问 | corner、deck、waiver |
-| Foundry 工程 | Foundry 工程团队 | Foundry/顾问 | PDK、tapeout、yield |
-| 封装/测试 | 封装/测试团队 | OSAT/基板厂 | bump、substrate、thermal、test program |
-| 量产/供应链 | 供应链团队 | OSAT/分销商 | forecast、inventory、PCN |
+| Architecture/Specification | Product/System Architecture | Consultant/Design Service | Requirements Freeze, Change Control |
+| Frontend RTL/Integration | Digital Frontend | Design Service/Outsourcing Team | Code Standards, IP Integration, Versioning |
+| Verification | DV Team | Verification Service/Emulation Lab | Coverage, Regression, Bug Closure |
+| DFT | DFT Team | Design Service/DFT Expert | Coverage, Test Time, ATE |
+| Synthesis | Synthesis Team | Design Service | Constraints, QoR, LEC |
+| Backend P&R | PD Team | Design Service | Floorplan, CTS, Routing, STA |
+| STA/PV/PI | Signoff Team | Design Service/Consultant | Corner, Deck, Waiver |
+| Foundry Engineering | Foundry Engineering Team | Foundry/Consultant | PDK, Tape-out, Yield |
+| Packaging/Test | Packaging/Test Team | OSAT/Substrate Factory | Bump, Substrate, Thermal, Test Program |
+| Mass Production/Supply Chain | Supply Chain Team | OSAT/Distributor | Forecast, Inventory, PCN |
 
-> 这张表是“典型分工”，不是绝对。COT 产品公司可以把后端/DFT/STA 外包，但必须保留 GDS 签核、Foundry 合同和最终责任；ASIC 公司可以把部分验证/后端外包，但对客户交付负总责；初创公司可以把执行大量外包，但架构/软件/供应商选择不能全包出去。
->
-> **外包的是执行，不是签核责任。**
+> This table represents "typical division of labor," not absolute. For COT products, the company can outsource backend/DFT/STA, but must retain GDS signoff, Foundry contract, and ultimate responsibility; ASIC companies can outsource part of verification/backend, but are responsible for customer delivery overall; startups can outsource a lot of execution, but cannot fully outsource architecture/software/supplier selection.
 
-### 11.10 一页纸检查清单
+> **Outsourcing is execution, not signoff responsibility.**
 
-| 阶段 | 必须完成 | 通过标准 |
+### 11.10 One-Page Checklist
+
+| Stage | Must Complete | Pass Criteria |
 |---|---|---|
-| 架构/规格 | spec、IP 清单、SDC/UPF 初稿、DFT/验证计划 | 架构评审通过 |
-| RTL | RTL freeze、lint/CDC/UPF/DFT 检查 | 0 critical 或批准 waiver |
-| 验证 | UVM/formal/emulation、覆盖率 | 覆盖率达目标，无高风险 bug |
-| 综合 | 网表、QoR、LEC | timing/area/power 达标，LEC clean |
-| DFT | scan/MBIST、ATPG、GLS | 覆盖率/pattern/test time 达标 |
-| Floorplan/Power | 尺寸、macro、power grid | 利用率/IR/EM 预留合理 |
-| Placement/CTS | placement、CTS、优化 | congestion/timing/skew 达标 |
-| Routing | global/detailed routing、post-route 优化 | DRC/timing/SI 初版干净 |
-| 签核 | STA/IR/EM/SI/PV/DFM/UPF | 所有 corner 干净，waiver 受控 |
-| Tapeout | GDS/layer map/job deck | Foundry review 通过，mask 下单 |
+| Architecture/Specification | spec, IP list, SDC/UPF draft, DFT/verification plan | Architecture review passed |
+| RTL | RTL freeze, lint/CDC/UPF/DFT checks | 0 critical or approved waiver |
+| Verification | UVM/formal/emulation, coverage | Coverage meets target, no high-risk bugs |
+| Synthesis | Netlist, QoR, LEC | Timing/area/power meet requirements, LEC clean |
+| DFT | Scan/MBIST, ATPG, GLS | Coverage/pattern/test time meet requirements |
+| Floorplan/Power | Size, macro, power grid | Utilization/IR/EM margin reasonable |
+| Placement/CTS | Placement, CTS, optimization | Congestion/timing/skew meet requirements |
+| Routing | Global/detailed routing, post-route optimization | DRC/timing/SI first pass clean |
+| Signoff | STA/IR/EM/SI/PV/DFM/UPF | All corners clean, waivers under control |
+| Tapeout | GDS/layer map/job deck | Foundry review passed, mask order placed |
 
-> 这张表可以作为项目周会/闸门评审的“最小检查集”；真正的签核清单以公司 flow 和 Foundry 要求为准。
+> This table can serve as the "minimum check list" for project weekly meetings/gate reviews; the actual signoff checklist is based on the company flow and Foundry requirements.
 
----
+## 12. Glossary
 
-## 12. 术语表
+### Business Models
 
-### 商业模式
+- **Fabless**: Does not own a foundry, engages in chip definition, design, and sales, with manufacturing/testing outsourced.
+- **Foundry**: Pure foundry, manufacturing chips for customers without taking responsibility for customer design functions.
+- **IDM**: A semiconductor company that integrates design, manufacturing, and packaging/test.
+- **Fab-lite**: Retains some manufacturing/testing capabilities, with advanced nodes outsourced.
+- **COT (Customer Owned Technology)**: A model where the customer owns the technology definition, design data, and supply chain sovereignty, directly interfacing with the foundry; it was also previously referred to as Customer Owned Tooling.
+- **ASIC (Model)**: In this document, refers to a non-COT model where a third-party ASIC company is responsible for the custom chip design/deliverables.
+- **ASSP**: Application-Specific Standard Product, a standardized chip targeted at specific applications and sold to multiple customers.
+- **Turnkey**: A supplier delivers a complete solution, allowing the customer to "specify requirements and obtain the chip."
+- **NRE**: Non-Recurring Engineering, one-time engineering development cost.
+- **Royalty**: A licensing fee paid based on sales volume or revenue.
+- **MPW/Shuttle**: Multi-Project Wafer, multiple designs share a set of masks, reducing the cost of prototyping.
+- **Design win**: A customer selects a particular chip for use in its product/platform.
 
-- **Fabless**：不拥有晶圆厂，从事芯片定义、设计、销售，制造/封测外包。
-- **Foundry**：纯晶圆代工厂，为客户制造芯片，不承担客户设计功能责任。
-- **IDM**：设计、制造、封测一体化的半导体公司。
-- **Fab-lite**：保留部分制造/封测能力，先进节点外包的模式。
-- **COT（Customer Owned Technology）**：客户拥有技术定义、设计数据和供应链主权，直接对接 Foundry 的模式；早期也写作 Customer Owned Tooling。
-- **ASIC（模式）**：本文指非 COT 的、由外部 ASIC 公司承担定制芯片设计/交付的模式。
-- **ASSP**：Application-Specific Standard Product，面向特定应用、卖给多个客户的标准化芯片。
-- **Turnkey**：供应商交付完整解决方案，客户“提需求、拿芯片”。
-- **NRE**：Non-Recurring Engineering，一次性工程开发费用。
-- **Royalty**：按销量/销售额支付的授权费。
-- **MPW/Shuttle**：多项目晶圆，多个设计共享一套 mask，降低原型成本。
-- **Design win**：客户选择某颗芯片用于其产品/平台。
+### Design
 
-### 设计
+- **IP**: Reusable design modules (processor, interface, memory, analog, etc.).
+- **VIP**: Verification IP, models/components used for verification.
+- **EDA**: Electronic Design Automation, electronic design automation tools.
+- **RTL**: Register Transfer Level, register transfer level design description.
+- **GDSII/OASIS**: Layout data formats, input for tape-out.
+- **PDK**: Process Design Kit, process design kit (design rules, models, libraries, etc.).
+- **DFT**: Design for Test, testability design.
+- **ATPG**: Automatic Test Pattern Generation, automatic test pattern generation.
+- **MBIST/LBIST**: Memory/Logic Built-In Self-Test, built-in self-test.
+- **STA**: Static Timing Analysis, static timing analysis.
+- **DRC/LVS**: Design Rule Check / Layout Versus Schematic, design rule check / layout versus schematic consistency check.
+- **EM/IR**: Electromigration / IR Drop, electromigration / voltage drop.
+- **UPF**: Unified Power Format, unified power format for low power intent description.
+- **CDC/RDC**: Clock/Reset Domain Crossing, clock/reset domain crossing.
+- **NoC**: Network on Chip, network on chip.
+- **PHY**: Physical Layer, physical layer interface circuit.
+- **SerDes**: Serializer/Deserializer, high-speed serial interface.
 
-- **IP**：可复用的设计模块（处理器、接口、存储、模拟等）。
-- **VIP**：Verification IP，用于验证的模型/组件。
-- **EDA**：Electronic Design Automation，电子设计自动化工具。
-- **RTL**：Register Transfer Level，寄存器传输级设计描述。
-- **GDSII/OASIS**：版图数据格式，tapeout 的输入。
-- **PDK**：Process Design Kit，工艺设计套件（设计规则、模型、库等）。
-- **DFT**：Design for Test，可测试性设计。
-- **ATPG**：Automatic Test Pattern Generation，自动测试向量生成。
-- **MBIST/LBIST**：Memory/Logic Built-In Self-Test，内建自测试。
-- **STA**：Static Timing Analysis，静态时序分析。
-- **DRC/LVS**：Design Rule Check / Layout Versus Schematic，设计规则检查/版图与原理图一致性检查。
-- **EM/IR**：Electromigration / IR Drop，电迁移/电压降。
-- **UPF**：Unified Power Format，低功耗意图描述格式。
-- **CDC/RDC**：Clock/Reset Domain Crossing，时钟/复位域交叉。
-- **NoC**：Network on Chip，片上网络。
-- **PHY**：Physical Layer，物理层接口电路。
-- **SerDes**：Serializer/Deserializer，高速串行接口。
+### Manufacturing/Package and Test
 
-### 制造/封测
+- **Tapeout**: Deliver GDS to mask/Foundry, initiate tape-out.
+- **Mask**: Photomask, the master template of the chip layout.
+- **Wafer**: Silicon wafer.
+- **WAT/PCM**: Wafer Acceptance Test / Process Control Monitor, wafer acceptance / process control testing.
+- **CP**: Chip Probing, wafer testing/wafer sort.
+- **FT**: Final Test, final testing after packaging.
+- **OSAT**: Outsourced Semiconductor Assembly and Test, packaging and testing outsourcing.
+- **Bump**: Chip bump, flip chip / advanced packaging interconnect.
+- **FCBGA**: Flip Chip Ball Grid Array, flip chip ball grid array packaging.
+- **CoWoS**: Chip-on-Wafer-on-Substrate, TSMC's 2.5D advanced packaging.
+- **Chiplet**: Split a large chip into multiple small dies, connected via advanced packaging interconnect.
+- **UCIe**: Universal Chiplet Interconnect Express, die-to-die interconnect standard.
+- **Yield**: Yield, good parts / total parts.
+- **Bin**: Categorize by frequency / power consumption / functionality.
+- **KGD**: Known Good Die, known good die.
 
-- **Tapeout**：将 GDS 交付 mask/Foundry，启动流片。
-- **Mask**：光掩模，芯片版图的母版。
-- **Wafer**：晶圆。
-- **WAT/PCM**：Wafer Acceptance Test / Process Control Monitor，晶圆验收/工艺监控测试。
-- **CP**：Chip Probing，晶圆测试/wafer sort。
-- **FT**：Final Test，封装后最终测试。
-- **OSAT**：Outsourced Semiconductor Assembly and Test，封装测试外包。
-- **Bump**：芯片凸点，倒装/先进封装互连。
-- **FCBGA**：Flip Chip Ball Grid Array，倒装球栅阵列封装。
-- **CoWoS**：Chip-on-Wafer-on-Substrate，台积电 2.5D 先进封装。
-- **Chiplet**：将大芯片拆成多颗小 die，通过先进封装互连。
-- **UCIe**：Universal Chiplet Interconnect Express，die-to-die 互连标准。
-- **Yield**：良率，好品/总品。
-- **Bin**：按频率/功耗/功能分档。
-- **KGD**：Known Good Die，已知良品裸片。
+### Product and quality
 
-### 产品/质量
+- **NPI**: New Product Introduction, New Product Introduction.
+- **PRQ**: Production Release Qualification, Production Release Qualification.
+- **Qualification**: Reliability/Quality Certification.
+- **AEC-Q100**: Automotive IC Reliability Certification Standard.
+- **PPAP**: Production Part Approval Process, Production Part Approval Process for the Automotive Industry.
+- **PCN**: Product Change Notification, Product Change Notification.
+- **RMA**: Return Merchandise Authorization, Return Merchandise Authorization.
+- **EOL/LTB**: End of Life / Last Time Buy, End of Life / Last Time Buy.
+- **DPPM**: Defective Parts Per Million, Defective Parts Per Million.
+- **CoC**: Certificate of Conformance, Certificate of Conformance.
 
-- **NPI**：New Product Introduction，新产品导入。
-- **PRQ**：Production Release Qualification，量产放行。
-- **Qualification**：可靠性/质量认证。
-- **AEC-Q100**：汽车 IC 可靠性认证标准。
-- **PPAP**：Production Part Approval Process，汽车行业量产件批准流程。
-- **PCN**：Product Change Notification，产品变更通知。
-- **RMA**：Return Merchandise Authorization，退货/维修授权。
-- **EOL/LTB**：End of Life / Last Time Buy，停产/最后采购。
-- **DPPM**：Defective Parts Per Million，百万缺陷率。
-- **CoC**：Certificate of Conformance，合格证明。
+## Appendix A: Full Process Deliverables List
 
----
-
-## 附录 A：全流程交付物清单
-
-| 阶段 | 关键交付物 | 验收要点 |
+| Stage | Key Deliverables | Acceptance Criteria |
 |---|---|---|
-| S0 商业论证 | 商业计划、目标规格、预算、模式选择 | 市场/成本/风险假设可追溯，委员会批准 |
-| S1 产品定义 | PRD、系统规格、接口规格、合规矩阵 | 需求可追溯，变更流程就绪 |
-| S2 架构 | 架构规格、IP 清单、性能模型、floorplan、成本模型 | PPA/成本/进度可行，风险有预案 |
-| S3 前端 | RTL、集成规格、寄存器规格、lint/CDC 报告、综合 trial | RTL 冻结，无 blocker |
-| S4 验证 | 验证计划、覆盖率、回归、DFT 规格、软件版本 | 签核标准达成，关键场景覆盖 |
-| S5 后端 | GDS、STA/PV/IR/EM 报告、tapeout 包、mask 数据 | signoff clean，tapeout review 通过 |
-| S6 使能/NPI | 封装规格、测试程序、qual 计划、供应计划 | NPI readiness，长周期项已锁定 |
-| S7 流片/bring-up | 首硅、bring-up 报告、特性数据、errata、yield 报告 | 主要功能可用，respin 决策明确 |
-| S8 认证/爬坡 | qual 报告、测试程序 release、yield 看板、PRQ/PPAP | 质量/良率/交付达标 |
-| S9 量产/交付 | 交付芯片、CoC、PCN、RMA/8D、EOL 通知 | 稳定供货，客户满意 |
+| S0 Business Case | Business plan, target specification, budget, mode selection | Market/cost/risk assumptions are traceable, committee approval |
+| S1 Product Definition | PRD, system specification, interface specification, compliance matrix | Requirements are traceable, change process is ready |
+| S2 Architecture | Architecture specification, IP list, performance model, floorplan, cost model | PPA/cost/schedule feasibility, risks have contingency plans |
+| S3 Frontend | RTL, integration specification, register specification, lint/CDC report, synthesis trial | RTL frozen, no blockers |
+| S4 Verification | Verification plan, coverage, regression, DFT specification, software version | Signoff standards achieved, key scenarios covered |
+| S5 Backend | GDS, STA/PV/IR/EM report, tapeout package, mask data | Signoff clean, tapeout review passed |
+| S6 Enablement/NPI | Packaging specification, test program, qual plan, supply plan | NPI readiness, long-term items locked |
+| S7 Tape-out/Bring-up | First silicon, bring-up report, feature data, errata, yield report | Main functions available, respin decision clear |
+| S8 Certification/Scaling | Qual report, test program release, yield dashboard, PRQ/PPAP | Quality/yield/deliverables meet targets |
+| S9 Mass Production/Deliverables | Delivered chips, CoC, PCN, RMA/8D, EOL notice | Stable supply, customer satisfaction |
 
-## 附录 B：模式选择评分表模板
+## Appendix B: Mode Selection Scoring Table Template
 
-| 维度 | 权重 | COT 得分（1–5） | ASIC 得分（1–5） | COT 加权 | ASIC 加权 | 备注 |
+| Dimension | Weight | COT Score (1–5) | ASIC Score (1–5) | COT Weighted | ASIC Weighted | Notes |
 |---|---|---|---|---|---|---|
-| 年出货量/生命周期收入 | 25% |  |  |  |  |  |
-| 硅差异化 | 15% |  |  |  |  |  |
-| 团队能力 | 15% |  |  |  |  |  |
-| 上市时间 | 10% |  |  |  |  |  |
-| 工艺/IP | 10% |  |  |  |  |  |
-| 供应链控制 | 10% |  |  |  |  |  |
-| 资本/风险 | 10% |  |  |  |  |  |
-| 合规/客户要求 | 5% |  |  |  |  |  |
-| **合计** | **100%** |  |  |  |  |  |
+| Annual Shipments/Lifecycle Revenue | 25% |  |  |  |  |  |
+| Silicon Differentiation | 15% |  |  |  |  |  |
+| Team Capability | 15% |  |  |  |  |  |
+| Time-to-Market | 10% |  |  |  |  |  |
+| Process/IP | 10% |  |  |  |  |  |
+| Supply Chain Control | 10% |  |  |  |  |  |
+| Capital/Risk | 10% |  |  |  |  |  |
+| Compliance/Customer Requirements | 5% |  |  |  |  |  |
+| **Total** | **100%** |  |  |  |  |  |
 
-**评分说明**：
+**Scoring Notes**:
 
-- 1 分 = 该模式明显不利；3 分 = 中性；5 分 = 明显有利。
-- 加权分 = 权重 × 得分。
-- 如果 COT 与 ASIC 的加权总分差距小于 10%，建议考虑混合模式，或分阶段决策（首颗 turnkey，量产转 COT）。
-- 对“必须项”（如 GDS 归属、供应链安全、合规）设置一票否决。
+- 1 point = The mode is clearly disadvantageous; 3 points = Neutral; 5 points = Clearly advantageous.
+- Weighted score = Weight × Score.
+- If the weighted total scores of COT and ASIC differ by less than 10%, it is recommended to consider a hybrid mode or phased decision-making (first turnkey, then COT for mass production).
+- A one-vote veto is applied to "must-have" items (such as GDS ownership, supply chain security, compliance).
 
-## 附录 C：参考资料
+## Appendix C: References
 
-- [ASIC to COT: knowing your outsourcing options](https://www.design-reuse.com/article/57453-asic-to-cot-knowing-your-outsourcing-options/)，EE Times，2002（Design & Reuse 转载）。文章给出了 COT 与 ASIC 的经典定义、外包边界和选择思路。
-- [JEDEC](https://www.jedec.org/)：封装、可靠性、测试相关标准。
-- [AEC Council](https://www.aecouncil.com/)：AEC-Q100 等汽车 IC 认证标准。
-- [UCIe Consortium](https://www.uciexpress.org/)：chiplet die-to-die 互连标准。
+- [ASIC to COT: knowing your outsourcing options](https://www.design-reuse.com/article/57453-asic-to-cot-knowing-your-outsourcing-options/), EE Times, 2002 (reprinted by Design & Reuse). The article provides classic definitions of COT and ASIC, outsourcing boundaries, and selection strategies.
+- [JEDEC](https://www.jedec.org/): Standards related to packaging, reliability, and testing.
+- [AEC Council](https://www.aecouncil.com/): Automotive IC certification standards such as AEC-Q100.
+- [UCIe Consortium](https://www.uciexpress.org/): Chiplet die-to-die interconnect standards.
 
-> 说明：本文中的公司名称仅作为产业角色示例，不构成完整名单，也不代表这些公司只从事某一项业务。具体商业模式、工艺节点、产品路线以各公司公开信息为准。
+> Note: The company names in this document are only used as examples of industry roles and do not constitute a complete list. They also do not imply that these companies only engage in a single business activity. Specific business models, process nodes, and product roadmaps should be based on the publicly available information of each company.
 
 ---
 
-**文档结束**
+**End of Document**
