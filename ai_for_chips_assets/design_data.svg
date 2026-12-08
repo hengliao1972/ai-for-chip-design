@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="520" viewBox="0 0 1600 520">
+<defs><marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563EB"/></marker><marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0D9488"/></marker><marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#D97706"/></marker><marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#DC2626"/></marker><marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7C3AED"/></marker><marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#9CA3AF"/></marker></defs>
+<rect width="1600" height="520" fill="#FFFFFF"/>
+
+<rect x="16.0" y="16.0" width="200.0" height="160.0" rx="18" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2"/>
+<text x="116.0" y="74.2" font-family="'Hiragino Sans GB','PingFang SC','Heiti SC','Noto Sans CJK SC',sans-serif" font-size="26" font-weight="bold" fill="#1F2937" text-anchor="middle">规格文档</text>
+<text x="116.0" y="105.5" font-family="'Hiragino Sans GB','PingFang SC','Heiti SC','Noto Sans CJK SC',sans-serif" font-size="19" font-weight="normal" fill="#6B7280" text-anchor="middle">NDF</text>
+<text x="116.0" y="134.0" font-family="'Hiragino Sans GB','PingFang SC','Heiti SC','Noto Sans CJK SC',sans-serif" font-size="19" font-weight="normal" fill="#6B7280" text-anchor="middle">架构说明</text>
+<path d="M 219.0 96.0 L 237.0 96.0" fill="none" stroke="#9CA3AF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-gray)"/>
+<rect x="244.0" y="16.0" width="200.0" height="160.0" rx="18" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="344.0" y="74.2" font-family="'Hiragino Sans GB','PingFang SC','Heiti SC','Noto Sans CJK SC',sans-serif" font-size="26" font-weight="bold" fill="#1F2937" text-anchor="middle">设计代码</text>
+<text x="344.0" y="105.5" font-family="'Hiragino Sans GB','PingFang SC','Heiti SC','Noto Sans CJK SC',sans-serif" font-size="19" font-weight="normal" fill="#6B7280" text-anchor="middle">RTL</text>
+<text x="344.0" y="134.0" font-family="'Hiragino Sans GB','PingFang SC','Heiti SC','Noto Sans CJK SC',sans-serif" font-size="19" font-weight="normal" fill="#6B7280" text-anchor="middle">pyCircuit</text>
+<path d="M 447.0 96.0 L 465.0 96.0" fill="none" stroke="#9CA3AF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-gray)"/>
+<rect x="472.0" y="16.0" width="200.0" height="160.0" rx="18" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="572.0" y="74.2" font-family="'Hiragino Sans GB','PingFang SC','Heiti SC','Noto Sans CJK SC',sans-serif" font-size="26" font-weight="bold" fill="#1F2937" text-anchor="middle">约束</text>
+<text x="572.0" y="105.5" font-family="'Hiragino Sans GB','PingFang SC','Heiti SC','Noto Sans CJK SC',sans-serif" font-size="19" font-weight="normal" fill="#6B7280" text-anchor="middle">SDC · UPF</text>
+<text x="572.0" y="134.0" font-family="'Hiragino Sans GB','PingFang SC','Heiti SC','Noto Sans CJK SC',sans-serif" font-size="19" font-weight="normal" fill="#6B7280" text-anchor="middle">TDC</text>
+<path d="M 675.0 96.0 L 693.0 96.0" fill="none" stroke="#9CA3AF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-gray)"/>
+<rect x="700.0" y="16.0" width="200.0" height="160.0" rx="18" fill="#F0FDFA" stroke="#0D9488" stroke-width="2"/>
+<text x="800.0" y="74.2" font-family="'Hiragino Sans GB','PingFang SC','Heiti SC','Noto Sans CJK SC',sans-serif" font-size="26" font-weight="bold" fill="#1F2937" text-anchor="middle">测试与模型</text>
+<text x="800.0" y="105.5" font-family="'Hiragino Sans GB','PingFang SC','Heiti SC','Noto Sans CJK SC',sans-serif" font-size="19" font-weight="normal" fill="#6B7280" text-anchor="middle">测试平台</text>
+<text x="800.0" y="134.0" font-family="'Hiragino Sans GB','PingFang SC','Heiti SC','Noto Sans CJK SC',sans-serif" font-size="19" font-weight="normal" fill="#6B7280" text-anchor="middle">黄金模型</text>
+<path d="M 903.0 96.0 L 921.0 96.0" fill="none" stroke="#9CA3AF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-gray)"/>
+<rect x="928.0" y="16.0" width="200.0" height="160.0" rx="18" fill="#F0FDFA" stroke="#0D9488" stroke-width="2"/>
+<text x="1028.0" y="74.2" font-family="'Hiragino Sans GB','PingFang SC','Heiti SC','Noto Sans CJK SC',sans-serif" font-size="26" font-weight="bold" fill="#1F2937" text-anchor="middle">仿真报告</text>
+<text x="1028.0" y="105.5" font-family="'Hiragino Sans GB','PingFang SC','Heiti SC','Noto Sans CJK SC',sans-serif" font-size="19" font-weight="normal" fill="#6B7280" text-anchor="middle">覆盖率</text>
+<text x="1028.0" y="134.0" font-family="'Hiragino Sans GB','PingFang SC','Heiti SC','Noto Sans CJK SC',sans-serif" font-size="19" font-weight="normal" fill="#6B7280" text-anchor="middle">失败用例</text>
+<path d="M 1131.0 96.0 L 1149.0 96.0" fill="none" stroke="#9CA3AF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-gray)"/>
+<rect x="1156.0" y="16.0" width="200.0" height="160.0" rx="18" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+<text x="1256.0" y="74.2" font-family="'Hiragino Sans GB','PingFang SC','Heiti SC','Noto Sans CJK SC',sans-serif" font-size="26" font-weight="bold" fill="#1F2937" text-anchor="middle">实现报告</text>
+<text x="1256.0" y="105.5" font-family="'Hiragino Sans GB','PingFang SC','Heiti SC','Noto Sans CJK SC',sans-serif" font-size="19" font-weight="normal" fill="#6B7280" text-anchor="middle">综合</text>
+<text x="1256.0" y="134.0" font-family="'Hiragino Sans GB','PingFang SC','Heiti SC','Noto Sans CJK SC',sans-serif" font-size="19" font-weight="normal" fill="#6B7280" text-anchor="middle">布局布线</text>
+<path d="M 1359.0 96.0 L 1377.0 96.0" fill="none" stroke="#9CA3AF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-gray)"/>
+<rect x="1384.0" y="16.0" width="200.0" height="160.0" rx="18" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+<text x="1484.0" y="74.2" font-family="'Hiragino Sans GB','PingFang SC','Heiti SC','Noto Sans CJK SC',sans-serif" font-size="26" font-weight="bold" fill="#1F2937" text-anchor="middle">签核报告</text>
+<text x="1484.0" y="105.5" font-family="'Hiragino Sans GB','PingFang SC','Heiti SC','Noto Sans CJK SC',sans-serif" font-size="19" font-weight="normal" fill="#6B7280" text-anchor="middle">STA · DRC</text>
+<text x="1484.0" y="134.0" font-family="'Hiragino Sans GB','PingFang SC','Heiti SC','Noto Sans CJK SC',sans-serif" font-size="19" font-weight="normal" fill="#6B7280" text-anchor="middle">LVS · EM/IR</text>
+<rect x="16.0" y="214.0" width="1568.0" height="124.0" rx="18" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/>
+<text x="800.0" y="267.7" font-family="'Hiragino Sans GB','PingFang SC','Heiti SC','Noto Sans CJK SC',sans-serif" font-size="27" font-weight="bold" fill="#1F2937" text-anchor="middle">过程记录</text>
+<text x="800.0" y="301.6" font-family="'Hiragino Sans GB','PingFang SC','Heiti SC','Noto Sans CJK SC',sans-serif" font-size="21" font-weight="normal" fill="#6B7280" text-anchor="middle">每一次修改 · 它的测量结果 · 接受或拒绝的理由 · 失败与阴性结果</text>
+<rect x="16.0" y="372.0" width="1568.0" height="124.0" rx="18" fill="#F8FAFC" stroke="#9CA3AF" stroke-width="2"/>
+<text x="800.0" y="425.7" font-family="'Hiragino Sans GB','PingFang SC','Heiti SC','Noto Sans CJK SC',sans-serif" font-size="27" font-weight="bold" fill="#1F2937" text-anchor="middle">工艺与工具的语言</text>
+<text x="800.0" y="459.6" font-family="'Hiragino Sans GB','PingFang SC','Heiti SC','Noto Sans CJK SC',sans-serif" font-size="21" font-weight="normal" fill="#6B7280" text-anchor="middle">PDK · DRC / LVS 规则 · 单元库 · 约束格式 · 报告格式 · 工具脚本</text>
+</svg>

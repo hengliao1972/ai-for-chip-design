@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="640" viewBox="0 0 1600 640">
+<defs><marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563EB"/></marker><marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0D9488"/></marker><marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#D97706"/></marker><marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#DC2626"/></marker><marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7C3AED"/></marker><marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#9CA3AF"/></marker></defs>
+<rect width="1600" height="640" fill="#FFFFFF"/>
+
+<path d="M 400.0 270.0 L 400.0 370.0" fill="none" stroke="#9CA3AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 8"/>
+<path d="M 730.0 270.0 L 730.0 370.0" fill="none" stroke="#9CA3AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 8"/>
+<path d="M 1060.0 270.0 L 1060.0 370.0" fill="none" stroke="#9CA3AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 8"/>
+<path d="M 1390.0 270.0 L 1390.0 370.0" fill="none" stroke="#9CA3AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 8"/>
+<text x="124.0" y="212.2" font-family="'Hiragino Sans GB','PingFang SC','Heiti SC','Noto Sans CJK SC',sans-serif" font-size="34" font-weight="bold" fill="#1F2937" text-anchor="middle">科学研究</text>
+<rect x="254.0" y="138.0" width="292.0" height="124.0" rx="18" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="400.0" y="192.1" font-family="'Hiragino Sans GB','PingFang SC','Heiti SC','Noto Sans CJK SC',sans-serif" font-size="28" font-weight="bold" fill="#1F2937" text-anchor="middle">猜想</text>
+<text x="400.0" y="225.2" font-family="'Hiragino Sans GB','PingFang SC','Heiti SC','Noto Sans CJK SC',sans-serif" font-size="20" font-weight="normal" fill="#6B7280" text-anchor="middle">冒险的一跃</text>
+<path d="M 552.0 200.0 L 575.0 200.0" fill="none" stroke="#9CA3AF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-gray)"/>
+<rect x="584.0" y="138.0" width="292.0" height="124.0" rx="18" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2"/>
+<text x="730.0" y="192.1" font-family="'Hiragino Sans GB','PingFang SC','Heiti SC','Noto Sans CJK SC',sans-serif" font-size="28" font-weight="bold" fill="#1F2937" text-anchor="middle">理论</text>
+<text x="730.0" y="225.2" font-family="'Hiragino Sans GB','PingFang SC','Heiti SC','Noto Sans CJK SC',sans-serif" font-size="20" font-weight="normal" fill="#6B7280" text-anchor="middle">推出可检验的预测</text>
+<path d="M 882.0 200.0 L 905.0 200.0" fill="none" stroke="#9CA3AF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-gray)"/>
+<rect x="914.0" y="138.0" width="292.0" height="124.0" rx="18" fill="#F0FDFA" stroke="#0D9488" stroke-width="2"/>
+<text x="1060.0" y="192.1" font-family="'Hiragino Sans GB','PingFang SC','Heiti SC','Noto Sans CJK SC',sans-serif" font-size="28" font-weight="bold" fill="#1F2937" text-anchor="middle">干实验</text>
+<text x="1060.0" y="225.2" font-family="'Hiragino Sans GB','PingFang SC','Heiti SC','Noto Sans CJK SC',sans-serif" font-size="20" font-weight="normal" fill="#6B7280" text-anchor="middle">仿真 · 筛掉错的</text>
+<path d="M 1212.0 200.0 L 1235.0 200.0" fill="none" stroke="#D97706" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-amber)"/>
+<rect x="1244.0" y="138.0" width="292.0" height="124.0" rx="18" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+<text x="1390.0" y="192.1" font-family="'Hiragino Sans GB','PingFang SC','Heiti SC','Noto Sans CJK SC',sans-serif" font-size="28" font-weight="bold" fill="#1F2937" text-anchor="middle">湿实验</text>
+<text x="1390.0" y="225.2" font-family="'Hiragino Sans GB','PingFang SC','Heiti SC','Noto Sans CJK SC',sans-serif" font-size="20" font-weight="normal" fill="#6B7280" text-anchor="middle">测量 · 最终判定</text>
+<text x="124.0" y="452.2" font-family="'Hiragino Sans GB','PingFang SC','Heiti SC','Noto Sans CJK SC',sans-serif" font-size="34" font-weight="bold" fill="#1F2937" text-anchor="middle">芯片设计</text>
+<rect x="254.0" y="378.0" width="292.0" height="124.0" rx="18" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+<text x="400.0" y="432.1" font-family="'Hiragino Sans GB','PingFang SC','Heiti SC','Noto Sans CJK SC',sans-serif" font-size="28" font-weight="bold" fill="#1F2937" text-anchor="middle">设计方案</text>
+<text x="400.0" y="465.2" font-family="'Hiragino Sans GB','PingFang SC','Heiti SC','Noto Sans CJK SC',sans-serif" font-size="20" font-weight="normal" fill="#6B7280" text-anchor="middle">架构 · RTL · 版图</text>
+<path d="M 552.0 440.0 L 575.0 440.0" fill="none" stroke="#9CA3AF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-gray)"/>
+<rect x="584.0" y="378.0" width="292.0" height="124.0" rx="18" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2"/>
+<text x="730.0" y="432.1" font-family="'Hiragino Sans GB','PingFang SC','Heiti SC','Noto Sans CJK SC',sans-serif" font-size="28" font-weight="bold" fill="#1F2937" text-anchor="middle">规格与预期</text>
+<text x="730.0" y="465.2" font-family="'Hiragino Sans GB','PingFang SC','Heiti SC','Noto Sans CJK SC',sans-serif" font-size="20" font-weight="normal" fill="#6B7280" text-anchor="middle">契约 · 性能模型 · PPA 目标</text>
+<path d="M 882.0 440.0 L 905.0 440.0" fill="none" stroke="#9CA3AF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-gray)"/>
+<rect x="914.0" y="378.0" width="292.0" height="124.0" rx="18" fill="#F0FDFA" stroke="#0D9488" stroke-width="2"/>
+<text x="1060.0" y="432.1" font-family="'Hiragino Sans GB','PingFang SC','Heiti SC','Noto Sans CJK SC',sans-serif" font-size="28" font-weight="bold" fill="#1F2937" text-anchor="middle">EDA 仿真与签核</text>
+<text x="1060.0" y="465.2" font-family="'Hiragino Sans GB','PingFang SC','Heiti SC','Noto Sans CJK SC',sans-serif" font-size="20" font-weight="normal" fill="#6B7280" text-anchor="middle">仿真 · STA · DRC / LVS</text>
+<path d="M 1212.0 440.0 L 1235.0 440.0" fill="none" stroke="#D97706" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-amber)"/>
+<rect x="1244.0" y="378.0" width="292.0" height="124.0" rx="18" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+<text x="1390.0" y="432.1" font-family="'Hiragino Sans GB','PingFang SC','Heiti SC','Noto Sans CJK SC',sans-serif" font-size="28" font-weight="bold" fill="#1F2937" text-anchor="middle">流片与硅测量</text>
+<text x="1390.0" y="465.2" font-family="'Hiragino Sans GB','PingFang SC','Heiti SC','Noto Sans CJK SC',sans-serif" font-size="20" font-weight="normal" fill="#6B7280" text-anchor="middle">shuttle · bring-up · ATE</text>
+<path d="M 1060.0 130.0 L 1060.0 82.0 L 450.0 82.0 L 450.0 126.0" fill="none" stroke="#0D9488" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-teal)"/>
+<rect x="535.0" y="64.2" width="440.0" height="35.7" fill="#FFFFFF"/>
+<text x="755.0" y="89.6" font-family="'Hiragino Sans GB','PingFang SC','Heiti SC','Noto Sans CJK SC',sans-serif" font-size="21" font-weight="bold" fill="#0D9488" text-anchor="middle">小闭环：干实验筛掉错的猜想，结果回流修正</text>
+<path d="M 1390.0 130.0 L 1390.0 26.0 L 350.0 26.0 L 350.0 126.0" fill="none" stroke="#D97706" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-amber)"/>
+<rect x="576.5" y="8.2" width="587.0" height="35.7" fill="#FFFFFF"/>
+<text x="870.0" y="33.6" font-family="'Hiragino Sans GB','PingFang SC','Heiti SC','Noto Sans CJK SC',sans-serif" font-size="21" font-weight="bold" fill="#D97706" text-anchor="middle">大闭环：通过了干实验的才做湿实验，测量值与阴性结果回流</text>
+<path d="M 1060.0 510.0 L 1060.0 558.0 L 450.0 558.0 L 450.0 514.0" fill="none" stroke="#0D9488" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-teal)"/>
+<rect x="514.0" y="540.1" width="482.0" height="35.7" fill="#FFFFFF"/>
+<text x="755.0" y="565.6" font-family="'Hiragino Sans GB','PingFang SC','Heiti SC','Noto Sans CJK SC',sans-serif" font-size="21" font-weight="bold" fill="#0D9488" text-anchor="middle">小闭环：仿真与签核的报告、违例回流，修正方案</text>
+<path d="M 1390.0 510.0 L 1390.0 614.0 L 350.0 614.0 L 350.0 514.0" fill="none" stroke="#D97706" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-amber)"/>
+<rect x="576.5" y="596.1" width="587.0" height="35.7" fill="#FFFFFF"/>
+<text x="870.0" y="621.6" font-family="'Hiragino Sans GB','PingFang SC','Heiti SC','Noto Sans CJK SC',sans-serif" font-size="21" font-weight="bold" fill="#D97706" text-anchor="middle">大闭环：通过了签核的才流片，硅测量回流，修正方案与模型</text>
+<path d="M 1225.0 212.0 L 1225.0 428.0" fill="none" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 7"/>
+<rect x="1083.5" y="301.0" width="283.0" height="38.0" rx="19.0" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+<text x="1225.0" y="326.8" font-family="'Hiragino Sans GB','PingFang SC','Heiti SC','Noto Sans CJK SC',sans-serif" font-size="19" font-weight="bold" fill="#D97706" text-anchor="middle">通过了干实验，才进入湿实验</text>
+<rect x="481.5" y="302.1" width="167.0" height="35.7" fill="#FFFFFF"/>
+<text x="565.0" y="327.6" font-family="'Hiragino Sans GB','PingFang SC','Heiti SC','Noto Sans CJK SC',sans-serif" font-size="21" font-weight="bold" fill="#6B7280" text-anchor="middle">同一套纠错闭环</text>
+</svg>
